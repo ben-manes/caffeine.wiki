@@ -17,6 +17,8 @@
   * Instrument the caches to capture tracing data
 7. Profile and code audit
   * Request external reviews
+  * Implement atomic `merge` operation
+  * Signal that incomplete async computations cannot expire
   * Extra care needed to review weak/soft value race conditions
 8. Implement JCache (jsr107) adapters
   * May be delayed until after initial release
