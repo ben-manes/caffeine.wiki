@@ -1,7 +1,7 @@
-1. Improve buffer management
+1. Improve read buffer management
   * Benchmark different approaches
   * Cache implementation
-2. Dynamically grow buffers
+2. Dynamically grow read buffers
   * See Java 8's [Striped64](http://gee.cs.oswego.edu/cgi-bin/viewcvs.cgi/jsr166/src/jsr166e/Striped64.java?view=co) for example heuristic
   * Reduces clean up penalty in low contention usages
   * Reduces memory usage
@@ -10,14 +10,17 @@
 4. Use relaxed reads and writes
   * Reduces memory usage by replacing atomics with volatile fields
   * Reduces CPU stalls due to memory barriers
-5. Tracing
+5. Improve write buffer algorithm
+  * Use a multiple producer / single consumer unbounded queue (replacing `ConcurrentLinkedQueue`)
+  * Add combining arena to existing implementation
+6. Tracing
   * Instrument the caches to capture tracing data
-6. Profile and code audit
+7. Profile and code audit
   * Request external reviews
   * Extra care needed to review weak/soft value race conditions
-7. Implement JCache (jsr107) adapters
+8. Implement JCache (jsr107) adapters
   * May be delayed until after initial release
-8. Release 1.0
-9. Advanced eviction policies
+9. Release 1.0
+10. Advanced eviction policies
   * Simulator implementations (2Q, LIRS, TinyLFU, etc)
   * Evaluate and adopt
