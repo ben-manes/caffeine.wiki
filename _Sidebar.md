@@ -6,5 +6,5 @@
   * [Benchmarks](Benchmarks)
   * [Memory Overhead](Memory-overhead)
 * **Development**
+  * [Design](Design)
   * [Roadmap](Roadmap)
-  * [Optimizations](Optimizations)
