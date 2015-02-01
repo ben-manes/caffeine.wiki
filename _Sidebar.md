@@ -3,5 +3,5 @@
   * [Guava](Guava)
   * [CLHM](ConcurrentLinkedHashMap)
 * **Performance**
-  * [Memory Overhead](Memory-overhead)
   * [Benchmarks](Benchmarks)
+  * [Memory Overhead](Memory-overhead)
