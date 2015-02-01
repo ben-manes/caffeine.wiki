@@ -1,0 +1,21 @@
+The [Java microbenchmark harness](http://openjdk.java.net/projects/code-tools/jmh/) was used to provide a fair and robust benchmark.
+
+### [Compute](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/ComputeBenchmark.java)
+In this benchmark the caches are unbounded, initially empty, and the computation returns a constant value. This benchmark demonstrates the overhead due to locking. Caffeine performs a lock-free prescreening before falling back to an atomic compute if absent call.
+
+[[ https://github.com/ben-manes/caffeine/wiki/compute.png | height = 400px ]]
+
+### [Read (100%)](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java)
+In this benchmark **8 threads** concurrently read from a cache configured with a maximum size.
+
+[[ https://github.com/ben-manes/caffeine/wiki/read.png | height = 400px ]]
+
+### [Write (100%)](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java)
+In this benchmark **8 threads** concurrently write to a cache configured with a maximum size.
+
+[[ https://github.com/ben-manes/caffeine/wiki/write.png | height = 400px ]]
+
+### [Read (80%) / Write (20%)](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java)
+In this benchmark **6 threads** concurrently read from and **2 threads** write to a cache configured with a maximum size.
+
+[[ https://github.com/ben-manes/caffeine/wiki/readwrite.png | height = 400px ]]
