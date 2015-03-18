@@ -1,8 +1,5 @@
 Development notes for pending tasks.
 
-* Improve read buffer management
-  * Benchmark different approaches
-  * Cache implementation
 * Dynamically grow read buffers
   * See Java 8's [Striped64](http://gee.cs.oswego.edu/cgi-bin/viewcvs.cgi/jsr166/src/jsr166e/Striped64.java?view=co) for example heuristic
   * Reduces clean up penalty in low contention usages
