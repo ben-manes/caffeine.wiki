@@ -6,7 +6,7 @@ By forking Java 5's `ConcurrentHashMap`, Guava has a slight advantage with per-e
 
 **Pending optimizations**
 
-Caffeine uses ring buffers to record reads for replaying in batch against the maximum size and expire after access policies. Presently the buffers are at a fixed size optimal for high concurrency. Instead, the buffers should grow dynamically based upon contention so that footprint is minimized.
+Caffeine uses ring buffers to record reads for replaying in batch against the maximum size and expire after access policies. Presently the buffers are fixed to a size optimal for high concurrency. Instead, the buffers should grow dynamically based upon contention so that footprint is minimized.
 
 ### Unbounded
 
