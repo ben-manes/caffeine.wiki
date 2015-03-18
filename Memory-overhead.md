@@ -5,6 +5,7 @@ Estimates were performed using a [Java instrumentation agent](http://docs.oracle
 By forking Java 5's `ConcurrentHashMap`, Guava has a slight advantage with per-entry optimizations. This is evident when weak and soft reference caching is used. Caffeine must retain additional fields to remove a collected entry due to decorating a Java 8 `ConcurrentHashMap`.
 
 **Pending optimizations**
+
 Caffeine uses ring buffers to record reads for replaying in batch against the maximum size and expire after access policies. Presently the buffers are at a fixed size optimal for high concurrency. Instead, the buffers should grow dynamically based upon contention so that footprint is minimized.
 
 ### Unbounded
