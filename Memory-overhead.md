@@ -19,89 +19,89 @@ Guava | 1,136 bytes | 58 bytes |
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,832 bytes | 74 bytes |
+Caffeine | 23,616 bytes | 74 bytes |
 Guava | 1,560 bytes | 74 bytes |
 
 ### Maximum Size & Expire after Access
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,944 bytes | 82 bytes |
+Caffeine | 23,728 bytes | 82 bytes |
 Guava | 1,560 bytes | 74 bytes |
 
 ### Maximum Size & Expire after Write
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,976 bytes | 90 bytes |
+Caffeine | 23,760 bytes | 90 bytes |
 Guava | 1,728 bytes | 90 bytes |
 
 ### Maximum Size & Refresh after Write
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,968 bytes | 82 bytes |
+Caffeine | 23,752 bytes | 82 bytes |
 Guava | 27,472 bytes | 90 bytes |
 
 ### Maximum Weight
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,864 bytes | 74 bytes |
+Caffeine | 23,648 bytes | 74 bytes |
 Guava | 1,552 bytes | 74 bytes |
 
 ### Expire after Access
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,904 bytes | 82 bytes |
+Caffeine | 23,688 bytes | 82 bytes |
 Guava | 1,560 bytes | 74 bytes |
 
 ### Expire after Write
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 584 bytes | 82 bytes |
+Caffeine | 576 bytes | 82 bytes |
 Guava | 1,360 bytes | 74 bytes |
 
 ### Expire after Access & after Write
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 22,968 bytes | 98 bytes |
+Caffeine | 23,752 bytes | 98 bytes |
 Guava | 1,728 bytes | 90 bytes |
 
 ### Weak Keys
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 432 bytes | 98 bytes |
+Caffeine | 424 bytes | 98 bytes |
 Guava | 1,416 bytes | 66 bytes |
 
 ### Weak Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 432 bytes | 98 bytes |
+Caffeine | 424 bytes | 98 bytes |
 Guava | 1,416 bytes | 74 bytes |
 
 ### Weak Keys & Weak Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 488 bytes | 130 bytes |
+Caffeine | 480 bytes | 130 bytes |
 Guava | 1,512 bytes | 82 bytes |
 
 ### Weak Keys & Soft Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 488 bytes | 138 bytes |
+Caffeine | 480 bytes | 138 bytes |
 Guava | 1,584 bytes | 90 bytes |
 
 ### Soft Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 432 bytes | 106 bytes |
+Caffeine | 424 bytes | 106 bytes |
 Guava | 1,416 bytes | 82 bytes |
