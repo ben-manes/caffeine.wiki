@@ -1,6 +1,8 @@
 Development notes for pending tasks.
 
-* Dynamically grow read buffers
+* Improved read buffer algorithm
+  * Switch from PTL to Fast Flow based segments
+* Dynamically grow read buffer segments
   * See Java 8's [Striped64](http://gee.cs.oswego.edu/cgi-bin/viewcvs.cgi/jsr166/src/jsr166e/Striped64.java?view=co) for example heuristic
   * Reduces clean up penalty in low contention usages
   * Reduces memory usage
