@@ -1,4 +1,4 @@
-The [Java microbenchmark harness](http://openjdk.java.net/projects/code-tools/jmh/) was used to provide a fair and robust benchmark.
+The benchmarks use [Java microbenchmark harness](http://openjdk.java.net/projects/code-tools/jmh/) to provide an accurate analysis. To be fair when judging the throughput, Guava was configured with a concurrency level of `64`. The default, `4`, reduces memory usage at a cost of 2-3x performance.
 
 ### [Compute](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/ComputeBenchmark.java)
 In this benchmark the caches are unbounded, initially empty, and the computation returns a constant value. This benchmark demonstrates the overhead due to locking. Caffeine performs a lock-free prescreening before falling back to an atomic compute if absent call.
