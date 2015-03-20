@@ -17,6 +17,6 @@ Development notes for pending tasks.
 * Profile and code audit
   * Implement atomic `merge` operation
   * Signal that incomplete async computations cannot expire
-* Advanced eviction policies
-  * Simulator implementations (2Q, LIRS, TinyLFU, etc)
-  * Evaluate and adopt
+* Simulator
+  * Add weight and expiration support to simulator
+  * Advanced eviction policies (2Q, LIRS, TinyLFU, etc)
