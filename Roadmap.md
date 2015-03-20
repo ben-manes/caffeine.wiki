@@ -15,7 +15,6 @@ Development notes for pending tasks.
   * Add combining arena to existing implementations
   * Investigate mpsc based on linked, reusable arrays
 * Profile and code audit
-  * Request external reviews
   * Implement atomic `merge` operation
   * Signal that incomplete async computations cannot expire
 * Advanced eviction policies
