@@ -9,10 +9,6 @@ Development notes for pending tasks.
 * Use relaxed reads and writes
   * Reduces CPU stalls due to memory barriers
   * Reduces memory usage by replacing atomics with volatile fields
-* Investigate & reconsider code generation of cache types
-  * Reduce jar bloat
-  * Appears to slow down as not inlining megamorphic methods
-  * Initial class load is expensive due to byte code validation (is it loading all?)
 * Improve write buffer algorithm
   * Use a multiple producer / single consumer unbounded queue (replacing `ConcurrentLinkedQueue`)
 * Collections
