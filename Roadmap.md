@@ -15,7 +15,6 @@ Development notes for pending tasks.
   * Add combining arena to existing implementations
   * Investigate mpsc based on linked, reusable arrays
 * Profile and code audit
-  * Signal that incomplete async computations cannot expire
 * Simulator
   * Add weight and expiration support
   * Advanced eviction policies (2Q, LIRS, TinyLFU, etc)
