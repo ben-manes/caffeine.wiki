@@ -40,7 +40,7 @@ Bulk lookups can be performed with the method `getAll`. By default, `getAll` wil
 
 Note that you can write a `CacheLoader.loadAll` implementation that loads values for keys that were not specifically requested. For example, if computing the value of any key from some group gives you the value for all keys in the group, `loadAll` might load the rest of the group at the same time.
 
-### Asynchronous Loading
+### Asynchronously Loading
 
 ```java
 AsyncLoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
