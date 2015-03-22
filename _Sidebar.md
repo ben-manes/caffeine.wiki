@@ -1,4 +1,10 @@
 * [Home](Home)
+* **User Guide**
+  * [Collections](Collections)
+  * [Cache](Cache)
+     * [Tracing](Tracing)
+     * [Simulator](Simulator)
+     * [JCache](JCache)
 * **Migrating**
   * [Guava](Guava)
   * [CLHM](ConcurrentLinkedHashMap)
@@ -8,3 +14,4 @@
 * **Development**
   * [Design](Design)
   * [Roadmap](Roadmap)
+  * [How to Contribute](Contribute)
