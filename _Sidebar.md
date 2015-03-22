@@ -2,9 +2,13 @@
 * **User Guide**
   * [Collections](Collections)
   * [Cache](Cache)
-     * [Tracing](Tracing)
-     * [Simulator](Simulator)
-     * [JCache](JCache)
+     * [Population](Population)
+     * [Eviction](Eviction)
+     * [Statistics](Statistics)
+     * **Extensions**
+       * [Tracing](Tracing)
+       * [Simulator](Simulator)
+       * [JCache](JCache)
 * **Migrating**
   * [Guava](Guava)
   * [CLHM](ConcurrentLinkedHashMap)
