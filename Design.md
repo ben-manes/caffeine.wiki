@@ -6,11 +6,14 @@ Used for LRU and expire-after-read.
 ### Write order queue
 Used for expire-after-write.
 
-### Read buffers
+### Read buffer
 Avoids lock contention by delaying and batching read ordering updates to the access queue.
 
 ### Write Buffer
 Avoids lock contention by not blocking to update the access and write order queues after a write occurs.
+
+### Lock amortization
+Avoids lock contention by applying the buffer events in batches when maintenance work is detectably needed.
 
 ### Code generation
 There are many different configuration options resulting in most fields being required only if a certain subset of features are enabled. If all fields are present by default, this can be wasteful by increasing the cache and per entry overhead. By code generating the optimal implementation, the runtime memory overhead is reduced at the cost of a larger binary on disk. 
