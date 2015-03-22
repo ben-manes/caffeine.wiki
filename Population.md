@@ -56,7 +56,7 @@ cache.getAll(keys);
 
 A `AsyncLoadingCache` is a `LoadingCache` variant that computes entries on an [Executor][4] and returns a [CompletableFuture][5]. This allows utilizing caches with the popular reactive programming model.
 
-The `synchronous()` view provides a `LoadingCache` where that blocks until the asynchronous computation completes.
+The `synchronous()` view provides a `LoadingCache` that blocks until the asynchronous computation completes.
 
 [1]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
 [2]: http://docs.oracle.com/javase/8/docs/api/java/lang/ref/WeakReference.html
