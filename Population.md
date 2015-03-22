@@ -1,3 +1,5 @@
+Caffeine provides three types of population strategies: manual, loading synchronously, and loading asynchronously.
+
 ### Manual
 
 ```java
