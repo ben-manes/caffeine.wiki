@@ -15,7 +15,7 @@ In this benchmark **8 threads** concurrently write to a cache configured with a 
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/write.png | height = 400px ]]
 
-### [Read (80%) / Write (20%)](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java)
+### [Read (75%) / Write (25%)](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java)
 In this benchmark **6 threads** concurrently read from and **2 threads** write to a cache configured with a maximum size.
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/readwrite.png | height = 400px ]]
