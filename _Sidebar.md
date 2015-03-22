@@ -4,7 +4,10 @@
   * [Cache](Cache)
      * [Population](Population)
      * [Eviction](Eviction)
+     * [Removal](Removal)
+     * [Refresh](Refresh)
      * [Statistics](Statistics)
+     * [Cleanup](Cleanup)
      * **Extensions**
        * [Tracing](Tracing)
        * [Simulator](Simulator)
