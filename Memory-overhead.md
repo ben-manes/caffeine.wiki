@@ -2,7 +2,7 @@ The cache and entry objects only require certain fields depending on the configu
 
 Estimates were performed using [Java Agent for Memory Measurements](https://github.com/jbellis/jamm) to calculate the runtime size. The size may be affected by compressed references, object padding, etc. applied by the JVM. This benchmark may be run using `gradle memoryOverhead` which executes [MemoryBenchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/MemoryBenchmark.java).
 
-By forking Java 5's `ConcurrentHashMap][1], Guava has a slight advantage with per-entry optimizations. This is evident when weak and soft reference caching is used. Caffeine must retain additional fields to remove a collected entry due to decorating a Java 8 [ConcurrentHashMap][1].
+By forking Java 5's [ConcurrentHashMap][1], Guava has a slight advantage with per-entry optimizations. This is evident when weak and soft reference caching is used. Caffeine must retain additional fields to remove a collected entry due to decorating a Java 8 [ConcurrentHashMap][1].
 
 Guava uses an unbounded [ConcurrentLinkedQueue][2] per segment. This reduces the baseline footprint at the cost of unpredictable growth, GC pauses, and slower execution. Caffeine pre-allocates a segmented ring buffer resulting in a higher, but fixed, initial footprint.
 
