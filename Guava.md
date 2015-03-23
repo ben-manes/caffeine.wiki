@@ -1,5 +1,3 @@
-# [Guava Cache](https://code.google.com/p/guava-libraries/wiki/CachesExplained)
-
 ```java
 LoadingCache<Key, Graph> graphs = CaffeinatedGuava.build(
     Caffeine.newBuilder().maximumSize(10_000),
