@@ -10,3 +10,5 @@ Caffeine provide flexible construction to create a cache with any combination of
  * accumulation of cache access statistics
 
 [1]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
+[2]: http://docs.oracle.com/javase/8/docs/api/java/lang/ref/WeakReference.html
+[3]: http://docs.oracle.com/javase/8/docs/api/java/lang/ref/SoftReference.html
