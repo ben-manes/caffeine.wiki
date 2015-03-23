@@ -7,7 +7,7 @@ Caffeine is a Java 8 based concurrency library that provides specialized data st
 ### Caches
 A [high performance cache](Benchmarks) with a [Google Guava][2] inspired API. This implementation draws on the author's experience designing [ConcurrentLinkedHashMap][2] and co-authoring [Guava's Cache][3]. The API is extended to include an asynchronous cache and to expose low-level options like changing the maximum size, expiration timeouts, and traversing in retention order.
 
-Cache extensions include [tracing](Tracing), [simulation](Simulator), and [JSR-107 JCache](JCache) integration.
+Cache extensions include [tracing](Tracing), [simulation](Simulator), [JSR-107 JCache](JCache) integration, and [Guava](Guava) adapters.
 
 [1]: https://github.com/google/guava
 [2]: https://code.google.com/p/concurrentlinkedhashmap
