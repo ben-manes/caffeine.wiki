@@ -1,7 +1,7 @@
 Terminology:
 * **eviction** means removal due to the policy
 * **invalidation** means manual removal by the caller
-* **removal** occurs as a consequence of "invalidation" and "evicted"
+* **removal** occurs as a consequence of invalidation or eviction
 
 ### Explicit Removals
 At any time, you may explicitly invalidate cache entries rather than waiting for entries to be evicted.
