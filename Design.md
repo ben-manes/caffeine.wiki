@@ -27,7 +27,7 @@ A challenge when the cache is not guarded by an exclusive lock is that operation
 As is typically in concurrent data structures, Caffeine resolves this dilemma using atomic state transitions. An entry is alive, retired, or dead. The alive state means that it exists in both the hash table and the access/write queues. When the entry is removed from the hash table, it is marked as retired and needs to be removed from the queues. When that occurs, the entry is considered dead and is eligible for garbage collection.
 
 ### Relaxed reads and writes
-Caffeine takes great care to make every volatile operation count. Instead of thinking in terms of language's volatile reads and writes, [memory barriers] provide a hardware oriented view. By understanding which barriers are emitted and their effect on the hardware and data visibility, there exists realizable potential for better performance. 
+Caffeine takes great care to make every volatile operation count. Instead of thinking in terms of language's volatile reads and writes, [memory barriers][2] provide a hardware oriented view. By understanding which barriers are emitted and their effect on the hardware and data visibility, there exists realizable potential for better performance. 
 
 Caffeine uses relaxed reads when exclusive access is guaranteed under the lock, as data visibility is provided by the lock acquisition's memory barrier. It may also be acceptable when data races will occur regardless and is acceptable, such as when checking if an entry has expired upon read to simulate a cache miss.
 
