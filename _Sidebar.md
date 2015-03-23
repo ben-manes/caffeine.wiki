@@ -12,6 +12,7 @@
        * [Tracing](Tracing)
        * [Simulator](Simulator)
        * [JCache](JCache)
+       * [Guava](Guava)
 * **Migrating**
   * [Guava](Guava)
   * [CLHM](ConcurrentLinkedHashMap)
