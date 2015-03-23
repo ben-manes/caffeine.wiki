@@ -21,10 +21,10 @@ There are many different configuration options resulting in most fields being re
 This technique has potential to be used for algorithmic optimizations. Perhaps when constructing the cache the user could specify the characteristics optimal for their usage. A mobile application may prefer a higher hit rate over over concurrency, while a server application may desire a higher hit rate at a cost of a larger memory overhead. Instead of trying to find the optimal balance for all usages, intent could drive the algorithmic choices.
 
 ### Relaxed reads and writes
-Avoids CPU stalls due to memory barriers when reading or writing to volatile fields. A relaxed read may be safe under a lock or when skew acceptable. A relaxed write may be acceptable under a lock to piggyback on the unlock barrier or when best-effort writes are acceptable.
+Avoids CPU stalls due to memory barriers when reading or writing to volatile fields. A relaxed read may be safe under a lock or when skew is acceptable. A relaxed write may be acceptable under a lock to piggyback on the unlock barrier or when best-effort writes are acceptable.
 
 ### Entry state transitions
-An entry transitions from `alive` -> `retired` -> `dead`. These atomic transitions avoids race conditions on writes when entries are manipulated by the hash table and the page replacement policy.
+An entry transitions from `alive` -> `retired` -> `dead`. These atomic transitions avoid race conditions on writes when entries are manipulated by the hash table and the page replacement policy.
 
 ### Decorated hash map
 Cache implementations decorate [ConcurrentHashMap](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html) to add the desired features. The concurrent algorithms for caching and the hash table are individually complex. By keeping them separate, advancements in hash table design can easily be exploited and avoids coarsening locks to cover both the table and eviction concerns.
