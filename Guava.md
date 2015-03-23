@@ -1,4 +1,5 @@
 ```java
+// Guava's LoadingCache interface
 LoadingCache<Key, Graph> graphs = CaffeinatedGuava.build(
     Caffeine.newBuilder().maximumSize(10_000),
     new CacheLoader<Key, Graph>() {
