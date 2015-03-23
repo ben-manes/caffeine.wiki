@@ -16,4 +16,4 @@ gradlew simulator:run -Dcaffeine.simulator.source=synthetic -Dcaffeine.simulator
 ```
 
 [1]: http://akka.io
-[2]: simulator/src/main/resources/reference.conf
+[2]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
