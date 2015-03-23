@@ -1,5 +1,15 @@
 # [Guava Cache](https://code.google.com/p/guava-libraries/wiki/CachesExplained)
 
+```java
+LoadingCache<Key, Graph> graphs = CaffeinatedGuava.build(
+    Caffeine.newBuilder().maximumSize(10_000),
+    new CacheLoader<Key, Graph>() {
+        @Override public Graph load(Key key) throws Exception {
+          return createExpensiveGraph(key);
+        }
+    });
+```
+
 #### API compatibility
 
 Caffeine provides an adapter to expose its caches using Guava's interfaces. These adapters provide
