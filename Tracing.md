@@ -7,7 +7,7 @@ The tracing package is enabled if a Java [ServiceLoader][3] service is registere
 
 ### AsyncTracer
 ```gradle
-compile 'com.github.ben-manes.caffeine:tracing-async:1.0.0-SNAPSHOT'
+compile 'com.github.ben-manes.caffeine:tracing-async:1.0.0'
 ```
 
 `AsyncTracer` is a lightweight implementation based on the [LMAX Disruptor][2] library that logs the events to a local file. It is configured using the following system properties:
