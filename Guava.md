@@ -9,6 +9,9 @@ LoadingCache<Key, Graph> graphs = CaffeinatedGuava.build(
         }
     });
 ```
+```gradle
+compile 'com.github.ben-manes.caffeine:guava:1.0.0-SNAPSHOT'
+```
 
 #### API compatibility
 
