@@ -36,7 +36,7 @@ Caffeine uses relaxed writes in a similar manner to reads. If the entry is exclu
 ### Code generation
 There are many different configuration options resulting in most fields being required only if a certain subset of features are enabled. If all fields are present by default, this can be wasteful by increasing the cache and per entry overhead. By code generating the optimal implementation, the runtime memory overhead is reduced at the cost of a larger binary on disk. 
 
-This technique has potential to be used for algorithmic optimizations. Perhaps when constructing the cache the user could specify the characteristics optimal for their usage. A mobile application may prefer a higher hit rate over over concurrency, while a server application may desire a higher hit rate at a cost of larger memory overhead. Instead of trying to find the optimal balance for all usages, intent could drive the algorithmic choices.
+This technique has potential to be used for algorithmic optimizations. Perhaps when constructing the cache the user could specify the characteristics optimal for their usage. A mobile application may prefer a higher hit rate over concurrency, while a server application may desire a higher hit rate at a cost of larger memory overhead. Instead of trying to find the optimal balance for all usages, intent could drive the algorithmic choices.
 
 ### Decorated hash map
 Cache implementations decorate [ConcurrentHashMap][3] to add the desired features. The concurrent algorithms for caching and the hash table are individually complex. By keeping them separate, advancements in hash table design can easily be exploited and avoids coarsening locks to cover both the table and eviction concerns.
