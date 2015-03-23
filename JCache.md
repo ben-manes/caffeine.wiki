@@ -1,6 +1,6 @@
 JSR-107 JCache is a standardized caching API that is Java 6 compatible and introduced in JEE 8. The intent of this JSR was to ease adoption of commercial distributed caching products and therefore makes many design decisions that are beneficial for vendors but poorly thought out for users.
 
-**We do not recommend or encourage adopting JCache** due to its constructed API, commercial focus, and low quality test compatibility kit. The proposed v1.1 update is interface incompatible with v1.0 in order to provide vendor-specific features by the specification lead's employer.
+**We do not recommend or encourage adopting JCache** due to its badle designed API, commercial focus, and low quality test compatibility kit. The proposed v1.1 update is interface incompatible with v1.0 in order to provide vendor-specific features by the specification lead's employer.
 
 By request, Caffeine provides a local in-memory implementation. The JCache provider is configured using [Typesafe's Config][1] library. See the [reference.conf][2] for more details.
 
