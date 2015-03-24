@@ -15,7 +15,7 @@
        * [Guava](Guava)
 * **Migrating**
   * [Guava](Guava)
-  * [CLHM](ConcurrentLinkedHashMap)
+  * [ConcurrentLinkedHashMap](ConcurrentLinkedHashMap)
 * **Performance**
   * [Benchmarks](Benchmarks)
   * [Memory Overhead](Memory-overhead)
