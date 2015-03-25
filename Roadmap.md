@@ -15,6 +15,8 @@ Development notes for pending tasks.
   * Add combining arena to existing implementations
   * Investigate mpsc based on linked, reusable arrays
 * Profile and code audit
+* Review weak/soft collection periodic cleaning
+  * When transitioning to codegen, we may have lost periodic cleanup as previously we were relying on the always present read buffer. It should codegen a lossy counter if reads are not buffered. Regardless we need to review, test, and fix if an oversight occurred.
 * Simulator
   * Add weight and expiration support
   * Advanced eviction policies (2Q, LIRS, TinyLFU, etc)
