@@ -6,10 +6,6 @@ Tracing is captured automatically if enabled at the application level. The cache
 The tracing package is enabled if a Java [ServiceLoader][3] service is registered with the application in a resource file located at `META-INF/services` in one of its jars. The system property `caffeine.tracing.enabled` can be set to `false` to ignore the discovered implementation.
 
 ### AsyncTracer
-```gradle
-compile 'com.github.ben-manes.caffeine:tracing-async:1.0.0'
-```
-
 `AsyncTracer` is a lightweight implementation based on the [LMAX Disruptor][2] library that logs the events to a local file. It is configured using the following system properties:
  * `caffeine.tracing.file:` The path to the tracing output file
  * `caffeine.tracing.format:` The format is either `text` or `binary`
