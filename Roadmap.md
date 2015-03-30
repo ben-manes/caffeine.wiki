@@ -1,6 +1,5 @@
 Development notes for pending tasks.
 
-* Do not use read buffer if only `expireAfterWrite`, `refreshAfterWrite`
 * Improve write buffer algorithm
   * Use a multiple producer / single consumer unbounded queue (replacing `ConcurrentLinkedQueue`)
 * Collections
