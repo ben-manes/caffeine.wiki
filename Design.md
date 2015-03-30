@@ -9,7 +9,7 @@ Write order is defined as the creation or update of an entry. Similar to the acc
 ### Read buffer
 Typical caches lock on each operation to safely reorder the entry in the access queue. An alternative is to store each reorder operation in a buffer and apply the changes in batches. This could be viewed as a write-ahead log for the page replacement policy. When the buffer is full an attempt is made to acquire the lock and perform the pending operations, but if it is already held then the thread can return immediately.
 
-The read buffer is implemented as a segmented ring buffer. The segmentation is used to reduce contention and a segment is selected by the hash of the thread's id. The ring buffer is a fixed size array, making it efficient and minimizes garbage collection overhead. The number of segments can grow dynamically based on a contention detecting algorithm.
+The read buffer is implemented as a segmented ring buffer. The segmentation is used to reduce contention and a segment is selected by a thread specific hash. The ring buffer is a fixed size array, making it efficient and minimizes garbage collection overhead. The number of segments can grow dynamically based on a contention detecting algorithm.
 
 ### Write Buffer
 Similar to the read buffer, this buffer is used to replay write events. The read buffer is allowed to be lossy, as those events are used for optimizing the hit rate of the eviction policy. Writes cannot be lost, so it must be implemented as an efficient unbounded queue. Due to the priority of draining the write buffer whenever populated, it typically stays empty or very small.
