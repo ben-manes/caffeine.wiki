@@ -6,6 +6,10 @@
 
 [ConcurrentLinkedHashMap][1] processes eviction notifications from a queue that any calling thread may take from. Caffeine delegates to the configured executor (default: [ForkJoinPool.commonPool()][2]).
 
+#### Snapshot views
+
+[ConcurrentLinkedHashMap][1] supports snapshot views in retention order. Caffeine provides this functionality in `Policy.Eviction`, obtained through `Cache.policy()`, where `ascendingMapWithLimit` is `coldest` and `descendingMapWithLimit` is `hottest`.
+
 #### Serialization
 
 [ConcurrentLinkedHashMap][1] retains the entries and discards the eviction order when serializing. Caffeine, like Guava, retains only the configuration and no data.
