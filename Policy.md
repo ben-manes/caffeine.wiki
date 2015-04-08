@@ -9,7 +9,7 @@ cache.policy().eviction().map(eviction -> {
 
 If the cache is bounded by a maximum weight, the current weight can be obtained using `weightedSize()`. This differs from `Cache.estimatedSize()` which reports the number of entries present.
 
-The maximum size or weight can be read from `getMaximum() and adjusted using `setMaximum(long)`. The cache will evict until it is within the new threshold.
+The maximum size or weight can be read from `getMaximum()` and adjusted using `setMaximum(long)`. The cache will evict until it is within the new threshold.
 
 If the subset of entries most likely to be kept or evicted is needed, the `coldest(int)` and `hottest(int)` methods provide an ordered snapshot of the entries.
 
