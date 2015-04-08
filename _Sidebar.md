@@ -8,6 +8,7 @@
      * [Refresh](Refresh)
      * [Statistics](Statistics)
      * [Cleanup](Cleanup)
+     * [Policy](Policy)
      * **Extensions**
        * [Tracing](Tracing)
        * [Simulator](Simulator)
