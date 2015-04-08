@@ -18,7 +18,7 @@ cache.put(key, value);
 cache.invalidate(key);
 ```
 
-The `Cache` interface allows for explicit control of looking up, updating, and invalidating entries.
+The `Cache` interface allows for explicit control of retrieving, updating, and invalidating entries.
 
 Entries may be inserted into the cache directly with `cache.put(key, value)`. This overwrites any previous entry in the cache for the specified key. Changes can also be made to a cache using any of the [ConcurrentMap][1] methods exposed by the `Cache.asMap()` view. 
 
