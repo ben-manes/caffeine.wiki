@@ -1,4 +1,4 @@
-The eviction policies that the cache supports are fixed at construction. At runtime this configuration can be inspected and adjusted. The policies are obtained through an [Optional][1] to indicate whether the feature is supported by the cache.
+The policies that the cache supports are fixed at construction. At runtime this configuration can be inspected and adjusted. The policies are obtained through an [Optional][1] to indicate whether the feature is supported by the cache.
 
 ### Size-based
 ```java
