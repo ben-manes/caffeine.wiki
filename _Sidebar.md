@@ -1,8 +1,6 @@
 * [Home](Home)
 * **User Guide**
   * [Collections](Collections)
-     * [EliminationStack](EliminationStack)
-     * [SingleConsumerQueue](SingleConsumerQueue)
   * [Cache](Cache)
      * [Population](Population)
      * [Eviction](Eviction)
