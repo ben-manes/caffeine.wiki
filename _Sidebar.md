@@ -14,12 +14,12 @@
        * [Simulator](Simulator)
        * [JCache](JCache)
        * [Guava](Guava)
-* **Migrating**
-  * [Guava](Guava)
-  * [CLHM](ConcurrentLinkedHashMap)
-* **Performance**
-  * [Benchmarks](Benchmarks)
-  * [Memory Overhead](Memory-overhead)
+     * **Migrating**
+       * [Guava](Guava)
+       * [CLHM](ConcurrentLinkedHashMap)
+     * **Performance**
+       * [Benchmarks](Benchmarks)
+       * [Memory Overhead](Memory-overhead)
 * **Development**
   * [Design](Design)
   * [Roadmap](Roadmap)
