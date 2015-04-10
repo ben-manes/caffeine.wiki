@@ -1,9 +1,7 @@
 Development notes for pending tasks.
 
-* Improve write buffer algorithm
-  * Use a multiple producer / single consumer unbounded queue (replacing `ConcurrentLinkedQueue`)
 * Collections
-  * Add combining arena to existing implementations
+  * Add combining and padding to `EliminationStack`
   * Investigate mpsc based on linked, reusable arrays
 * Profile and code audit
 * Simulator
