@@ -1,6 +1,8 @@
 * [Home](Home)
 * **User Guide**
-  * [Collections](Collections)
+  * **Collections**
+     * [Stacks](Stacks)
+     * [Queues](Queues)
   * [Cache](Cache)
      * [Population](Population)
      * [Eviction](Eviction)
