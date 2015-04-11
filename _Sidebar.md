@@ -1,5 +1,4 @@
-* [Home](Home)
-* **User Guide**
+* [User Guide](Home)
   * **Collections**
      * [Stacks](Stacks)
      * [Queues](Queues)
