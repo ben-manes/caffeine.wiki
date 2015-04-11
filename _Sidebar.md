@@ -19,9 +19,8 @@
      * [Guava](Guava)
      * [CLHM](ConcurrentLinkedHashMap)
    * **Performance**
+     * [Design](Design)
      * [Benchmarks](Benchmarks)
      * [Memory Overhead](Memory-overhead)
-* **Development**
-  * [Design](Design)
-  * [Roadmap](Roadmap)
-  * [How to Contribute](Contribute)
+* [Roadmap](Roadmap)
+* [How to Contribute](Contribute)
