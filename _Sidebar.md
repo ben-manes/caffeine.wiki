@@ -2,7 +2,7 @@
 * **Collections**
    * [Stacks](Stacks)
    * [Queues](Queues)
-* [Cache](Cache)
+* [Caches](Cache)
    * [Population](Population)
    * [Eviction](Eviction)
    * [Removal](Removal)
