@@ -1,7 +1,7 @@
 Caffeine is a Java 8 based concurrency library that provides specialized data structures not provided by the excellent [standard library](http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/package-summary.html).
 
 ### Collections
- * `EliminationStack:` A lock-free stack that employs an elimination backoff arena to cancel operations with reverse semantics.
+ * `ConcurrentLinkedStack:` A lock-free stack that employs elimination and combining to reduce contention.
  * `SingleConsumerQueue:` A lock-free queue that supports concurrent producers and is restricted to a single consumer.
 
 ### Caches
