@@ -5,4 +5,4 @@ A lock-free stack that employs an elimination and combining backoff arena to red
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/concurrent_linked_stack.png | height = 400px ]]
 
-[1]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/SingleConsumerQueueBenchmark.java
+[1]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/ConcurrentLinkedStackBenchmark.java
