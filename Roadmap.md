@@ -1,9 +1,8 @@
 Development notes for pending tasks.
 
 * Collections
-  * Add combining and padding to `EliminationStack`
-  * Investigate mpsc based on linked, reusable arrays
-* Profile and code audit
+  * [Lazy MPMC linked queue](http://people.csail.mit.edu/edya/publications/OptimisticFIFOQueue-journal.pdf)
+  * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
 * Simulator
   * Add weight and expiration support
   * Advanced eviction policies
