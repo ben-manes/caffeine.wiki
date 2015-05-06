@@ -50,8 +50,8 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 
 Caffeine allows you to set up your cache to allow the garbage collection of entries, by using weak references for keys or values, and by using soft references for values. Note that weak and soft value references are not supported by `AsyncLoadingCache`.
 
-`Caffeine.weakKeys()` stores keys using weak references. This allows entries to be garbage-collected if there are no other (strong or soft) references to the keys. Since garbage collection depends only on identity equality, this causes the whole cache to use identity (==) equality to compare keys, instead of `equals()`.
+`Caffeine.weakKeys()` stores keys using weak references. This allows entries to be garbage-collected if there are no other strong references to the keys. Since garbage collection depends only on identity equality, this causes the whole cache to use identity (==) equality to compare keys, instead of `equals()`.
 
-`Caffeine.weakValues()` stores values using weak references. This allows entries to be garbage-collected if there are no other (strong or soft) references to the values. Since garbage collection depends only on identity equality, this causes the whole cache to use identity (==) equality to compare values, instead of `equals()`.
+`Caffeine.weakValues()` stores values using weak references. This allows entries to be garbage-collected if there are no other strong references to the values. Since garbage collection depends only on identity equality, this causes the whole cache to use identity (==) equality to compare values, instead of `equals()`.
 
 `Caffeine.softValues()` stores values using soft references. Softly referenced objects are garbage-collected in a globally least-recently-used manner, in response to memory demand. Because of the performance implications of using soft references, we generally recommend using the more predictable maximum cache size instead. Use of `softValues()` will cause values to be compared using identity (==) equality instead of `equals()`.
