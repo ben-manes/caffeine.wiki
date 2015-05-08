@@ -37,7 +37,7 @@ Guava will ignore entries during invalidation while they are still being compute
 
 #### Asynchronous maintenance
 
-Guava processes amortizes maintenance work on calling during read and write operations. Caffeine delegates this periodic maintenance to the configured executor (default: `ForkJoinPool.commonPool()`). An explicit `cleanUp()` is invoked on the calling thread.
+Guava amortizes maintenance work on calling during read and write operations. Caffeine delegates this periodic maintenance to the configured executor (default: `ForkJoinPool.commonPool()`). An explicit `cleanUp()` is invoked on the calling thread.
 
 #### Asynchronous notifications
 
