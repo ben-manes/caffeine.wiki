@@ -17,7 +17,7 @@ Similar to the read buffer, this buffer is used to replay write events. The read
 The buffer is implemented as a linked queue with a combining arena backoff strategy. While this creates garbage in comparison to a ring buffer, the write percentage of caches is such that a few eden space objects does not impact performance. There are many optimization alternatives if needed, such as a dynamically growing a ring buffer of linked arrays.
 
 ### Lock amortization
-While traditional caches lock on each operation to perform tiny amounts of work, Caffeine batches the work and spreads the cost across many threads. This amortizes the penalty under lock rather than creating lock contention as the cost. This maintenance penalty is delegated to the configured executor, though it may be performed by a user thread if the task is rejector or a caller runs policy is used.
+While traditional caches lock on each operation to perform tiny amounts of work, Caffeine batches the work and spreads the cost across many threads. This amortizes the penalty under lock rather than creating lock contention as the cost. This maintenance penalty is delegated to the configured executor, though it may be performed by a user thread if the task is rejected or a caller runs policy is used.
 
 An advantage of batching is that the buffers are only ever drained by a single thread at a given time, due to the exclusive nature of the lock. This allows using more efficient multiple-producer / single-consumer based buffer implementations. It also better aligns to the hardware characteristics by taking advantage of CPU cache efficiencies.
 
