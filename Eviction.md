@@ -10,7 +10,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 // Evict based on the number of vertices in the cache
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .maximumWeight(10_000)
-    .weigher((key, graph) -> graph.vertices().size())
+    .weigher((Key key, Graph graph) -> graph.vertices().size())
     .build(key -> createExpensiveGraph(key));
 ```
 
