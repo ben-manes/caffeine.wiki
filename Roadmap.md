@@ -9,11 +9,20 @@ Development notes for pending tasks.
     * `BoundedLocalCache` appears to publish early
 * AsyncLocalCache
   * Add `asMap()` view
-* Code review map methods
-  * Expired entries (eligible but not evicted)
-  * Reference collected entries (eligible but not evicted)
 
-### Anytime ###
+###  Needs Code Review ###
+
+* Expired entries (eligible but not evicted)
+  * Do all map methods screen and behave as if no entry exists?
+  * Are the statistics recorded as a miss?
+* Reference collected values (eligible but not evicted)
+  * Do all map methods screen and behave as if no entry exists?
+  * Are the statistics recorded as a miss?
+* Removal listener notification
+  * Is the listener notified **after** the operation completes?
+  * Is the listener sent the correct notification?
+
+### Future ###
 
 * Collections
   * [Lazy MPMC linked queue](http://people.csail.mit.edu/edya/publications/OptimisticFIFOQueue-journal.pdf)
