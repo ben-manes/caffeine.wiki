@@ -18,7 +18,7 @@ cache.invalidateAll()
 ### Removal Listeners
 ```java
 Cache<Key, Graph> graphs = Caffeine.newBuilder()
-    .removalListener((RemovalNotification<Key, Graph notification) ->
+    .removalListener((RemovalNotification<Key, Graph> notification) ->
       System.out.println("Removed: " + notification))
     .build();
 ```
