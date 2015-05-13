@@ -3,14 +3,12 @@ Development notes for pending tasks.
 ###  Version 2.0 ###
 
 * RemovalListener
-  * Delete `RemovalNotification` from public API
-    * Instead use the friendlier lambda syntax of `(k, v, cause) -> ...`
-  * Ensure all notifications are published after the computation completes
-    * `BoundedLocalCache` appears to publish early
+  * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
+    * Delete `RemovalNotification` from public API
 * AsyncLocalCache
   * Add `asMap()` view
 
-###  Needs Code Review ###
+### Code Review ###
 
 * Expired entries (eligible but not evicted)
   * Do all map methods screen and behave as if no entry exists?
