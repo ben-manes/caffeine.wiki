@@ -1,5 +1,15 @@
 Development notes for pending tasks.
 
+==== Version 2.0 ===
+
+* RemovalListener
+  * Delete `RemovalNotification`. Instead use the friendlier lambda syntax of `(k, v, cause)`
+  * Ensure all notifications in `BoundedLocalCache` are published after the computation completes
+* AsyncLocalCache
+  * Add `asMap()` view
+
+==== Anytime ===
+
 * Collections
   * [Lazy MPMC linked queue](http://people.csail.mit.edu/edya/publications/OptimisticFIFOQueue-journal.pdf)
   * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
