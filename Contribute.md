@@ -1,5 +1,8 @@
 To get started, [sign the Contributor License Agreement](https://www.clahub.com/agreements/ben-manes/caffeine).
 
+#### Code Format
+[Google's Java style](http://google-styleguide.googlecode.com/svn/trunk/javaguide.html) should be adhered to and can be imported into [Eclipse](http://google-styleguide.googlecode.com/svn/trunk/eclipse-java-google-style.xml) or [Intellij](http://google-styleguide.googlecode.com/svn/trunk/intellij-java-google-style.xml).
+
 #### Java Microbenchmark Harness
 [JMH](https://github.com/melix/jmh-gradle-plugin) benchmarks can be run using
 
