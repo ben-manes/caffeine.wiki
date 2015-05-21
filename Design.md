@@ -1,5 +1,5 @@
 ### Access order queue
-A doubly linked list orders all of the entries residing in the hash table. An entry can be manipulated in O(1) time by finding it in the hash map, and then manipulating its neighboring elements.
+A doubly linked list orders all of the entries residing in the hash table. An entry can be manipulated in O(1) time by finding it in the hash map and then manipulating its neighboring elements.
 
 Access order is defined as the creation, update, or read of an entry. The least recently used entry is ordered at the head and the most recently at the tail. This provides support for size-based eviction (`maximumSize`) and time-to-idle eviction (`expireAfterAccess`). The challenge is that every access requires a mutation of this list, which itself cannot be implemented efficiently concurrently.
 
