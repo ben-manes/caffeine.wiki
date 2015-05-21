@@ -9,7 +9,7 @@ Development notes for pending tasks.
   * Add `asMap()` view
 * Tracing
   * Remove deprecated methods
-  * Use snake case for system properties for consistency with Typesafe Config library
+  * Use snake case for system properties (consistency with Typesafe Config library)
 
 ### Code Review ###
 
