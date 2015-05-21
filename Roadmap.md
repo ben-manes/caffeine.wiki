@@ -7,6 +7,8 @@ Development notes for pending tasks.
     * Delete `RemovalNotification` from public API
 * AsyncLocalCache
   * Add `asMap()` view
+* AsyncTracer
+  * Use snake case for system properties for consistency with Typesafe Config library
 
 ### Code Review ###
 
