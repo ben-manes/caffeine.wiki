@@ -22,6 +22,10 @@ Development notes for pending tasks.
 * Removal listener notification
   * Is the listener notified **after** the operation completes?
   * Is the listener sent the correct notification?
+* JCache eviction listener ordering
+  * Spec says that listeners must be notified in sequence of key operations
+  * All implementations use asynchronous (unordered) notifications on eviction
+  * Implement race handling to delay a events until the preceding evict is sent
 
 ### Future ###
 
