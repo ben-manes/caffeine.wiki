@@ -11,7 +11,7 @@ Development notes for pending tasks.
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
 
-### Code Review ###
+### Code Review / Pending ###
 
 * Expired entries (eligible but not evicted)
   * Do all map methods screen and behave as if no entry exists?
@@ -26,6 +26,10 @@ Development notes for pending tasks.
   * Spec says that listeners must be notified in sequence of key operations
   * All implementations use asynchronous (unordered) notifications on eviction
   * Implement race handling to delay a events until the preceding evict is sent
+* Ticker should only be read from when needed
+  * The ticker is enabled if either statistics, expiration, or refresh are enabled
+  * This results in the current time being read for no-op calls, e.g. disabled expiration
+  * On some operating systems this can significantly degrade performance due to contention
 
 ### Future ###
 
