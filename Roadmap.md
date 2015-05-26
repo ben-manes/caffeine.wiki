@@ -28,7 +28,7 @@ Development notes for pending tasks.
   * Implement race handling to delay a events until the preceding evict is sent
 * Ticker should only be read from when needed
   * The ticker is enabled if either statistics, expiration, or refresh are enabled
-  * This results in the current time being read for no-op calls, e.g. disabled expiration
+  * This causes the current time to be read for no-op calls, e.g. disabled expiration
   * On some operating systems this can significantly degrade performance due to contention
 
 ### Future ###
