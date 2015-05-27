@@ -3,17 +3,17 @@ Caffeine provides three types of population strategies: manual, loading synchron
 ### Manual
 
 ```java
-Cache<Key, Graph> graphs = Caffeine.newBuilder()
+Cache<Key, Graph> cache = Caffeine.newBuilder()
     .expireAfterWrite(10, TimeUnit.MINUTES)
     .maximumSize(10_000)
     .removalListener(MY_LISTENER)
     .build();
-// Lookup an entry
-cache.getIfPresent(key);
+// Lookup an entry and return null if not found
+Graph graph = cache.getIfPresent(key);
 // Lookup and compute an entry if absent
-cache.get(key, k -> createExpensiveGraph(key));
+graph = cache.get(key, k -> createExpensiveGraph(key));
 // Insert or update an entry
-cache.put(key, value);
+cache.put(key, graph);
 // Remove an entry
 cache.invalidate(key);
 ```
@@ -25,15 +25,15 @@ Entries may be inserted into the cache directly with `cache.put(key, value)`. Th
 ### Loading
 
 ```java
-LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
+LoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .expireAfterWrite(10, TimeUnit.MINUTES)
     .removalListener(MY_LISTENER)
     .build(key -> createExpensiveGraph(key));
 // Lookup and compute an entry if absent
-cache.get(key);
+Graph graph = cache.get(key);
 // Lookup and compute entries that are absent
-cache.getAll(keys);
+Map<Key, Graph> graphs = cache.getAll(keys);
 ```
 
 A `LoadingCache` is a `Cache` built with an attached `CacheLoader`. 
@@ -45,15 +45,15 @@ Note that you can write a `CacheLoader.loadAll` implementation that loads values
 ### Asynchronously Loading
 
 ```java
-AsyncLoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
+AsyncLoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .expireAfterWrite(10, TimeUnit.MINUTES)
     .removalListener(MY_LISTENER)
     .buildAsync(key -> createExpensiveGraph(key));
-// Lookup and compute an entry if absent
-cache.get(key);
-// Lookup and compute entries that are absent
-cache.getAll(keys);
+// Lookup and asynchronously compute an entry if absent
+CompletableFuture<Key> graph = cache.get(key);
+// Lookup and asynchronously compute entries that are absent
+CompletableFuture<Map<K, V>> graphs = cache.getAll(keys);
 ```
 
 A `AsyncLoadingCache` is a `LoadingCache` variant that computes entries on an [Executor][4] and returns a [CompletableFuture][5]. This allows utilizing caches with the popular reactive programming model.
