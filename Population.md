@@ -53,7 +53,7 @@ AsyncLoadingCache<Key, Graph> cache = Caffeine.newBuilder()
 // Lookup and asynchronously compute an entry if absent
 CompletableFuture<Key> graph = cache.get(key);
 // Lookup and asynchronously compute entries that are absent
-CompletableFuture<Map<K, V>> graphs = cache.getAll(keys);
+CompletableFuture<Map<Key, Graph>> graphs = cache.getAll(keys);
 ```
 
 A `AsyncLoadingCache` is a `LoadingCache` variant that computes entries on an [Executor][4] and returns a [CompletableFuture][5]. This allows utilizing caches with the popular reactive programming model.
