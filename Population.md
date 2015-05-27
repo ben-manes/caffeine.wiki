@@ -8,7 +8,7 @@ Cache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .removalListener(MY_LISTENER)
     .build();
-// Lookup an entry and return null if not found
+// Lookup an entry, or null if not found
 Graph graph = cache.getIfPresent(key);
 // Lookup and compute an entry if absent
 graph = cache.get(key, k -> createExpensiveGraph(key));
