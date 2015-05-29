@@ -36,7 +36,8 @@ The read/write benchmarks were run on an Azure G4 instance, the highest availabl
 | Caffeine | 181,703,298 | 365,508,966 |
 | ConcurrentLinkedHashMap | 154,771,582 | 313,892,223 |
 | LinkedHashMap_Lru | 9,209,065 | 13,598,576 |
-| Guava | 24,533,922 | 43,101,468 |
+| Guava (default) | 12,434,655 | 10,647,238 |
+| Guava (64) | 24,533,922 | 43,101,468 |
 | Ehcache2_Lru | 11,252,172 | 20,750,543 |
 | Ehcache3_Lru | 11,415,248 | 17,611,169 |
 | Infinispan_Old_Lru | 29,073,439 | 49,719,833 |
@@ -52,7 +53,8 @@ The read/write benchmarks were run on an Azure G4 instance, the highest availabl
 | Caffeine | 112,622,075 | 235,178,775 |
 | ConcurrentLinkedHashMap | 63,968,369 | 122,342,605 |
 | LinkedHashMap_Lru | 8,668,785 | 12,779,625 |
-| Guava | 22,782,431 | 37,332,090 |
+| Guava (default) | 11,782,063 | 11,886,673 |
+| Guava (64) | 22,782,431 | 37,332,090 |
 | Ehcache2_Lru | 9,472,810 | 8,471,016 |
 | Ehcache3_Lru | 10,958,697 | 17,302,523 |
 | Infinispan_Old_Lru | 22,663,359 | 37,270,102 |
@@ -68,7 +70,8 @@ The read/write benchmarks were run on an Azure G4 instance, the highest availabl
 | Caffeine | 55,281,751 | 47,482,019 |
 | ConcurrentLinkedHashMap | 23,819,597 | 39,797,969 |
 | LinkedHashMap_Lru | 10,179,891 | 10,859,549 |
-| Guava | 8,128,024 | 7,483,986 |
+| Guava (default) | 4,764,056 | 5,446,282 |
+| Guava (64) | 8,128,024 | 7,483,986 |
 | Ehcache2_Lru | 4,205,936 | 4,697,745 |
 | Ehcache3_Lru | 10,051,020 | 13,939,317 |
 | Infinispan_Old_Lru | 7,538,859 | 7,332,973 |
