@@ -26,14 +26,11 @@ In this [benchmark][5] **6 threads** concurrently read from and **2 threads** wr
 
 The read/write benchmarks were run on an Azure G4 instance, the highest available during a free trial of the major cloud providers. The machine is reported as a single socket Xeon E5-2698B v3 @ 2.00GHz (16 core, hyperthreading disabled), 224 GB, Ubuntu 15.04.
 
-
-
 #### Read (100%)
 | Unbounded | ops/s (8 threads) | ops/s (16 threads) |
 |:-:|:-:|:-:|
 | ConcurrentHashMap (v8) | 560,367,163 | 1,171,389,095 |
 | ConcurrentHashMap (v7) | 301,331,240 | 542,304,172 |
-| NonBlockingHashMap | 301,824,521 | 549,604,030 |
 | | | |
 | **Bounded** |  |  |
 | LinkedHashMap_Lru | 9,209,065 | 13,598,576 |
@@ -50,7 +47,6 @@ The read/write benchmarks were run on an Azure G4 instance, the highest availabl
 |:-:|:-:|:-:|
 | ConcurrentHashMap (v8) | 441,965,711 | 790,602,730 |
 | ConcurrentHashMap (v7) | 196,215,481 | 346,479,582 |
-| NonBlockingHashMap | 322,356,479 | 544,853,766 |
 | | | |
 | **Bounded** |  |  |
 | LinkedHashMap_Lru | 8,668,785 | 12,779,625 |
@@ -67,7 +63,6 @@ The read/write benchmarks were run on an Azure G4 instance, the highest availabl
 |:-:|:-:|:-:|
 | ConcurrentHashMap (v8) | 60,477,550 | 50,591,346 |
 | ConcurrentHashMap (v7) | 46,204,091 | 36,659,485 |
-| NonBlockingHashMap | 289,579,490 | 516,362,366 |
 | | | |
 | **Bounded** |  |  |
 | LinkedHashMap_Lru | 10,179,891 | 10,859,549 |
