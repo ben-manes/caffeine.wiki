@@ -1,4 +1,4 @@
-The benchmarks use [Java microbenchmark harness](http://openjdk.java.net/projects/code-tools/jmh/) to provide an accurate analysis. Guava was configured with a concurrency level of `64` (defaults to `4` to reduces memory usage). Infinispan "old" is a Guava-like cache that buffers the eviction policy and "new" is a rewrite using a lock-free deque.
+The benchmarks use [Java microbenchmark harness](http://openjdk.java.net/projects/code-tools/jmh/) to provide an accurate analysis. The segmented caches were configured with a concurrency level of `64` (Guava defaults to `4` to reduces memory usage). Infinispan "old" is a Guava-like cache that buffers the eviction policy and "new" is a rewrite using a lock-free deque.
 
 ## Desktop-class
 Run on a MacBook Pro i7-4870HQ CPU @ 2.50GHz (4 core) 16 GB Yosemite.
