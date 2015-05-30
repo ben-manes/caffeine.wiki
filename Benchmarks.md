@@ -13,15 +13,15 @@ In this [benchmark][3] **8 threads** concurrently read from a cache configured w
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/read.png | height = 400px ]]
 
-### Write (100%)
-In this [benchmark][4] **8 threads** concurrently write to a cache configured with a maximum size.
-
-[[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/write.png | height = 400px ]]
-
 ### Read (75%) / Write (25%)
 In this [benchmark][5] **6 threads** concurrently read from and **2 threads** write to a cache configured with a maximum size.
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/readwrite.png | height = 400px ]]
+
+### Write (100%)
+In this [benchmark][4] **8 threads** concurrently write to a cache configured with a maximum size.
+
+[[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/write.png | height = 400px ]]
 
 ## Server-class
 
