@@ -25,7 +25,15 @@ In this [benchmark][4] **8 threads** concurrently write to a cache configured wi
 
 ## Server-class
 
-The read/write benchmarks were run on an Azure G4 instance, the largest available during a free trial of the major cloud providers. The machine was reported as a single socket Xeon E5-2698B v3 @ 2.00GHz (16 core, hyperthreading disabled), 224 GB, Ubuntu 15.04.
+The benchmarks were run on an Azure G4 instance, the largest available during a free trial of the major cloud providers. The machine was reported as a single socket Xeon E5-2698B v3 @ 2.00GHz (16 core, hyperthreading disabled), 224 GB, Ubuntu 15.04.
+
+#### Compute
+
+| Cache | same key | spread |
+|:-:|:-:|:-:|
+| ConcurrentHashMap | 29,679,839 | 65,726,864 |
+| Caffeine | 1,581,524,763 | 530,182,873 |
+| Guava | 25,132,366 | 114,608,951 |
 
 #### Read (100%)
 | Unbounded | ops/s (8 threads) | ops/s (16 threads) |
