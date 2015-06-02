@@ -1,9 +1,9 @@
 The benchmarks use [Java microbenchmark harness](http://openjdk.java.net/projects/code-tools/jmh/) to provide an accurate analysis. The caches are configured as,
  * Caffeine and ConcurrentLinkedHashMap dynamically size their internal structures based on the number of CPUs
  * Guava was configured with a concurrency level of `64` (defaults to `4` to reduces memory usage)
- * Ehcache v2 is internally hardcoded to 100 segments, whereas v3 is not segmented.
- * Infinispan "old" is a Guava-like cache configured with a concurrency level of `64`.
- * Infinispan "new" is a rewrite using a lock-free deque (default in v7.2+).
+ * Ehcache v2 is internally hardcoded to 100 segments, whereas v3 is not segmented
+ * Infinispan "old" is a Guava-like cache configured with a concurrency level of `64`
+ * Infinispan "new" is a rewrite using a lock-free deque (default in v7.2+)
 
 ## Desktop-class
 Run on a MacBook Pro i7-4870HQ CPU @ 2.50GHz (4 core) 16 GB Yosemite.
