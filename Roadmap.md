@@ -30,6 +30,9 @@ Development notes for pending tasks.
   * The ticker is enabled if either statistics, expiration, or refresh are enabled
   * This causes the current time to be read for no-op calls, e.g. disabled expiration
   * On some operating systems this can significantly degrade performance
+* Reduce excessive padding
+  * Currently copy-and-pasted for quick development
+  * Uses 128-byte padding to protect from adjacent fields
 
 ### Future ###
 
