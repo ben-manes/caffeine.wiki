@@ -47,7 +47,7 @@ The benchmarks were run on an Azure G4 instance, the largest available during a 
 | ConcurrentHashMap (v7) | 301,331,240 | 542,304,172 |
 | | | |
 | **Bounded** |  |  |
-| Caffeine | 181,703,298 | 365,508,966 |
+| Caffeine | 181,703,298 | 382,355,194 |
 | ConcurrentLinkedHashMap | 154,771,582 | 313,892,223 |
 | LinkedHashMap_Lru | 9,209,065 | 13,598,576 |
 | Guava (default) | 12,434,655 | 10,647,238 |
@@ -64,7 +64,7 @@ The benchmarks were run on an Azure G4 instance, the largest available during a 
 | ConcurrentHashMap (v7) | 196,215,481 | 346,479,582 |
 | | | |
 | **Bounded** |  |  |
-| Caffeine | 112,622,075 | 235,178,775 |
+| Caffeine | 144,193,725 | 279,440,749 |
 | ConcurrentLinkedHashMap | 63,968,369 | 122,342,605 |
 | LinkedHashMap_Lru | 8,668,785 | 12,779,625 |
 | Guava (default) | 11,782,063 | 11,886,673 |
@@ -81,7 +81,7 @@ The benchmarks were run on an Azure G4 instance, the largest available during a 
 | ConcurrentHashMap (v7) | 46,204,091 | 36,659,485 |
 | | | |
 | **Bounded** |  |  |
-| Caffeine | 55,281,751 | 47,482,019 |
+| Caffeine | 55,281,751 | 48,295,360 |
 | ConcurrentLinkedHashMap | 23,819,597 | 39,797,969 |
 | LinkedHashMap_Lru | 10,179,891 | 10,859,549 |
 | Guava (default) | 4,764,056 | 5,446,282 |
