@@ -1,15 +1,19 @@
 Development notes for pending tasks.
 
 ###  Version 2.0 ###
+A major revision that includes API incompatible changes.
 
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
-    * Delete `RemovalNotification` from public API
+  * RemovalNotification retained as helper, but not used in the API
 * AsyncLocalCache
-  * Add `asMap()` view
+  * Add asMap() view of key -> futures
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
+* Add CacheWriter
+  * Simplifies support for write-through / write-behind caching, e.g. layered caches
+  * Executed synchronously within atomic block that writes/deletes the cache entry
 
 ### Code Review / Pending ###
 
