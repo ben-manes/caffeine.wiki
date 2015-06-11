@@ -7,7 +7,7 @@ A major revision that includes API incompatible changes.
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
 * AsyncLocalCache
-  * Consider extending Cache<K, CompletableFuture<V>> interface
+  * Consider extending Cache\<K, CompletableFuture\<V>> interface
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> futures
