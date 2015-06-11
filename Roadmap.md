@@ -8,7 +8,8 @@ A major revision that includes API incompatible changes.
   * RemovalNotification retained as helper, but not used in the API
 * AsyncLocalCache
   * Consider extending Cache<K, CompletableFuture<V>> interface
-    * Conflict on get(k, k -> v) with get(k, k -> future<v>)
+    * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
+    * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> futures
 * Tracing
   * Remove deprecated methods
