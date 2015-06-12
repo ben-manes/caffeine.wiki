@@ -7,6 +7,7 @@
    * [Eviction](Eviction)
    * [Removal](Removal)
    * [Refresh](Refresh)
+   * [Writer](Writer)
    * [Statistics](Statistics)
    * [Cleanup](Cleanup)
    * [Policy](Policy)
