@@ -1,6 +1,6 @@
 Development notes for pending tasks.
 
-###  Version 2.0 ###
+###  Version 2.0
 A major revision that includes API incompatible changes.
 
 * RemovalListener
@@ -15,7 +15,7 @@ A major revision that includes API incompatible changes.
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
 
-### Pending ###
+### Pending
 
 * Add CacheWriter
   * Simplifies support for write-through / write-behind caching, e.g. layered caches
@@ -33,7 +33,7 @@ A major revision that includes API incompatible changes.
   * Uses 128-byte padding to protect from adjacent fields
 * Rename SerializationAwareCopyStrategy to JavaSerializationCopyStrategy
 
-## Code Review ##
+### Code Review
 
 * Expired entries (eligible but not evicted)
   * Do all map methods screen and behave as if no entry exists?
@@ -45,7 +45,7 @@ A major revision that includes API incompatible changes.
   * Is the listener notified **after** the operation completes?
   * Is the listener sent the correct notification?
 
-### Future ###
+### Future
 
 * Collections
   * [Lazy MPMC linked queue](http://people.csail.mit.edu/edya/publications/OptimisticFIFOQueue-journal.pdf)
