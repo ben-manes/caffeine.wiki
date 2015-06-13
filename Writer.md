@@ -1,6 +1,3 @@
-CacheWriter is in early development and not yet fully integrated. This draft documents the expected usage.
-
-### Write-through and Write-back
 ```java
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
   .writer(new CacheWriter<>() {
@@ -8,29 +5,19 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
       // write to storage or secondary cache
     }
     @Override public void delete(Key key, Graph graph, RemovalCause cause) {
-      if (!cause.isEvicted()) {
-        // delete from storage or secondary cache
-      }
-    }
-  }).build(key -> createExpensiveGraph(key));
-```
-Write-through updates the cache and external resource as a single atomic cache operation.
-
-Write-back updates the cache and asynchronously updates the resource.
-
-### Victim cache
-```java
-LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
-  .writer(new CacheWriter<>() {
-    @Override public void write(Key key, Graph graph) {
-      // delete from secondary cache
-    }
-    @Override public void delete(Key key, Graph graph, RemovalCause cause) {
-      if (cause.isEvicted()) {
-        // write to secondary cache
-      }
-    }
-  }).build(key -> createExpensiveGraph(key));
+      // delete from storage or secondary cache
+    })
+  .build(key -> createExpensiveGraph(key));
 ```
 
-A victim cache is a secondary cache that stores the entries that were evicted. While this can be  implemented using a `RemovalListener`, there exists a race condition due to the listener being called after the cache operation completes.
+`CacheWriter` allows the cache to act as a facade to the underlying resource, and when combined with a `CacheLoader` all reads and writes can propagate through the cache. Writers expand the atomic operation on the cache to include synchronizing with an external resource. This means that the cache will block subsequent mutative operations for the entry until the writer completes. If the writer fails then the mapping is left unchanged and the exception propagates to the caller. While the write is in progress the previous value may be read from the cache.
+
+In a *write-through cache* the operations are performed synchronously and the cache will only be updated if the writer completes successfully. This avoids race conditions where the resource and cache are updated as independent atomic operations.
+
+In a *write-back cache* the operation to the external resource is performed asynchronously after the cache has been updated. This improves write throughput at the risk of data inconsistency, such as leaving invalid data in the cache if the write fails. This approach has may be useful to delay the writes until a specific time, limit the write rate, or batch writes operations.
+
+A *layered cache* uses multiple caches to trade off between the cache size and access latency. This is often implemented by having in-memory cache load from an external cache on a miss and propagate writes to keep the data synchronized. A *victim cache* is a variant where the evicted entries are written to the secondary cache. The `delete(K, V, RemovalCause)` allows for inspecting why the entry was removed and reacting accordingly.
+
+***
+
+**CacheWriter is in early development and not yet fully integrated. This draft documents the expected usage.**
