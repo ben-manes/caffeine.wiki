@@ -1,3 +1,7 @@
+**CacheWriter is in early development and not yet fully integrated. This draft documents the expected usage.**
+
+***
+
 ```java
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
   .writer(new CacheWriter<>() {
@@ -17,7 +21,3 @@ In a *write-through cache* the operations are performed synchronously and the ca
 In a *write-back cache* the operation to the external resource is performed asynchronously after the cache has been updated. This improves write throughput at the risk of data inconsistency, such as leaving invalid data in the cache if the write fails. This approach has may be useful to delay the writes until a specific time, limit the write rate, or batch writes operations.
 
 A *layered cache* uses multiple caches to trade off between the cache size and access latency. This is often implemented by having in-memory cache load from an external cache on a miss and propagate writes to keep the data synchronized. A *victim cache* is a variant where the evicted entries are written to the secondary cache. The `delete(K, V, RemovalCause)` allows for inspecting why the entry was removed and reacting accordingly.
-
-***
-
-**CacheWriter is in early development and not yet fully integrated. This draft documents the expected usage.**
