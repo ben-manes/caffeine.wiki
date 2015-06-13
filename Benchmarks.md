@@ -30,7 +30,7 @@ In this [benchmark][4] **8 threads** concurrently write to a cache configured wi
 
 ## Server-class
 
-The benchmarks were run on an Azure G4 instance, the largest available during a free trial of the major cloud providers. The machine was reported as a single socket Xeon E5-2698B v3 @ 2.00GHz (16 core, hyperthreading disabled), 224 GB, Ubuntu 15.04.
+The benchmarks were run on an Azure G4 instance, the largest available during a free trial from the major cloud providers. The machine was reported as a single socket Xeon E5-2698B v3 @ 2.00GHz (16 core, hyperthreading disabled), 224 GB, Ubuntu 15.04.
 
 #### Compute
 
