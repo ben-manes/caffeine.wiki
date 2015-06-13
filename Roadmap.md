@@ -1,5 +1,3 @@
-Development notes for pending tasks.
-
 ### Version 2.0
 A major revision that includes API incompatible changes.
 
