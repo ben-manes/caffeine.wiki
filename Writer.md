@@ -18,7 +18,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 
 In a *write-through cache* the operations are performed synchronously and the cache will only be updated if the writer completes successfully. This avoids race conditions where the resource and cache are updated as independent atomic operations.
 
-In a *write-back cache* the operation to the external resource is performed asynchronously after the cache has been updated. This improves write throughput at the risk of data inconsistency, such as leaving invalid state in the cache if the write fails. This approach has may be useful to delay the writes until a specific time, limit the write rate, or batch writes operations.
+In a *write-back cache* the operation to the external resource is performed asynchronously after the cache has been updated. This improves write throughput at the risk of data inconsistency, such as leaving invalid state in the cache if the write fails. This approach has may be useful to delay writes until a specific time, limit the write rate, or batch writes operations.
 
 A *layered cache* uses multiple caches to trade off between the cache size and access latency. This is often implemented by having in-memory cache load from an external cache on a miss and propagate writes to keep the data synchronized. 
 
