@@ -5,7 +5,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .build(key -> createExpensiveGraph(key));
 ```
 
-Refreshing is not quite the same as eviction. As specified in `LoadingCache.refresh(K)`, refreshing a key loads a new value for the key, possibly asynchronously. The old value (if any) is still returned while the key is being refreshed, in contrast to eviction, which forces retrievals to wait until the value is loaded anew.
+Refreshing is not quite the same as eviction. As specified in `LoadingCache.refresh(K)`, refreshing a key loads a new value for the key asynchronously. The old value (if any) is still returned while the key is being refreshed, in contrast to eviction, which forces retrievals to wait until the value is loaded anew.
 
 In contrast to `expireAfterWrite`, `refreshAfterWrite` will make a key eligible for refresh after the specified duration, but a refresh will only be actually initiated when the entry is queried. So, for example, you can specify both `refreshAfterWrite` and `expireAfterWrite` on the same cache so that the expiration timer on an entry isn't blindly reset whenever an entry becomes eligible for a refresh. If an entry isn't queried after it comes eligible for refreshing, it is allowed to expire.
 
