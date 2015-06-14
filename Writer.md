@@ -4,7 +4,7 @@
 
 ```java
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
-  .writer(new CacheWriter<>() {
+  .writer(new CacheWriter<Key, Graph>() {
     @Override public void write(Key key, Graph graph) {
       // write to storage or secondary cache
     }
