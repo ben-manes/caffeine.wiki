@@ -14,7 +14,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
   .build(key -> createExpensiveGraph(key));
 ```
 
-`CacheWriter` allows the cache to act as a facade to the underlying resource and, when combined with a `CacheLoader`, all reads and writes can propagate through the cache. Writers expand the atomic operation on the cache to include synchronizing with an external resource. This means that the cache will block subsequent mutative operations for the entry until the writer completes. If the writer fails then the mapping is left unchanged and the exception propagates to the caller. While the write is in progress the previous value may be read from the cache. Note that the `CacheWriter` is notified if the entry is explicitly created, but not when the entry is loaded as the result of a cache miss.
+`CacheWriter` allows the cache to act as a facade to the underlying resource and, when combined with a `CacheLoader`, all reads and writes can propagate through the cache. Writers expand the atomic operation on the cache to include synchronizing with an external resource. This means that the cache will block subsequent mutative operations for the entry until the writer completes. If the writer fails then the mapping is left unchanged and the exception propagates to the caller. While the write is in progress the previous value may be read from the cache. Note that the `CacheWriter` is notified if the entry is explicitly created, but not when the entry is loaded due to a cache miss.
 
 In a *write-through cache* the operations are performed synchronously and the cache will only be updated if the writer completes successfully. This avoids race conditions where the resource and cache are updated as independent atomic operations.
 
