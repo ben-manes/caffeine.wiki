@@ -1,5 +1,3 @@
-Note that these collections are currently in **Beta**. They are fully tested and supported, but the APIs and implementations have not yet been finalized.
-
 #### SingleConsumerQueue
 A lock-free queue that supports concurrent producers and is restricted to a single consumer. This implementation employs a combining backoff arena to reduce contention caused by multiple producers. The benefit of using an arena is demonstrated by adapting this [benchmark][1] where the backoff strategy was manually disabled.
 
