@@ -1,6 +1,6 @@
 * [Home](Home)
 * **Collections**
-   * [Stacks](Stacks)
+   * [ConcurrentLinkedStack](ConcurrentLinkedStack)
    * [Queues](Queues)
 * [Caches](Cache)
    * [Population](Population)
