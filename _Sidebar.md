@@ -1,7 +1,7 @@
 * [Home](Home)
 * **Collections**
    * [ConcurrentLinkedStack](ConcurrentLinkedStack)
-   * [Queues](Queues)
+   * [SingleConsumerQueue](SingleConsumerQueue)
 * [Caches](Cache)
    * [Population](Population)
    * [Eviction](Eviction)
