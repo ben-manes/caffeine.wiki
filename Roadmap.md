@@ -12,6 +12,8 @@ A major revision that includes API incompatible changes.
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
+* Arena spacing vs padding (ConcurrentLinkedStack, SingleConsumerQueue)
+  * Benchmark spacing arena elements for better false sharing avoidance.
 
 ### Pending
 
