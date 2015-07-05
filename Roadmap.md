@@ -24,10 +24,6 @@ A major revision that includes API incompatible changes.
   * Spec says that listeners must be notified in sequence of key operations
   * All implementations use asynchronous (unordered) notifications on eviction
   * Implement race handling to delay a events until the preceding evict is sent
-* Ticker should only be read from when needed
-  * The ticker is enabled if either statistics, expiration, or refresh are enabled
-  * This causes the current time to be read for no-op calls, e.g. disabled expiration
-  * On some operating systems this can significantly degrade performance (Mac, Windows)
 * Reduce excessive padding
   * Currently copy-and-pasted for quick development
   * Uses 128-byte padding to protect from adjacent fields
