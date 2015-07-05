@@ -12,8 +12,7 @@ A major revision that includes API incompatible changes.
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
-* Arena spacing vs padding (ConcurrentLinkedStack, SingleConsumerQueue)
-  * Benchmark spacing arena elements for better false sharing avoidance.
+* Rename SerializationAwareCopyStrategy to JavaSerializationCopyStrategy
 
 ### Pending
 
@@ -27,7 +26,8 @@ A major revision that includes API incompatible changes.
 * Reduce excessive padding
   * Currently copy-and-pasted for quick development
   * Uses 128-byte padding to protect from adjacent fields
-* Rename SerializationAwareCopyStrategy to JavaSerializationCopyStrategy
+* Arena spacing vs padding (ConcurrentLinkedStack, SingleConsumerQueue)
+  * Benchmark spacing arena elements for better false sharing avoidance.
 
 ### Code Review
 
@@ -44,7 +44,6 @@ A major revision that includes API incompatible changes.
 ### Future
 
 * Collections
-  * [Lazy MPMC linked queue](http://people.csail.mit.edu/edya/publications/OptimisticFIFOQueue-journal.pdf)
   * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
 * Simulator
   * Add weight and expiration support
