@@ -34,11 +34,10 @@ A major revision that includes API incompatible changes.
 * Expired entries (eligible but not evicted)
   * Do all map methods screen and behave as if no entry exists?
   * Are the statistics recorded as a miss?
+  * Is the listener sent the correct notification?
 * Reference collected values (eligible but not evicted)
   * Do all map methods screen and behave as if no entry exists?
   * Are the statistics recorded as a miss?
-* Removal listener notification
-  * Is the listener notified **after** the operation completes?
   * Is the listener sent the correct notification?
 
 ### Future
