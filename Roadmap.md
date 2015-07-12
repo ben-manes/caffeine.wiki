@@ -29,14 +29,6 @@ A major revision that includes API incompatible changes.
 * Arena spacing vs padding (ConcurrentLinkedStack, SingleConsumerQueue)
   * Benchmark spacing arena elements for better false sharing avoidance.
 
-### Code Review
-
-* Review usage of relaxed reads
-* Are the statistics recorded correctly?
-* Reference collected values (eligible but not evicted)
-  * Do all map methods screen and behave as if no entry exists?
-  * Is the listener sent the correct notification?
-
 ### Future
 
 * Collections
