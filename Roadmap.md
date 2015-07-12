@@ -12,17 +12,9 @@ A major revision that includes API incompatible changes.
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
-* Rename SerializationAwareCopyStrategy to JavaSerializationCopyStrategy
 
 ### Pending
 
-* Add CacheWriter
-  * Simplifies support for write-through / write-behind caching, e.g. layered caches
-  * Executed synchronously within atomic block that writes/deletes the cache entry
-* JCache eviction listener ordering
-  * Spec says that listeners must be notified in sequence of key operations
-  * All implementations use asynchronous (unordered) notifications on eviction
-  * Implement race handling to delay a events until the preceding evict is sent
 * Reduce excessive padding
   * Currently copy-and-pasted for quick development
   * Uses 128-byte padding to protect from adjacent fields
