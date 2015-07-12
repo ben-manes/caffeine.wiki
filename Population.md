@@ -20,7 +20,7 @@ cache.invalidate(key);
 
 The `Cache` interface allows for explicit control of retrieving, updating, and invalidating entries.
 
-Entries may be inserted into the cache directly with `cache.put(key, value)`. This overwrites any previous entry in the cache for the specified key. Changes can also be made to a cache using any of the [ConcurrentMap][1] methods exposed by the `Cache.asMap()` view. 
+Entries may be inserted into the cache directly with `cache.put(key, value)`. This overwrites any previous entry in the cache for the specified key. Changes can also be made to a cache using any of the [ConcurrentMap][concurrent-map] methods exposed by the `Cache.asMap()` view. 
 
 ### Loading
 
@@ -56,12 +56,13 @@ CompletableFuture<Key> graph = cache.get(key);
 CompletableFuture<Map<Key, Graph>> graphs = cache.getAll(keys);
 ```
 
-A `AsyncLoadingCache` is a `LoadingCache` variant that computes entries on an [Executor][4] and returns a [CompletableFuture][5]. This allows utilizing caches with the popular reactive programming model.
+A `AsyncLoadingCache` is a `LoadingCache` variant that computes entries on an [Executor][executor] and returns a [CompletableFuture][future]. This allows utilizing caches with the popular reactive programming model.
 
 The `synchronous()` view provides a `LoadingCache` that blocks until the asynchronous computation completes.
 
-[1]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
-[2]: http://docs.oracle.com/javase/8/docs/api/java/lang/ref/WeakReference.html
-[3]: http://docs.oracle.com/javase/8/docs/api/java/lang/ref/SoftReference.html
-[4]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
-[5]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html
+The default executor is [ForkJoinPool.commonPool()][fork-join] and can be overridden via `Caffeine.executor(Executor)`.
+
+[concurrent-map]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
+[executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
+[fork-join]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html
+[future]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html
