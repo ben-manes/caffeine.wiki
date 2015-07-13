@@ -14,6 +14,8 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 
 The `CacheWriter` is notified when an entry is created or mutated (`Cache.put`), or removed for any reason. A mapping that is loaded (e.g. `LoadingCache.get`) or computed (e.g. `Map.computeIfAbsent`) due to a cache miss is not communicated.
 
+Note that the `CacheWriter` is not supported by `AsyncLoadingCache`.
+
 ### Write Modes
 
 A `CacheWriter` may be used to implement a write-through or write-back cache.
