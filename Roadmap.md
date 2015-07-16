@@ -13,14 +13,6 @@ A major revision that includes API incompatible changes.
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
 
-### Pending
-
-* Reduce excessive padding
-  * Currently copy-and-pasted for quick development
-  * Uses 128-byte padding to protect from adjacent fields
-* Arena spacing vs padding (ConcurrentLinkedStack, SingleConsumerQueue)
-  * Benchmark spacing arena elements for better false sharing avoidance.
-
 ### Future
 
 * Collections
