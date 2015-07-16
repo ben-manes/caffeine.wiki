@@ -36,4 +36,4 @@ A *victim cache* is a layering variant where the evicted entries are written to 
 
 A `CacheWriter` may be used to publish to synchronous listeners.
 
-A *synchronous listener* receives event notifications in order that operations occur on the cache for a given key. The listener may either block the cache operation or be performed asynchronously. This type of listener is most often useful for replication or constructing a distributed cache.
+A *synchronous listener* receives event notifications in the order that the operations occur on the cache for a given key. The listener may either block the cache operation or queue the event in-order to be performed asynchronously. This type of listener is most often useful for replication or constructing a distributed cache.
