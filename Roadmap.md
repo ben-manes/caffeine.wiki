@@ -24,7 +24,6 @@ A major revision that includes API incompatible changes.
     * [2Q][1] and [OpenBSD's adaption][2]
     * [LIRS][3]
     * [Clock-Pro][4]
-    * [TinyLFU][5]
 
 [1]: http://www.vldb.org/conf/1994/P439.PDF
 [2]: http://www.tedunangst.com/flak/post/2Q-buffer-cache-algorithm
