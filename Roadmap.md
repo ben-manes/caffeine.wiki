@@ -18,7 +18,7 @@ A major revision that includes API incompatible changes.
 * Collections
   * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
 * Simulator
-  * Add traces ([wikipedia][6])
+  * Add traces ([wikipedia][6], [pagecounts][7])
   * Add weight and expiration support
   * Advanced eviction policies
     * [2Q][1] and [OpenBSD's adaption][2]
@@ -32,3 +32,4 @@ A major revision that includes API incompatible changes.
 [4]: http://web.cse.ohio-state.edu/~zhang/clockpro-usenix-05.html
 [5]: http://www.cs.technion.ac.il/~gilga/TinyLFU_PDP2014.pdf
 [6]: http://www.wikibench.eu/?page_id=60
+[7]: http://dumps.wikimedia.org/other/pagecounts-raw/
