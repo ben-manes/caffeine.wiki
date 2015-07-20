@@ -13,17 +13,28 @@ A major revision that includes API incompatible changes.
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
 
+### Current
+
+* Evaluate and (potentially) adopt an improvement over the LRU policy.
+  * Implement eviction policies in the simulator
+    * [2Q][1] and [OpenBSD's adaption][2]
+    * [LIRS][3]
+    * [Clock-Pro][4]
+    * ...
+  * Acquire traces from production workloads to understand the trade-offs
+    * [Wikipedia][6] ([pagecounts][7])
+    * ... (Contributions appreciated!)
+
 ### Future
 
 * Collections
   * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
 * Simulator
-  * Add traces ([wikipedia][6], [pagecounts][7])
   * Add weight and expiration support
-  * Advanced eviction policies
-    * [2Q][1] and [OpenBSD's adaption][2]
-    * [LIRS][3]
-    * [Clock-Pro][4]
+* Consider encoding the linked lists as arrays
+  * 64-bit reference becomes 32-bit int (only if compressed OOPS is not enabled)
+  * Better caching effects due to contiguous data
+  * Cons: Limits the size (2B entries), cost is minimal due to maintenance done using ForkJoinPool
 
 [1]: http://www.vldb.org/conf/1994/P439.PDF
 [2]: http://www.tedunangst.com/flak/post/2Q-buffer-cache-algorithm
