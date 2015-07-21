@@ -1,6 +1,21 @@
+### Current
+
+* Evaluate eviction policies that improve upon LRU
+  * Implement eviction policies in the simulator
+    * [2Q][1] and [OpenBSD's adaption][2]
+    * [LIRS][3]
+    * [Clock-Pro][4]
+    * ...
+  * Acquire traces from production workloads to understand the trade-offs
+    * [Wikipedia][6] ([pagecounts][7])
+    * ... (Contributions appreciated!)
+* Review lambda usages to avoid closure allocations when possible
+
 ### Version 2.0
 A major revision that includes API incompatible changes.
 
+* Potentially adopt alternative eviction policy
+  * Based on simulation analysis and algorithm compatibilities
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
@@ -12,19 +27,6 @@ A major revision that includes API incompatible changes.
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
-
-### Current
-
-* Evaluate and (potentially) adopt an improvement over the LRU policy.
-  * Implement eviction policies in the simulator
-    * [2Q][1] and [OpenBSD's adaption][2]
-    * [LIRS][3]
-    * [Clock-Pro][4]
-    * ...
-  * Acquire traces from production workloads to understand the trade-offs
-    * [Wikipedia][6] ([pagecounts][7])
-    * ... (Contributions appreciated!)
-* Review lambda usages to avoid closure allocations when possible
 
 ### Future
 
