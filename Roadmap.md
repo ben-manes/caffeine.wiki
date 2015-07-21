@@ -9,7 +9,6 @@
   * Acquire traces from production workloads to understand the trade-offs
     * [Wikipedia][6] ([pagecounts][7])
     * ... (Contributions appreciated!)
-* Review lambda usages to avoid closure allocations when possible
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
