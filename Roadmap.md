@@ -9,6 +9,7 @@
   * Acquire traces from production workloads to understand the trade-offs
     * [Wikipedia][6] ([pagecounts][7])
     * ... (Contributions appreciated!)
+* Benchmark arena spacing vs padding for better false sharing avoidance
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
