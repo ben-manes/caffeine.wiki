@@ -5,7 +5,7 @@
     * [2Q][1] and [OpenBSD's adaption][2]
     * [LIRS][3]
     * [Clock-Pro][4]
-    * ...
+    * ... (Contributions appreciated!)
   * Acquire traces from production workloads to understand the trade-offs
     * [Wikipedia][6] ([pagecounts][7])
     * ... (Contributions appreciated!)
