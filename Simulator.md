@@ -15,7 +15,7 @@ gradlew simulator:run -Dcaffeine.simulator.source=file -Dcaffeine.simulator.file
 gradlew simulator:run -Dcaffeine.simulator.source=synthetic -Dcaffeine.simulator.synthetic.size=1000
 ```
 
-A report is printed to the console to display the hit rate of the eviction policies being evaluated. For example,
+A report can be printed to the console or file and displays the hit rate of the eviction policies that were evaluated. For example,
 
 ```
 ╔═════════════════════════════╤══════════╤══════════╤═══════════╤══════════╗
