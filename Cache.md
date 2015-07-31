@@ -1,4 +1,4 @@
-A Cache is similar to [ConcurrentMap][concurrent-map], but not quite the same. The most fundamental difference is that a [ConcurrentMap][1] persists all elements that are added to it until they are explicitly removed. A `Cache` on the other hand is generally configured to evict entries automatically, in order to constrain its memory footprint. In some cases a `LoadingCache` or `AsyncLoadingCache` can be useful even if it doesn't evict entries, due to its automatic cache loading.
+A Cache is similar to [ConcurrentMap][concurrent-map], but not quite the same. The most fundamental difference is that a [ConcurrentMap][concurrent-map] persists all elements that are added to it until they are explicitly removed. A `Cache` on the other hand is generally configured to evict entries automatically, in order to constrain its memory footprint. In some cases a `LoadingCache` or `AsyncLoadingCache` can be useful even if it doesn't evict entries, due to its automatic cache loading.
 
 Caffeine provide flexible construction to create a cache with a combination of the following features:
  * [automatic loading of entries][population] into the cache, optionally asynchronously
