@@ -7,7 +7,7 @@
     * [Clock-Pro][4]
     * ... (Contributions appreciated!)
   * Acquire traces from production workloads to understand the trade-offs
-    * [Internet Traffic Archive](http://cs-www.bu.edu/faculty/crovella/paper-archive/TR-95-010/paper.html)
+    * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
     * ... (Contributions appreciated!)
 * Benchmark arena spacing vs padding for better false sharing avoidance
 
