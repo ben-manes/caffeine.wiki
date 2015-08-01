@@ -2,12 +2,12 @@
 
 * Evaluate eviction policies that improve upon LRU
   * Implement eviction policies in the simulator
-    * [2Q][1] and [OpenBSD's adaption][2]
+    * [OpenBSD's 2Q adaption][2]
     * [LIRS][3]
     * [Clock-Pro][4]
     * ... (Contributions appreciated!)
   * Acquire traces from production workloads to understand the trade-offs
-    * [Wikipedia][6] ([pagecounts][7])
+    * [Internet Traffic Archive](http://cs-www.bu.edu/faculty/crovella/paper-archive/TR-95-010/paper.html)
     * ... (Contributions appreciated!)
 * Benchmark arena spacing vs padding for better false sharing avoidance
 
@@ -39,7 +39,6 @@ A major revision that includes API incompatible changes.
   * Better caching effects due to contiguous data
   * Cons: Limits the size (2B entries), cost is minimal due to maintenance done using ForkJoinPool
 
-[1]: http://www.vldb.org/conf/1994/P439.PDF
 [2]: http://www.tedunangst.com/flak/post/2Q-buffer-cache-algorithm
 [3]: http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/abs02-6.html
 [4]: http://web.cse.ohio-state.edu/~zhang/clockpro-usenix-05.html
