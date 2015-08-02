@@ -8,6 +8,7 @@
     * ... (Contributions appreciated!)
   * Acquire traces from production workloads to understand the trade-offs
     * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
+    * [SNIA](http://iotta.snia.org/)
     * ... (Contributions appreciated!)
 * Benchmark arena spacing vs padding for better false sharing avoidance
 
