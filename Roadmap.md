@@ -2,7 +2,6 @@
 
 * Evaluate eviction policies that improve upon LRU
   * Implement eviction policies in the simulator
-    * [OpenBSD's 2Q adaption][2]
     * [LIRS][3]
     * [Clock-Pro][4]
     * ... (Contributions appreciated!)
@@ -17,6 +16,7 @@ A major revision that includes API incompatible changes.
 
 * Potentially adopt alternative eviction policy
   * Based on simulation analysis and algorithm compatibilities
+  * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
