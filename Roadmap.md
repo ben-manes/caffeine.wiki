@@ -25,6 +25,8 @@ A major revision that includes API incompatible changes.
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> futures
+* Stats
+  * Show disabled stats as either `-1` or provide a flag on `Policy`
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
