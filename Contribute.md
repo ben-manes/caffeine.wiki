@@ -2,7 +2,7 @@ To get started, [sign the Contributor License Agreement](https://www.clahub.com/
 
 #### IDE
 
-Eclipse users will need to install either the [Gradle STS plugin](https://github.com/spring-projects/eclipse-integration-gradle#installing-gradle-tooling-from-update-site) or official [Buildship plugin](https://github.com/eclipse/buildship/blob/master/docs/user/Installation.md) (under development). These plugins support importing Gradle projects. When using the STS plugin, select `Use hierarchical project names`.
+Eclipse users will need to install either the [Gradle STS plugin](https://github.com/spring-projects/eclipse-integration-gradle#installing-gradle-tooling-from-update-site) or official [Buildship plugin](http://marketplace.eclipse.org/content/buildship-gradle-integration) (under development). These plugins support importing Gradle projects. When using the STS plugin, select `Use hierarchical project names`.
 
 The project uses code generation to optimize the memory overhead for a particular cache configuration. Unfortunately the IDEs may not know, yet, to perform this task when compiling. You may need to build from the command line and reimport in order to have the generated source folders appear in the project.
 
