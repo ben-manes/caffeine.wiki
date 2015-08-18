@@ -10,6 +10,7 @@
     * [SNIA](http://iotta.snia.org/)
     * ... (Contributions appreciated!)
 * Benchmark arena spacing vs padding for better false sharing avoidance
+* Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
