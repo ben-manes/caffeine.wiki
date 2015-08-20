@@ -6,8 +6,9 @@
     * [Clock-Pro][4]
     * ... (Contributions appreciated!)
   * Acquire traces from production workloads to understand the trade-offs
-    * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
     * [SNIA](http://iotta.snia.org/)
+    * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
+    * [UMass Trace Repository](http://traces.cs.umass.edu/index.php)
     * ... (Contributions appreciated!)
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
