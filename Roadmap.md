@@ -32,7 +32,7 @@ A major revision that includes API incompatible changes.
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
 * CacheLoader
-  * Revisit having `load` throw a checked exception (forget why it was decided against)
+  * Revisit having loads throw checked exceptions (forgot why it was decided against)
 
 ### Future
 
