@@ -2,8 +2,6 @@
 
 * Evaluate eviction policies that improve upon LRU
   * Implement eviction policies in the simulator
-    * [LIRS][3]
-    * [Clock-Pro][4]
     * ... (Contributions appreciated!)
   * Acquire traces from production workloads to understand the trade-offs
     * [SNIA](http://iotta.snia.org/)
@@ -45,10 +43,3 @@ A major revision that includes API incompatible changes.
   * 64-bit reference becomes 32-bit int (only if compressed OOPS is not enabled)
   * Better caching effects due to contiguous data
   * Cons: Limits the size (2B entries), cost is minimal due to maintenance done using ForkJoinPool
-
-[2]: http://www.tedunangst.com/flak/post/2Q-buffer-cache-algorithm
-[3]: http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/abs02-6.html
-[4]: http://web.cse.ohio-state.edu/~zhang/clockpro-usenix-05.html
-[5]: http://www.cs.technion.ac.il/~gilga/TinyLFU_PDP2014.pdf
-[6]: http://www.wikibench.eu/?page_id=60
-[7]: http://dumps.wikimedia.org/other/pagecounts-raw/
