@@ -2,7 +2,7 @@
 
 * Evaluate eviction policies that improve upon LRU
   * Implement eviction policies in the simulator
-    * ... (Contributions appreciated!)
+    * Contributions appreciated!
   * Acquire traces from production workloads to understand the trade-offs
     * [SNIA](http://iotta.snia.org/)
     * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
