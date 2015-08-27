@@ -7,7 +7,7 @@
     * [SNIA](http://iotta.snia.org/)
     * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
     * [UMass Trace Repository](http://traces.cs.umass.edu/index.php)
-    * ... (Contributions appreciated!)
+    * Contributions appreciated!
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
 
