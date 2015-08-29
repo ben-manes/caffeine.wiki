@@ -2,7 +2,7 @@
 * **Collections**
    * [ConcurrentLinkedStack](ConcurrentLinkedStack)
    * [SingleConsumerQueue](SingleConsumerQueue)
-* [Caches](Cache)
+* **Caches**
    * [Population](Population)
    * [Eviction](Eviction)
    * [Removal](Removal)
