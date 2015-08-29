@@ -16,6 +16,8 @@ To improve integration, [JSR-107 JCache](JCache) and [Guava](Guava) adapters are
 
 The [tracing](Tracing) and [simulation](Simulator) extensions allow for offline investigation of cache performance and tuning. For developers needing to write custom caches the variety of policies may help determine which is the best fit for a particular use-case.
 
+Contributions are welcome. Please read the [design document][design-doc], [developer setup guide][contribute], and [roadmap](https://github.com/ben-manes/caffeine/wiki/Roadmap).
+
 [guava]: https://github.com/google/guava
 [clhm]: https://code.google.com/p/concurrentlinkedhashmap
 [guava-cache]: https://code.google.com/p/guava-libraries/wiki/CachesExplained
@@ -28,3 +30,5 @@ The [tracing](Tracing) and [simulation](Simulator) extensions allow for offline 
 [listener]: https://github.com/ben-manes/caffeine/wiki/Removal
 [writer]: https://github.com/ben-manes/caffeine/wiki/Writer
 [statistics]: https://github.com/ben-manes/caffeine/wiki/Statistics
+[design-doc]: https://github.com/ben-manes/caffeine/wiki/Design
+[contribute]: https://github.com/ben-manes/caffeine/wiki/Contribute
