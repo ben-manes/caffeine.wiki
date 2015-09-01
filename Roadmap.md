@@ -10,6 +10,9 @@
     * Contributions appreciated!
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
+  * This only happened on a synthetic load test so FJ was thrashing
+  * To combat that, our benchmarks use a single-threaded FJ pool
+  * A little smarter scheduling should resolve this quirk
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
