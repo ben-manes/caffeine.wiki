@@ -8,6 +8,10 @@
     * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
     * [UMass Trace Repository](http://traces.cs.umass.edu/index.php)
     * Contributions appreciated!
+* Evolve [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java), our novel replacement policy with near optimal hit rate
+  * Comparable to LIRS, exceeds ARC, in hit rate without requiring non-resident entries (keys)
+  * Optimize the cpu and memory overhead of the frequency sketch
+  * Evaluate trade-offs in comparison to LIRS
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
