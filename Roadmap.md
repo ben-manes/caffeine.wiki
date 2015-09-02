@@ -31,7 +31,7 @@ A major revision that includes API incompatible changes.
   * Consider extending Cache\<K, CompletableFuture\<V>> interface
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
-  * Add asMap() view of key -> futures
+  * Add asMap() view of key -> future
 * Stats
   * Show disabled stats as either `-1` or provide a flag on `Policy`
 * Tracing
@@ -39,6 +39,8 @@ A major revision that includes API incompatible changes.
   * Use snake case for system properties (consistency with Typesafe Config library)
 * CacheLoader
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
+* JCache
+  * Rename CopyStrategy to Copier
 
 ### Future
 
