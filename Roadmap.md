@@ -6,10 +6,10 @@
     * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
     * [UMass Trace Repository](http://traces.cs.umass.edu/index.php)
     * Contributions appreciated!
-  * Decide between [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java) and [LIRS](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java)
-  * Comparable hit rates across all traces
-  * LIRS: Bound the number of non-resident entries
-  * EQ: Optimize sketch algorithm to reduce memory and cpu cost
+  * Decide between [LIRS](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java) and [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java)
+    * Comparable hit rates across all traces
+    * LIRS: Bound the number of non-resident entries
+    * EQ: Optimize sketch algorithm to reduce memory and cpu cost
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
