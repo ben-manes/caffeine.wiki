@@ -8,8 +8,10 @@
     * Contributions appreciated!
   * Decide between [LIRS](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java) and [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java)
     * Comparable hit rates across all traces
-    * LIRS: Bound the number of non-resident entries
+    * LIRS: Complexity with high non-resident memory usage
     * EQ: Optimize sketch algorithm to reduce memory and cpu cost
+      * Reducing to 1/16th is straightforward; to 1/64th is possible
+      * Doug Lea supports our preference to adopt this approach if memory can be tamed
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
@@ -35,6 +37,7 @@ A major revision that includes API incompatible changes.
 * Tracing
   * Remove deprecated methods
   * Use snake case for system properties (consistency with Typesafe Config library)
+  * This package may be removed entirely after integrating a optimal replacement policy
 * CacheLoader
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
 * JCache
