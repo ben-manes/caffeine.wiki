@@ -42,6 +42,10 @@ A major revision that includes API incompatible changes.
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
 * JCache
   * Rename CopyStrategy to Copier
+* Misc
+  * Remove NonReentrantLock (embed usage)
+  * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
+  * Review ConcurrentLinkedStack for promotion out of Beta status
 
 ### Future
 
