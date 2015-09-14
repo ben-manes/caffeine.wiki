@@ -6,12 +6,9 @@
     * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
     * [UMass Trace Repository](http://traces.cs.umass.edu/index.php)
     * Contributions appreciated!
-  * Decide between [LIRS](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java) and [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java)
-    * Comparable hit rates across all traces
-    * LIRS: Complexity with high non-resident memory usage
-    * EQ: Optimize sketch algorithm to reduce memory and cpu cost
-      * Reducing to 1/16th is straightforward; to 1/64th is possible
-      * Doug Lea supports adopting this approach if memory can be tamed
+  * Integrate [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java)
+    * Optimize sketch algorithm to reduce memory and cpu cost
+    * Implement policy within cache and write tests 
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
