@@ -1,14 +1,8 @@
 ### Current
 
-* Evaluate eviction policies that improve upon LRU
-  * Acquire traces from production workloads to understand the trade-offs
-    * [SNIA](http://iotta.snia.org/)
-    * [Internet Traffic Archive](http://ita.ee.lbl.gov/html/traces.html)
-    * [UMass Trace Repository](http://traces.cs.umass.edu/index.php)
-    * Contributions appreciated!
-  * Integrate [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java)
-    * Optimize sketch algorithm to reduce memory and cpu cost
-    * Implement policy within cache and write tests 
+* Replace `LRU` with [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java) eviction policy
+  * Based on simulation analysis this has optimal performance and a low footprint
+  * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
 * Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
@@ -18,9 +12,7 @@
 ### Version 2.0
 A major revision that includes API incompatible changes.
 
-* Potentially adopt alternative eviction policy
-  * Based on simulation analysis and algorithm compatibilities
-  * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
+* Adopt alternative eviction policy
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
