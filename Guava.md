@@ -58,7 +58,7 @@ entry. If the Guava adapters are used, Caffeine will behave as Guava does if bui
 
 #### Computing as a Map
 
-Guava inherits the non-atomic `ConcurrentMap` default computing methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
+Guava inherits the non-atomic `ConcurrentMap` default methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
 
 #### CacheStats
 
