@@ -1,3 +1,7 @@
+#### Computing
+
+[ConcurrentLinkedHashMap][1] inherits the non-atomic `ConcurrentMap` default computing methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
+
 #### Weigher
 
 [ConcurrentLinkedHashMap][1] requires a minimum weight of 1. Like Guava, Caffeine allows a minimum weight of 0 to indicate that the entry will not be evicted due to a size-based policy.
@@ -5,10 +9,6 @@
 #### Asynchronous notifications
 
 [ConcurrentLinkedHashMap][1] processes eviction notifications from a queue that any calling thread may take from. Caffeine delegates to the configured executor (default: [ForkJoinPool.commonPool()][2]).
-
-#### Computing as a Map
-
-Guava inherits the non-atomic `ConcurrentMap` default computing methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
 
 #### Snapshot views
 
