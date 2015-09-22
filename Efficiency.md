@@ -28,7 +28,7 @@ This trace is provided by the authors of the LIRS algorithm and exhibits a loopi
 ...
 
 ##### GZip
-This trace is provided by UCSD CS-240a and demonstrates exhibits a high time locality and low frequency pattern. 
+This trace is provided by UCSD CS-240a and exhibits a high time locality and low frequency pattern. 
 
 ...
 
