@@ -21,8 +21,8 @@
      * [CLHM](ConcurrentLinkedHashMap)
    * **Performance**
      * [Design](Design)
-     * [Benchmarks](Benchmarks)
      * [Efficiency](Efficiency)
+     * [Benchmarks](Benchmarks)
      * [Memory Overhead](Memory-overhead)
 * [Roadmap](Roadmap)
 * [How to Contribute](Contribute)
