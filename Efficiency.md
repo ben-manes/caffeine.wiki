@@ -15,8 +15,40 @@ For Caffeine 2.0 the `Window TinyLfu` policy was chosen due to its optimal hit r
 [W-TinyLfu][wtlfu-code]...
 
 #### Simulations
+The eviction policies are compared against [Bélády's optimal][optimal-code] for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
+
+##### Wikipedia
+[WikiBench][wikibench] provides a trace of 10% of all user requests issued to Wikipedia. This workload follows a [Zipf distribution](https://en.wikipedia.org/wiki/Zipf%27s_law), which is the pattern that most application exhibit.
+
+...
+
+##### Glimpse
+This trace is provided by the authors of the LIRS algorithm and exhibits a looping access pattern.
+
+...
+
+##### GZip
+This trace is provided by UCSD CS-240a demonstrates a program access exhibiting high time locality and low frequency. 
+
+...
+
+For tiny caches Window TinyLfu mimics an LFU policy because the window is too small capture the highly temporal, low frequent entries. As the size increases, the window becomes large that the policy has an optimal hit rate.
+
+##### Database
+This trace is provided by the authors of the ARC algorithm and is described as "a database server running at a commercial site running an ERP application on top of a commercial database."
+
+...
+
+##### OLTP
+This trace is provided by the authors of the ARC algorithm and "contains references to a CODASYL database for a one hour period."
+
+...
+
+#### Conclusions
 
 
 [arc-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/adaptive/ArcPolicy.java
 [lirs-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java
 [wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java
+[optimal-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/opt/ClairvoyantPolicy.java
+[wikibench]: http://www.wikibench.eu
