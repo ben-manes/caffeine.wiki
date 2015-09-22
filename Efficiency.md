@@ -28,11 +28,9 @@ This trace is provided by the authors of the LIRS algorithm and exhibits a loopi
 ...
 
 ##### GZip
-This trace is provided by UCSD CS-240a demonstrates a program access exhibiting high time locality and low frequency. 
+This trace is provided by UCSD CS-240a and demonstrates exhibits a high time locality and low frequency pattern. 
 
 ...
-
-For tiny caches Window TinyLfu mimics an LFU policy because the window is too small capture the highly temporal, low frequent entries. As the size increases, the window becomes large that the policy has an optimal hit rate. By requiring that the window is at least 1 the policy is able to perform optimally in this workload. The original TinyLfu policy is included to show the value of the window.
 
 ##### Database
 This trace is provided by the authors of the ARC algorithm and is described as "a database server running at a commercial site running an ERP application on top of a commercial database."
@@ -49,6 +47,6 @@ This trace is provided by the authors of the ARC algorithm and "contains referen
 
 [arc-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/adaptive/ArcPolicy.java
 [lirs-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java
-[wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java
+[wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/WindowTinyLfuPolicy.java
 [optimal-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/opt/ClairvoyantPolicy.java
 [wikibench]: http://www.wikibench.eu
