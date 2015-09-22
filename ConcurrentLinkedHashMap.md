@@ -6,6 +6,10 @@
 
 [ConcurrentLinkedHashMap][1] processes eviction notifications from a queue that any calling thread may take from. Caffeine delegates to the configured executor (default: [ForkJoinPool.commonPool()][2]).
 
+#### Computing as a Map
+
+Guava inherits the non-atomic `ConcurrentMap` default computing methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
+
 #### Snapshot views
 
 [ConcurrentLinkedHashMap][1] supports snapshot views in retention order. Caffeine provides this functionality in `Policy.Eviction`, obtained through `Cache.policy()`, where `ascendingMapWithLimit` is `coldest` and `descendingMapWithLimit` is `hottest`.
