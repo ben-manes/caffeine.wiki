@@ -22,6 +22,7 @@
    * **Performance**
      * [Design](Design)
      * [Benchmarks](Benchmarks)
+     * [Efficiency](Efficiency)
      * [Memory Overhead](Memory-overhead)
 * [Roadmap](Roadmap)
 * [How to Contribute](Contribute)
