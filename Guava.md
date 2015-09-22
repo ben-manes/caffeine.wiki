@@ -56,6 +56,10 @@ refresh. Caffeine returns the null value and, if the computation was due to a re
 entry. If the Guava adapters are used, Caffeine will behave as Guava does if built with a Guava
 `CacheLoader`.
 
+#### Computing as a Map
+
+Guava inherits the non-atomic `ConcurrentMap` default computing methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
+
 #### CacheStats
 
 Guava's `CacheStats.loadExceptionCount()` and `CacheStats.loadExceptionRate()` are renamed to
