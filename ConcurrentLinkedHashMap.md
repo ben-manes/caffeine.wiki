@@ -1,6 +1,6 @@
 #### Computing
 
-[ConcurrentLinkedHashMap][1] inherits the non-atomic `ConcurrentMap` default computing methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
+[ConcurrentLinkedHashMap][1] inherits the non-atomic `ConcurrentMap` default methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
 
 #### Weigher
 
