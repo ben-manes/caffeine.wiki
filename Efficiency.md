@@ -6,15 +6,19 @@ __Work in Progress__
 For __Caffeine 2.0__ the `Window TinyLfu` policy was chosen due to its optimal hit rate, low memory footprint, and simplicity.
 
 #### Adaptive Replacement Cache
-[ARC][arc-code]...
+[ARC][arc-code] uses a queue for items that are seen once, a queue for items seen multiple times (T2), and non-resident queues for evicted items that are being monitored. The maximum size of the queues is adjusted dynamically based on the workload patterns and effectiveness of the cache. 
+
+The policy is simple to implement, but requires that the cache size is doubled in order to retain evicted keys.
 
 #### Low Inter-reference Recency Set
-[LIRS][lirs-code]...
+[LIRS][lirs-code] organizes blocks by their inter-reference recency (IRR) and groups entries as either having a low (LIR) or high (HIR) recency. A LIR entry is preferable to retain in the cache and evicted HIR entries may be retained as non-resident HIR entries. This allows a non-resident HIR entry to be promoted to a LIR entry shortly after a cache miss.
+
+The policy complicated to implement and it achieves its maximum efficiency when the cache size is tripled in order to retain evicted keys.
 
 #### Window TinyLfu
 [W-TinyLfu][wtlfu-code] uses a small admission `LRU` queue that evicts to a large `LRU` queue if accepted by the `TinyLfu` admission policy. `TinyLfu` is a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate in when entries exhibit a high temporal, low frequency pattern which would otherwise be rejected by the admission policy. This configuration allows the cache to estimate the frequency and recency of an entry with low overhead.
 
-This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate.
+This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate. Unlike `ARC` and `LIRS` it does not retain non-resident keys.
 
 #### Simulations
 The eviction policies are compared against [Bélády's optimal][optimal-code] for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
