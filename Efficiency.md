@@ -13,7 +13,7 @@ The policy is simple to implement, but requires that the cache size is doubled i
 #### Low Inter-reference Recency Set
 [LIRS][lirs-code] organizes blocks by their inter-reference recency (IRR) and groups entries as either having a low (LIR) or high (HIR) recency. A LIR entry is preferable to retain in the cache and evicted HIR entries may be retained as non-resident HIR entries. This allows a non-resident HIR entry to be promoted to a LIR entry shortly after a cache miss.
 
-The policy complicated to implement and it achieves its maximum efficiency when the cache size is tripled in order to retain evicted keys.
+The policy is complicated to implement and only achieves its maximum efficiency when the cache size is tripled in order to retain evicted keys.
 
 #### Window TinyLfu
 [W-TinyLfu][wtlfu-code] uses a small admission `LRU` queue that evicts to a large `LRU` queue if accepted by the `TinyLfu` admission policy. `TinyLfu` is a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate in when entries exhibit a high temporal, low frequency pattern which would otherwise be rejected by the admission policy. This configuration allows the cache to estimate the frequency and recency of an entry with low overhead.
