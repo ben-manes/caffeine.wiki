@@ -8,7 +8,7 @@ For __Caffeine 2.0__ the `Window TinyLfu` policy was chosen due to its optimal h
 #### Adaptive Replacement Cache
 [ARC][arc-code] uses a queue for items that are seen once, a queue for items seen multiple times, and non-resident queues for evicted items that are being monitored. The maximum size of the queues is adjusted dynamically based on the workload patterns and effectiveness of the cache. 
 
-The policy is simple to implement, but requires that the cache size is doubled in order to retain evicted keys. The algorithm is presented for comparison but cannot be used without a patent license agreement with IBM.
+The policy is simple to implement, but requires that the cache size is doubled in order to retain evicted keys. It is also patented and cannot be used without a license agreement with IBM.
 
 #### Low Inter-reference Recency Set
 [LIRS][lirs-code] organizes blocks by their inter-reference recency (IRR) and groups entries as either having a low (LIR) or high (HIR) recency. A LIR entry is preferable to retain in the cache and evicted HIR entries may be retained as non-resident HIR entries. This allows a non-resident HIR entry to be promoted to a LIR entry shortly after a cache miss.
