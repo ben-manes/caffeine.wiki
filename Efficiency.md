@@ -49,7 +49,7 @@ This trace is provided by the authors of the ARC algorithm and _"contains refere
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/oltp.png | height = 400px ]]
 
 #### Conclusions
-`Window TinyLfu` provides a near optimal hit rate and is competitive with `ARC` and `LIRS`. It does so while remaining simple, not requiring non-resident entries, and has a low memory footprint. The policy provides a substantial improvement to `LRU` across a variety of workloads, making it a good choice for a general purpose cache.
+`Window TinyLfu` provides a near optimal hit rate and is competitive with `ARC` and `LIRS`. It does so while remaining simple, does not require non-resident entries, and has a low memory footprint. The policy provides a substantial improvement to `LRU` across a variety of workloads, making it a good choice for a general purpose cache.
 
 * [ARC: A Self-Tuning, Low Overhead Replacement Cache][arc-paper]
 * [LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance][lirs-paper]
