@@ -8,7 +8,7 @@ For __Caffeine 2.0__ the `Window TinyLfu` policy was chosen due to its optimal h
 #### Adaptive Replacement Cache
 [ARC][arc-code] uses a queue for items that are seen once, a queue for items seen multiple times, and non-resident queues for evicted items that are being monitored. The maximum size of the queues is adjusted dynamically based on the workload patterns and effectiveness of the cache. 
 
-The policy is simple to implement, but requires that the cache size is doubled in order to retain evicted keys.
+The policy is simple to implement, but requires that the cache size is doubled in order to retain evicted keys. The algorithm is patented and requires a license agreement with IBM.
 
 #### Low Inter-reference Recency Set
 [LIRS][lirs-code] organizes blocks by their inter-reference recency (IRR) and groups entries as either having a low (LIR) or high (HIR) recency. A LIR entry is preferable to retain in the cache and evicted HIR entries may be retained as non-resident HIR entries. This allows a non-resident HIR entry to be promoted to a LIR entry shortly after a cache miss.
@@ -51,9 +51,16 @@ This trace is provided by the authors of the ARC algorithm and _"contains refere
 #### Conclusions
 `Window TinyLfu` provides a near optimal hit rate and is competitive with `ARC` and `LIRS`. It does so while remaining simple, not requiring non-resident entries, and has a low memory footprint. The policy provides a substantial improvement to `LRU` across a variety of workloads, making it a good choice for a general purpose cache.
 
+* [ARC: A Self-Tuning, Low Overhead Replacement Cache][arc-paper]
+* [LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance][lirs-paper]
+* [TinyLFU: A Highly Efficient Cache Admission Policy][tinylfu-paper]
+
 [arc-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/adaptive/ArcPolicy.java
+[arc-paper]: https://www.usenix.org/event/fast03/tech/full_papers/megiddo/megiddo.pdf
 [lirs-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java
+[lirs-paper]: http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf]
 [wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/WindowTinyLfuPolicy.java
+[tinylfu-paper]: http://www.cs.technion.ac.il/~gilga/TinyLFU_PDP2014.pdf
 [optimal-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/opt/ClairvoyantPolicy.java
 [freq-sketch]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/FrequencySketch.java
 [wikibench]: http://www.wikibench.eu
