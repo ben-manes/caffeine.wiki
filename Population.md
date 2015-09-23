@@ -51,7 +51,7 @@ AsyncLoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .removalListener(MY_LISTENER)
     .buildAsync(key -> createExpensiveGraph(key));
 // Lookup and asynchronously compute an entry if absent
-CompletableFuture<Key> graph = cache.get(key);
+CompletableFuture<Graph> graph = cache.get(key);
 // Lookup and asynchronously compute entries that are absent
 CompletableFuture<Map<Key, Graph>> graphs = cache.getAll(keys);
 ```
