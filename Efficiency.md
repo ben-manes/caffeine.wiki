@@ -27,13 +27,13 @@ This trace is provided by the authors of the LIRS algorithm and exhibits a loopi
 
 ...
 
-##### GZip
-This trace is provided by UCSD CS-240a and exhibits a high time locality and low frequency pattern. 
+##### Database
+This trace is provided by the authors of the ARC algorithm and is described as "a database server running at a commercial site running an ERP application on top of a commercial database."
 
 ...
 
-##### Database
-This trace is provided by the authors of the ARC algorithm and is described as "a database server running at a commercial site running an ERP application on top of a commercial database."
+##### Search
+This trace is provided by the authors of the ARC algorithm and is described as "disk read accesses initiated by a large commercial search engine in response to various web search requests.
 
 ...
 
