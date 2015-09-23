@@ -24,7 +24,7 @@ This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 byt
 The eviction policies are compared against [Bélády's optimal][optimal-code] for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
 
 ##### Wikipedia
-[WikiBench][wikibench] provides a trace of 10% of all user requests issued to Wikipedia. This workload follows a [Zipf distribution](https://en.wikipedia.org/wiki/Zipf%27s_law), which is the pattern that most application exhibit.
+[WikiBench][wikibench] provides a trace of 10% of all user requests issued to Wikipedia.
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/wikipedia.png | height = 400px ]]
 
