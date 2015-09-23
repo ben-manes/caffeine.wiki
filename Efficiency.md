@@ -45,7 +45,7 @@ This trace is provided by the authors of the ARC algorithm and "contains referen
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/oltp.png | height = 400px ]]
 
 #### Conclusions
-
+`Window TinyLfu` provides a near optimal hit rate and is competitive with `ARC` and `LIRS`. It does so while remaining simple, not requiring non-resident entries, and has a low memory footprint. The policy provides a substantial improvement to `LRU` across a variety of workloads, making it a good choice for a general purpose cache.
 
 [arc-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/adaptive/ArcPolicy.java
 [lirs-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java
