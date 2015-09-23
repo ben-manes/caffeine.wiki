@@ -30,17 +30,17 @@ This trace is provided by the authors of the LIRS algorithm and exhibits a loopi
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/glimpse.png | height = 400px ]]
 
 ##### Database
-This trace is provided by the authors of the ARC algorithm and is described as "a database server running at a commercial site running an ERP application on top of a commercial database."
+This trace is provided by the authors of the ARC algorithm and is described as _"a database server running at a commercial site running an ERP application on top of a commercial database."_
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/database.png | height = 400px ]]
 
 ##### Search
-This trace is provided by the authors of the ARC algorithm and is described as "disk read accesses initiated by a large commercial search engine in response to various web search requests.
+This trace is provided by the authors of the ARC algorithm and is described as _"disk read accesses initiated by a large commercial search engine in response to various web search requests."_
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/search.png | height = 400px ]]
 
 ##### OLTP
-This trace is provided by the authors of the ARC algorithm and "contains references to a CODASYL database for a one hour period."
+This trace is provided by the authors of the ARC algorithm and _"contains references to a CODASYL database for a one hour period."_
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/oltp.png | height = 400px ]]
 
