@@ -12,7 +12,9 @@ For Caffeine 2.0 the `Window TinyLfu` policy was chosen due to its optimal hit r
 [LIRS][lirs-code]...
 
 #### Window TinyLfu
-[W-TinyLfu][wtlfu-code]...
+[W-TinyLfu][wtlfu-code] uses a small admission `LRU` queue that evicts to a large `LRU` queue if accepted by the `TinyLfu` admission policy. `TinyLfu` is a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate in when entries exhibit a high temporal, low frequency pattern which would otherwise be rejected by the admission policy. This configuration allows the cache to estimate the frequency and recency of an entry with low overhead.
+
+This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate.
 
 #### Simulations
 The eviction policies are compared against [Bélády's optimal][optimal-code] for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
@@ -20,7 +22,7 @@ The eviction policies are compared against [Bélády's optimal][optimal-code] fo
 ##### Wikipedia
 [WikiBench][wikibench] provides a trace of 10% of all user requests issued to Wikipedia. This workload follows a [Zipf distribution](https://en.wikipedia.org/wiki/Zipf%27s_law), which is the pattern that most application exhibit.
 
-...
+[[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/wikipedia.png | height = 400px ]]
 
 ##### Glimpse
 This trace is provided by the authors of the LIRS algorithm and exhibits a looping access pattern.
@@ -49,4 +51,5 @@ This trace is provided by the authors of the ARC algorithm and "contains referen
 [lirs-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java
 [wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/WindowTinyLfuPolicy.java
 [optimal-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/opt/ClairvoyantPolicy.java
+[freq-sketch]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/FrequencySketch.java
 [wikibench]: http://www.wikibench.eu
