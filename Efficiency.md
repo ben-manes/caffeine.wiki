@@ -1,6 +1,6 @@
 `Least Recently Used` is a popular eviction policy due to its simplicity and good hit rate in common scenarios. However, in typical workloads LRU is not optimal and may have a poor hit rate in cases like full scans. The following sections compare the best alternatives after an extensive evaluation. For brevity only the top three performing O(1) eviction policies are discussed. This excludes `Clock` based policies that trade O(n) worst case time complexity in order to be more amenable to concurrent implementations.
 
-For __Caffeine 2.0__ the `Window TinyLfu` policy was chosen due to its optimal hit rate, low memory footprint, and simplicity.
+For __Caffeine 2.0__ the `Window TinyLfu` policy was chosen due to its high hit rate, low memory footprint, and simplicity.
 
 #### Adaptive Replacement Cache
 [ARC][arc-code] uses a queue for items that are seen once, a queue for items seen multiple times, and non-resident queues for evicted items that are being monitored. The maximum size of the queues is adjusted dynamically based on the workload patterns and effectiveness of the cache. 
