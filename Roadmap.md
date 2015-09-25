@@ -1,9 +1,8 @@
 ### Current
 
-* Replace `LRU` with [EdenQueue](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/two_queue/EdenQueuePolicy.java) eviction policy
+* Replace `LRU` with [W-TinyLfu](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/WindowTinyLfuPolicy.java) eviction policy
   * Based on simulation analysis this has optimal performance and a low footprint
   * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
-* Benchmark arena spacing vs padding for better false sharing avoidance
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
   * To combat that, our benchmarks use a single-threaded FJ pool
@@ -46,3 +45,4 @@ A major revision that includes API incompatible changes.
   * 64-bit reference becomes 32-bit int (only if compressed OOPS is not enabled)
   * Better caching effects due to contiguous data
   * Cons: Limits the size (2B entries), cost is minimal due to maintenance done using ForkJoinPool
+* Benchmark arena spacing vs padding for better false sharing avoidance
