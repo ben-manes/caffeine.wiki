@@ -3,7 +3,7 @@
 For __Caffeine 2.0__ the `Window TinyLfu` policy was chosen due to its high hit rate, low memory footprint, and simplicity.
 
 #### Adaptive Replacement Cache
-[ARC][arc-code] uses a queue for items seen once, a queue for items seen multiple times, and non-resident queues for evicted items that are being monitored. The maximum size of the queues is adjusted dynamically based on the workload patterns and effectiveness of the cache. 
+[ARC][arc-code] uses a queue for items seen once, a queue for items seen multiple times, and non-resident queues for evicted items that are being monitored. The size of the queues are adjusted dynamically based on the workload patterns and effectiveness of the cache. 
 
 The policy is simple to implement, but requires that the cache size is doubled in order to retain evicted keys. It is also patented and cannot be used without a license agreement with IBM.
 
