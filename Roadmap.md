@@ -23,11 +23,10 @@ A major revision that includes API incompatible changes.
 * Stats
   * Show disabled stats as either `-1` or provide a flag on `Policy`
 * Tracing
-  * Remove deprecated methods
-  * Use snake case for system properties (consistency with Typesafe Config library)
   * This package may be removed entirely after integrating a optimal replacement policy
 * CacheLoader
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
+  * Should rethrow a checked exception as a `CompletionException` (document)
 * JCache
   * Rename CopyStrategy to Copier
 * Misc
