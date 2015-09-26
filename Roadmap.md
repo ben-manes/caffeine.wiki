@@ -21,7 +21,7 @@ A major revision that includes API incompatible changes.
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> future
 * Stats
-  * Show disabled stats as either `-1` or provide a flag on `Policy`
+  * Show disabled stats via a new flag on `CacheStats`
 * Tracing
   * This package may be removed entirely after integrating a optimal replacement policy
 * CacheLoader
