@@ -14,7 +14,7 @@ The read buffer is implemented as a segmented ring buffer. The segmentation is u
 ### Write Buffer
 Similar to the read buffer, this buffer is used to replay write events. The read buffer is allowed to be lossy, as those events are used for optimizing the hit rate of the eviction policy. Writes cannot be lost, so it must be implemented as an efficient unbounded queue. Due to the priority of draining the write buffer whenever populated, it typically stays empty or very small.
 
-The buffer is implemented as a linked queue with a combining arena backoff strategy. While this creates garbage in comparison to a ring buffer, the write percentage of caches is such that a few eden space objects does not impact performance. There are many optimization alternatives if needed, such as a dynamically growing a ring buffer of linked arrays.
+The buffer is implemented as a linked queue with a combining arena backoff strategy. While this creates garbage in comparison to a ring buffer, the write percentage of caches is such that a few eden space objects does not impact performance. There are many optimization alternatives if needed, such as a dynamically growing buffer of linked arrays.
 
 ### Lock amortization
 While traditional caches lock on each operation to perform tiny amounts of work, Caffeine batches the work and spreads the cost across many threads. This amortizes the penalty under lock rather than creating lock contention as the cost. This maintenance penalty is delegated to the configured executor, though it may be performed by a user thread if the task is rejected or a caller runs policy is used.
@@ -27,11 +27,16 @@ A challenge when the cache is not guarded by an exclusive lock is that operation
 As is typical in concurrent data structures, Caffeine resolves this dilemma using atomic state transitions. An entry is alive, retired, or dead. The alive state means that it exists in both the hash table and the access/write queues. When the entry is removed from the hash table, it is marked as retired and needs to be removed from the queues. When that occurs the entry is considered dead and is eligible for garbage collection.
 
 ### Relaxed reads and writes
-Caffeine takes great care to make every volatile operation count. Instead of thinking in terms of the language's volatile reads and writes, [memory barriers][2] provide a hardware oriented view. By understanding which barriers are emitted and their effect on the hardware and data visibility, there exists realizable potential for better performance. 
+Caffeine takes great care to make every volatile operation count. Instead of thinking in terms of the language's volatile reads and writes, [memory barriers][memory-barriers] provide a hardware oriented view. By understanding which barriers are emitted and their effect on the hardware and data visibility, there exists realizable potential for better performance. 
 
 Caffeine uses relaxed reads when exclusive access is guaranteed under the lock, as data visibility is provided by the lock acquisition's memory barrier. It may also be acceptable when data races will occur regardless, such as when checking if an entry has expired upon read to simulate a cache miss.
 
 Caffeine uses relaxed writes in a similar manner to reads. If the entry is exclusively written to under a lock then the write can piggy back on the memory barrier emitted when unlocked. It may also be acceptable at times to favor write skew, such as when updating the access timestamp when reading an entry.
+
+### Eviction policy
+Caffeine 1.0 uses the Least Recently Used eviction policy. This is simple to implement, has a decent hit rate, and well known characteristics.
+
+Caffeine 2.0 uses the [Window TinyLfu][w-tinylfu] policy to provide a near optimal hit rate. The access queue is split into two queues: an eden queue that evicts to the main queue if accepted by the TinyLfu admission policy. TinyLfu estimates the frequency of the eden's candidate and the main's victim, choosing to retain the entry with the highest historic usage. The frequency counts are stored in a 4-bit CountMinSketch, which requires 8 bytes per cache entry to be accurate. This configuration enables the cache to evict based on the frequency and recency in O(1) time and with a small footprint.
 
 ### Code generation
 There are many different configuration options resulting in most fields being required only if a certain subset of features are enabled. If all fields are present by default, this can be wasteful by increasing the cache and per entry overhead. By code generating the optimal implementation, the runtime memory overhead is reduced at the cost of a larger binary on disk. 
@@ -39,12 +44,12 @@ There are many different configuration options resulting in most fields being re
 This technique has potential to be used for algorithmic optimizations. Perhaps when constructing the cache the user could specify the characteristics optimal for their usage. A mobile application may prefer a higher hit rate over concurrency, while a server application may desire a higher hit rate at a cost of memory overhead. Instead of trying to find the optimal balance for all usages, intent could drive the algorithmic choices.
 
 ### Decorated hash map
-Cache implementations decorate [ConcurrentHashMap][3] to add the desired features. The concurrent algorithms for caching and the hash table are individually complex. By keeping them separate, advancements in hash table design can easily be exploited and avoids coarsening locks to cover both the table and eviction concerns.
+Cache implementations decorate [ConcurrentHashMap][concurrent-map] to add the desired features. The concurrent algorithms for caching and the hash table are individually complex. By keeping them separate, advancements in hash table design can easily be exploited and avoids coarsening locks to cover both the table and eviction concerns.
 
 The cost of this approach is additional runtime overhead. Instead of wrapping the value to hold extra metadata, these fields could be inlined directly onto the table entries. The lack of encapsulation might provide fast paths through a single table operation rather than multiple map calls and short-lived object instances (e.g. lambdas).
 
 The previous projects explored both approaches: the decorator style used by `ConcurrentLinkedHashMap` and forking the hash table by `Guava`. Not surprisingly, the motivations for forking rarely materialize due to the overwhelming engineering complexity of the resulting design.
 
-[1]: https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html
-[2]: https://www.kernel.org/doc/Documentation/memory-barriers.txt
-[3]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html
+[memory-barriers]: https://www.kernel.org/doc/Documentation/memory-barriers.txt
+[w-tinylfu]: https://github.com/ben-manes/caffeine/wiki/Efficiency
+[concurrent-map]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html
