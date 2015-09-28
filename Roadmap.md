@@ -7,6 +7,7 @@
   * This only happened on a synthetic load test so FJ was thrashing
   * To combat that, our benchmarks use a single-threaded FJ pool
   * A little smarter scheduling should resolve this quirk
+* Document `asMap` view supports atomic versions of the compute methods
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
