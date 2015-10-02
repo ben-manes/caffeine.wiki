@@ -1,8 +1,6 @@
 ### Current
 
-* Replace `LRU` with [W-TinyLfu](https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/WindowTinyLfuPolicy.java) eviction policy
-  * Based on simulation analysis this has optimal performance and a low footprint
-  * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
+* Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
 * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
   * This only happened on a synthetic load test so FJ was thrashing
   * To combat that, our benchmarks use a single-threaded FJ pool
@@ -12,7 +10,7 @@
 ### Version 2.0
 A major revision that includes API incompatible changes.
 
-* Adopt alternative eviction policy
+* DONE: Replace LRU with W-TinyLfu eviction policy
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
