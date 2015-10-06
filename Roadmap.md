@@ -1,11 +1,6 @@
 ### Current
 
 * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
-* Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
-  * This only happened on a synthetic load test so FJ was thrashing
-  * To combat that, our benchmarks use a single-threaded FJ pool
-  * A little smarter scheduling should resolve this quirk
-* Document `asMap` view supports atomic versions of the compute methods
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
@@ -32,6 +27,12 @@ A major revision that includes API incompatible changes.
   * Remove NonReentrantLock (embed usage)
   * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
   * Review ConcurrentLinkedStack for promotion out of Beta status
+  * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
+    * This only happened on a synthetic load test so FJ was thrashing
+    * To combat that, our benchmarks use a single-threaded FJ pool
+    * A little smarter scheduling should resolve this quirk
+  * Document `asMap` view supports atomic versions of the compute methods
+  * Add unit tests to verify that `loadAll` triggers after-write refresh
 
 ### Future
 
