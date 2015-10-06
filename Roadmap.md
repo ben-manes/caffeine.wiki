@@ -32,6 +32,7 @@ A major revision that includes API incompatible changes.
     * To combat that, our benchmarks use a single-threaded FJ pool
     * A little smarter scheduling should resolve this quirk
   * Document `asMap` view supports atomic versions of the compute methods
+  * Add `AsyncLoadingCache` versions to `RefreshAfterWriteTest`
 
 ### Future
 
