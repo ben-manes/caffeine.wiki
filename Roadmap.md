@@ -1,6 +1,10 @@
 ### Current
 
+* Better handling of weights with W-TinyLfu policy
 * Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
+* W-TinyLfu improvements through queue management experimentations
+  * Segmented-Lru for MAIN queue improves hit rate by choosing a better victim
+  * Larger window improves OLTP (becomes top performer)
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
