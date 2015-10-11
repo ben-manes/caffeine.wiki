@@ -8,9 +8,10 @@
 ### Version 2.0
 A major revision that includes API incompatible changes.
 
-* __DONE__: Replace LRU with W-TinyLfu eviction policy
-* __DONE__: Inspect whether stats are enabled in the `Policy`
-* __DONE__: Rename JCache CopyStrategy to Copier
+* __DONE:__ Replace LRU with W-TinyLfu eviction policy
+* __DONE:__ Inspect whether stats are enabled in the `Policy`
+* __DONE:__ Rename JCache CopyStrategy to Copier
+* __DONE:__ Removed Tracing package
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
@@ -19,8 +20,6 @@ A major revision that includes API incompatible changes.
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> future
-* Tracing
-  * This package may be removed entirely after integrating a optimal replacement policy
 * CacheLoader
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
   * Should rethrow a checked exception as a `CompletionException` (document)
