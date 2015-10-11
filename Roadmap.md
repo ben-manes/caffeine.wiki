@@ -8,8 +8,9 @@
 ### Version 2.0
 A major revision that includes API incompatible changes.
 
-* DONE: Replace LRU with W-TinyLfu eviction policy
-* DONE: Inspect whether stats are enabled in the `Policy`
+* __DONE__: Replace LRU with W-TinyLfu eviction policy
+* __DONE__: Inspect whether stats are enabled in the `Policy`
+* __DONE__: Rename JCache CopyStrategy to Copier
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
@@ -23,8 +24,6 @@ A major revision that includes API incompatible changes.
 * CacheLoader
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
   * Should rethrow a checked exception as a `CompletionException` (document)
-* JCache
-  * Rename CopyStrategy to Copier
 * Misc
   * Remove NonReentrantLock (embed usage)
   * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
