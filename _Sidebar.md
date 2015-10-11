@@ -12,7 +12,6 @@
    * [Cleanup](Cleanup)
    * [Policy](Policy)
    * **Extensions**
-     * [Tracing](Tracing)
      * [Simulator](Simulator)
      * [JCache](JCache)
      * [Guava](Guava)
