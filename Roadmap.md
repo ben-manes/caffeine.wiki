@@ -9,6 +9,7 @@
 A major revision that includes API incompatible changes.
 
 * DONE: Replace LRU with W-TinyLfu eviction policy
+* DONE: Inspect whether stats are enabled in the `Policy`
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
@@ -17,8 +18,6 @@ A major revision that includes API incompatible changes.
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> future
-* Stats
-  * Show disabled stats via a new flag on `CacheStats`
 * Tracing
   * This package may be removed entirely after integrating a optimal replacement policy
 * CacheLoader
