@@ -15,6 +15,7 @@ A major revision that includes API incompatible changes.
 * __DONE:__ Remove NonReentrantLock (embed usage)
 * __DONE:__ Remove RemovalNotification (friendlier lambda syntax for listener)
 * __DONE:__ CacheLoader support for checked exceptions (rethrown as `CompletionException`)
+* __DONE:__ Avoid excessive scheduling of the maintenace task
 * AsyncLocalCache
   * Consider extending Cache\<K, CompletableFuture\<V>> interface
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
@@ -23,10 +24,6 @@ A major revision that includes API incompatible changes.
 * Misc
   * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
   * Review ConcurrentLinkedStack for promotion out of Beta status
-  * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
-    * This only happened on a synthetic load test so FJ was thrashing
-    * To combat that, our benchmarks use a single-threaded FJ pool
-    * A little smarter scheduling should resolve this quirk
   * Document `asMap` view supports atomic versions of the compute methods
 
 ### Future
