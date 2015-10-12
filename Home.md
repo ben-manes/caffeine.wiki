@@ -14,8 +14,6 @@ Caffeine provide flexible construction to create a cache with a combination of t
 
 To improve integration, [JSR-107 JCache](JCache) and [Guava](Guava) adapters are provided in extension modules. JSR-107 standardizes a Java 6 based API to minimize vendor specific code at the cost of features and performance. Guava's Cache is the predecessor library and the adapters provide a simple migration strategy.
 
-The [tracing](Tracing) and [simulator](Simulator) extensions allow for offline investigation of cache performance and tuning. For developers needing to write custom caches the variety of policies may help determine which is the best fit for a particular use-case.
-
 Contributions are welcome. Please read the [design document][design-doc], [developer setup guide][contribute], and [roadmap](https://github.com/ben-manes/caffeine/wiki/Roadmap).
 
 [guava]: https://github.com/google/guava
