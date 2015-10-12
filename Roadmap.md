@@ -13,9 +13,7 @@ A major revision that includes API incompatible changes.
 * __DONE:__ Rename JCache CopyStrategy to Copier
 * __DONE:__ Removed Tracing package
 * __DONE:__ Remove NonReentrantLock (embed usage)
-* RemovalListener
-  * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
-  * RemovalNotification retained as helper, but not used in the API
+* __DONE:__ Remove RemovalNotification (friendlier lambda syntax for listener)
 * AsyncLocalCache
   * Consider extending Cache\<K, CompletableFuture\<V>> interface
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
