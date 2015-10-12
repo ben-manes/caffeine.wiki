@@ -1,4 +1,4 @@
-The simulator includes a family of eviction policies and distribution generators. The simulator allows developers to investigate which policy is best for their usage scenario.
+The simulator includes a family of eviction policies and distribution generators. This allows developers to investigate which policy is best for their usage scenario.
 
 ### Usage
 The simulator is implemented using [Akka][akka] where each policy is an actor. The default [configuration][config] can be overridden by system properties or an `application.conf` file. It can be run locally using,
