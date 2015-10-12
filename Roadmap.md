@@ -14,14 +14,12 @@ A major revision that includes API incompatible changes.
 * __DONE:__ Removed Tracing package
 * __DONE:__ Remove NonReentrantLock (embed usage)
 * __DONE:__ Remove RemovalNotification (friendlier lambda syntax for listener)
+* __DONE:__ CacheLoader support for checked exceptions (rethrown as `CompletionException`)
 * AsyncLocalCache
   * Consider extending Cache\<K, CompletableFuture\<V>> interface
     * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
     * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
   * Add asMap() view of key -> future
-* CacheLoader
-  * Revisit having loads throw checked exceptions (forgot why it was decided against)
-  * Should rethrow a checked exception as a `CompletionException` (document)
 * Misc
   * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
   * Review ConcurrentLinkedStack for promotion out of Beta status
