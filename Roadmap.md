@@ -12,6 +12,7 @@ A major revision that includes API incompatible changes.
 * __DONE:__ Inspect whether stats are enabled in the `Policy`
 * __DONE:__ Rename JCache CopyStrategy to Copier
 * __DONE:__ Removed Tracing package
+* __DONE:__ Remove NonReentrantLock (embed usage)
 * RemovalListener
   * Use friendlier typed lambda syntax to chain as `(k, v, cause) -> ...`
   * RemovalNotification retained as helper, but not used in the API
@@ -24,7 +25,6 @@ A major revision that includes API incompatible changes.
   * Revisit having loads throw checked exceptions (forgot why it was decided against)
   * Should rethrow a checked exception as a `CompletionException` (document)
 * Misc
-  * Remove NonReentrantLock (embed usage)
   * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
   * Review ConcurrentLinkedStack for promotion out of Beta status
   * Explore better fork-join scheduling for maintenance (["chewing up threads"](https://github.com/tootedom/herdcache/commit/3ae87bc1f5ca98e5512e2773b2ad3527207804c0))
