@@ -1,6 +1,5 @@
 ### Current
 
-* Allow hot reads to skip maintenance work (maybe 2-3x speedup?)
 * W-TinyLfu improvements through queue management experimentations
   * Segmented-Lru for MAIN queue improves hit rate by choosing a better victim
   * Larger window improves OLTP (becomes top performer)
@@ -16,22 +15,15 @@ A major revision that includes API incompatible changes.
 * __DONE:__ Remove RemovalNotification (friendlier lambda syntax for listener)
 * __DONE:__ CacheLoader support for checked exceptions (rethrown as `CompletionException`)
 * __DONE:__ Avoid excessive scheduling of the maintenace task
-* AsyncLocalCache
-  * Consider extending Cache\<K, CompletableFuture\<V>> interface
-    * Cache: Conflict on get(k, k -> v) with get(k, k -> future<v>)
-    * LoadingCache: Conflicts on getAll returning future\<map> vs map\<k, future>
-  * Add asMap() view of key -> future
+* __DONE:__ Fast path hot reads if compatible policy
 * Misc
-  * Consider removal of UnsafeAccess (or wait until VarHandles rewrite?)
-  * Review ConcurrentLinkedStack for promotion out of Beta status
   * Document `asMap` view supports atomic versions of the compute methods
 
 ### Future
 
 * Collections
   * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
-* Simulator
-  * Add weight and expiration support
+  * Review ConcurrentLinkedStack for promotion out of Beta status
 * Consider encoding the linked lists as arrays
   * 64-bit reference becomes 32-bit int (only if compressed OOPS is not enabled)
   * Better caching effects due to contiguous data
