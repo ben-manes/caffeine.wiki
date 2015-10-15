@@ -16,8 +16,6 @@ A major revision that includes API incompatible changes.
 * __DONE:__ CacheLoader support for checked exceptions (rethrown as `CompletionException`)
 * __DONE:__ Avoid excessive scheduling of the maintenace task
 * __DONE:__ Fast path hot reads if compatible policy
-* Misc
-  * Document `asMap` view supports atomic versions of the compute methods
 
 ### Future
 
