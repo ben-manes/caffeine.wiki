@@ -1,5 +1,6 @@
 ### Current
 
+* Benchmark arena spacing vs padding for better false sharing avoidance
 * W-TinyLfu improvements through queue management experimentations
   * Segmented-Lru for MAIN queue improves hit rate by choosing a better victim
   * Larger window improves OLTP (becomes top performer)
@@ -26,4 +27,3 @@ A major revision that includes API incompatible changes.
   * 64-bit reference becomes 32-bit int (only if compressed OOPS is not enabled)
   * Better caching effects due to contiguous data
   * Cons: Limits the size (2B entries), cost is minimal due to maintenance done using ForkJoinPool
-* Benchmark arena spacing vs padding for better false sharing avoidance
