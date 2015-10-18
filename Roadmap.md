@@ -1,9 +1,10 @@
 ### Current
 
-* Benchmark arena spacing vs padding for better false sharing avoidance
-* W-TinyLfu improvements through queue management experimentations
-  * Segmented-Lru for MAIN queue improves hit rate by choosing a better victim
-  * Larger window improves OLTP (becomes top performer)
+* Optimize on 16/32-way machine
+  * Compare arena spacing vs padding for better false sharing avoidance
+  * Evaluate impact of fast-path
+  * Publish v2 numbers
+* Release v2
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
