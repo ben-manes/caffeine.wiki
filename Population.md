@@ -10,7 +10,7 @@ Cache<Key, Graph> cache = Caffeine.newBuilder()
     .build();
 // Lookup an entry, or null if not found
 Graph graph = cache.getIfPresent(key);
-// Lookup and compute an entry if absent
+// Lookup and compute an entry if absent, or null if not computable
 graph = cache.get(key, k -> createExpensiveGraph(key));
 // Insert or update an entry
 cache.put(key, graph);
@@ -20,7 +20,9 @@ cache.invalidate(key);
 
 The `Cache` interface allows for explicit control of retrieving, updating, and invalidating entries.
 
-Entries may be inserted into the cache directly with `cache.put(key, value)`. This overwrites any previous entry in the cache for the specified key. Changes can also be made to a cache using any of the [ConcurrentMap][concurrent-map] methods exposed by the `Cache.asMap()` view. 
+Entries may be inserted into the cache directly with `cache.put(key, value)`. This overwrites any previous entry in the cache for the specified key. Prefer instead to use `cache.get(key, k -> value)` to atomically compute and insert the value into the cache to avoid racing with other writes. Note that a `cache.get` may return `null` if the entry was not computable.
+
+Changes can also be made to a cache using any of the [ConcurrentMap][concurrent-map] methods exposed by the `Cache.asMap()` view.
 
 ### Loading
 
@@ -30,7 +32,7 @@ LoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .expireAfterWrite(10, TimeUnit.MINUTES)
     .removalListener(MY_LISTENER)
     .build(key -> createExpensiveGraph(key));
-// Lookup and compute an entry if absent
+// Lookup and compute an entry if absent, or null if not computable
 Graph graph = cache.get(key);
 // Lookup and compute entries that are absent
 Map<Key, Graph> graphs = cache.getAll(keys);
