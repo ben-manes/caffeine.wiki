@@ -8,7 +8,6 @@
 
 ### Version 2.1
 * Maintain zero weight entries in a dedicated queue
-* Use segmented lru for w-tinylfu's main queue
 
 ### Version 2.0
 A major revision that includes API incompatible changes.
