@@ -27,7 +27,3 @@ A major revision that includes API incompatible changes.
 * Collections
   * [MPSC linked array queue](http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=1DDF2867D1B7ECFE894700B9178E11E6?doi=10.1.1.309.6202&rep=rep1&type=pdf) [[slides](http://www.adm.hb.se/~AGD/Presentations/CacheAwareQueue_OPODIS.pdf)]
   * Review ConcurrentLinkedStack for promotion out of Beta status
-* Consider encoding the linked lists as arrays
-  * 64-bit reference becomes 32-bit int (only if compressed OOPS is not enabled)
-  * Better caching effects due to contiguous data
-  * Cons: Limits the size (2B entries), cost is minimal due to maintenance done using ForkJoinPool
