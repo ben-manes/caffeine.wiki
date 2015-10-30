@@ -13,7 +13,7 @@ The policy is simple to implement, but requires that the cache size is doubled i
 The policy is complicated to implement and only achieves its maximum efficiency when the cache size is tripled in order to retain evicted keys.
 
 #### Window TinyLfu
-[W-TinyLfu][wtlfu-code] uses a small admission `LRU` queue that evicts to a large `LRU` queue if accepted by the `TinyLfu` admission policy. `TinyLfu` relies on a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate when entries exhibit a high temporal / low frequency access pattern which would otherwise be rejected. The configuration enables the cache to estimate the frequency and recency of an entry with low overhead.
+[W-TinyLfu][wtlfu-code] uses a small admission `LRU` that evicts to a large `Segmented LRU` if accepted by the `TinyLfu` admission policy. `TinyLfu` relies on a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate when entries exhibit a high temporal / low frequency access pattern which would otherwise be rejected. The configuration enables the cache to estimate the frequency and recency of an entry with low overhead.
 
 This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate. Unlike `ARC` and `LIRS`, this policy does not retain non-resident keys.
 
