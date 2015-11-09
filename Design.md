@@ -34,11 +34,12 @@ Caffeine uses relaxed reads when exclusive access is guaranteed under the lock, 
 Caffeine uses relaxed writes in a similar manner to reads. If the entry is exclusively written to under a lock then the write can piggy back on the memory barrier emitted when unlocked. It may also be acceptable at times to favor write skew, such as when updating the access timestamp when reading an entry.
 
 ### Eviction policy
-Caffeine 1.0 uses the Least Recently Used eviction policy. This is simple to implement, has a decent hit rate, and well known characteristics.
+Caffeine uses the [Window TinyLfu][w-tinylfu] policy to provide a near optimal hit rate. The access queue is split into two queues: an eden queue that evicts to the main queue if accepted by the TinyLfu admission policy. TinyLfu estimates the frequency of the eden's victim and the main's victim, choosing to retain the entry with the highest historic usage. The frequency counts are stored in a 4-bit CountMinSketch, which requires 8 bytes per cache entry to be accurate. This configuration enables the cache to evict based on frequency and recency in O(1) time and with a small footprint.
 
-Caffeine 2.0 uses the [Window TinyLfu][w-tinylfu] policy to provide a near optimal hit rate. The access queue is split into two queues: an eden queue that evicts to the main queue if accepted by the TinyLfu admission policy. TinyLfu estimates the frequency of the eden's victim and the main's victim, choosing to retain the entry with the highest historic usage. The frequency counts are stored in a 4-bit CountMinSketch, which requires 8 bytes per cache entry to be accurate. This configuration enables the cache to evict based on frequency and recency in O(1) time and with a small footprint.
+__Future__
+By accurately knowing which entries are the hottest, a fast path allows reads to skip recording the access with the eviction policy. When a hot entry's status degrades beyond a recency threshold it is no longer eligible for a fast-path read and will quickly regain its hot status on a subsequent access. This should significantly improve performance due to reducing contention on the read buffers.
 
-By accurately knowing which entries are the hottest, a fast path allows reads to skip recording the access with the eviction policy. When a hot entry's status degrades beyond a recency threshold it is no longer eligible for a fast-path read and will quickly regain its hot status on a subsequent access. This significantly improves performance and has a marginal impact on the hit rate.
+This optimization is presently disabled. Benchmarks show that throughput varies wildly and overall performance is worse. This may be enabled in a future release when these issues have been resolved.
 
 ### Code generation
 There are many different configuration options resulting in most fields being required only if a certain subset of features are enabled. If all fields are present by default, this can be wasteful by increasing the cache and per entry overhead. By code generating the optimal implementation, the runtime memory overhead is reduced at the cost of a larger binary on disk. 
