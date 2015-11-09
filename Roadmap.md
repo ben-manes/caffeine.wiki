@@ -1,5 +1,6 @@
 ### Version 2.1
 * Maintain zero weight entries in a dedicated queue
+* Understand why fastpath (disabled) was slower when enabed
 
 ### Future
 
