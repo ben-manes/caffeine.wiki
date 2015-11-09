@@ -34,7 +34,7 @@ Caffeine uses relaxed reads when exclusive access is guaranteed under the lock, 
 Caffeine uses relaxed writes in a similar manner to reads. If the entry is exclusively written to under a lock then the write can piggy back on the memory barrier emitted when unlocked. It may also be acceptable at times to favor write skew, such as when updating the access timestamp when reading an entry.
 
 ### Eviction policy
-Caffeine uses the [Window TinyLfu][w-tinylfu] policy to provide a near optimal hit rate. The access queue is split into two queues: an eden queue that evicts to the main queue if accepted by the TinyLfu admission policy. TinyLfu estimates the frequency of the eden's victim and the main's victim, choosing to retain the entry with the highest historic usage. The frequency counts are stored in a 4-bit CountMinSketch, which requires 8 bytes per cache entry to be accurate. This configuration enables the cache to evict based on frequency and recency in O(1) time and with a small footprint.
+Caffeine uses the [Window TinyLfu][w-tinylfu] policy to provide a near optimal hit rate. The access queue is split into two spaces: an eden spaces that evicts to the main spaces if accepted by the TinyLfu admission policy. TinyLfu estimates the frequency of the eden's victim and the main's victim, choosing to retain the entry with the highest historic usage. The frequency counts are stored in a 4-bit CountMinSketch, which requires 8 bytes per cache entry to be accurate. This configuration enables the cache to evict based on frequency and recency in O(1) time and with a small footprint.
 
 ##### Fast Path
 
