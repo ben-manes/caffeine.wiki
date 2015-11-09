@@ -1,26 +1,5 @@
-### Current
-
-* Optimize on 16/32-way machine
-  * Compare arena spacing vs padding for better false sharing avoidance
-  * Evaluate impact of fast-path
-  * Publish v2 numbers
-* Release v2
-
 ### Version 2.1
 * Maintain zero weight entries in a dedicated queue
-
-### Version 2.0
-A major revision that includes API incompatible changes.
-
-* __DONE:__ Replace LRU with W-TinyLfu eviction policy
-* __DONE:__ Inspect whether stats are enabled in the `Policy`
-* __DONE:__ Rename JCache CopyStrategy to Copier
-* __DONE:__ Removed Tracing package
-* __DONE:__ Remove NonReentrantLock (embed usage)
-* __DONE:__ Remove RemovalNotification (friendlier lambda syntax for listener)
-* __DONE:__ CacheLoader support for checked exceptions (rethrown as `CompletionException`)
-* __DONE:__ Avoid excessive scheduling of the maintenace task
-* __DONE:__ Fast path hot reads if compatible policy
 
 ### Future
 
