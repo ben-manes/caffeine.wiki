@@ -6,7 +6,6 @@ Caffeine provides three types of population strategies: manual, loading synchron
 Cache<Key, Graph> cache = Caffeine.newBuilder()
     .expireAfterWrite(10, TimeUnit.MINUTES)
     .maximumSize(10_000)
-    .removalListener(MY_LISTENER)
     .build();
 // Lookup an entry, or null if not found
 Graph graph = cache.getIfPresent(key);
@@ -30,7 +29,6 @@ Changes can also be made to a cache using any of the [ConcurrentMap][concurrent-
 LoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .expireAfterWrite(10, TimeUnit.MINUTES)
-    .removalListener(MY_LISTENER)
     .build(key -> createExpensiveGraph(key));
 // Lookup and compute an entry if absent, or null if not computable
 Graph graph = cache.get(key);
@@ -50,7 +48,6 @@ Note that you can write a `CacheLoader.loadAll` implementation that loads values
 AsyncLoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .expireAfterWrite(10, TimeUnit.MINUTES)
-    .removalListener(MY_LISTENER)
     .buildAsync(key -> createExpensiveGraph(key));
 // Lookup and asynchronously compute an entry if absent
 CompletableFuture<Graph> graph = cache.get(key);
