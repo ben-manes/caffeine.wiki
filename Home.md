@@ -4,7 +4,7 @@ A Cache is similar to [ConcurrentMap][concurrent-map], but not quite the same. T
 
 Caffeine provide flexible construction to create a cache with a combination of the following features:
  * [automatic loading of entries][population] into the cache, optionally asynchronously
- * [least-recently-used eviction][size] when a maximum size is exceeded
+ * [size-based eviction][size] when a maximum is exceeded based on [frequency and recency][efficiency]
  * [time-based expiration][time] of entries, measured since last access or last write
  * keys automatically wrapped in [weak references][reference]
  * values automatically wrapped in [weak or soft references][reference]
@@ -22,6 +22,7 @@ Contributions are welcome. Please read the [design document][design-doc], [devel
 [concurrent-map]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
 [population]: https://github.com/ben-manes/caffeine/wiki/Population
 [size]: https://github.com/ben-manes/caffeine/wiki/Eviction#size-based
+[efficiency]: https://github.com/ben-manes/caffeine/wiki/Efficiency
 [time]: https://github.com/ben-manes/caffeine/wiki/Eviction#time-based
 [reference]: https://github.com/ben-manes/caffeine/wiki/Eviction#reference-based
 [reference]: https://github.com/ben-manes/caffeine/wiki/Eviction#reference-based
