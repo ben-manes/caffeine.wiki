@@ -23,7 +23,7 @@ Cache<Key, Graph> graphs = Caffeine.newBuilder()
     .build();
 ```
 
-You may specify a removal listener for your cache to perform some operation when an entry is removed, via `Caffeine.removalListener(RemovalListener)`. The `RemovalListener` gets passed a `RemovalNotification` which specifies the `RemovalCause`, key, and value. 
+You may specify a removal listener for your cache to perform some operation when an entry is removed, via `Caffeine.removalListener(RemovalListener)`. The `RemovalListener` gets passed the key, value, and `RemovalCause`. 
 
 Removal listener operations are executed asynchronously using an [Executor][2]. The default executor is [ForkJoinPool.commonPool()][3] and can be overridden via `Caffeine.executor(Executor)`.
 
