@@ -21,8 +21,7 @@ more thoroughly.
 
 #### Maximum size (or weighted size)
 
-Guava will evict prior to reaching the maximum size whereas Caffeine will evict once the threshold
-has been crossed.
+Guava will evict prior to reaching the maximum size using the LRU algorithm. Caffeine will evict once the threshold has been crossed using the Window TinyLFU algorithm.
 
 #### Immediate expiration
 
