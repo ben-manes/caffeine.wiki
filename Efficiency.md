@@ -18,7 +18,7 @@ The policy is complicated to implement and only achieves its maximum efficiency 
 This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate. Unlike `ARC` and `LIRS`, this policy does not retain non-resident keys.
 
 #### Simulations
-The eviction policies are compared against [Bélády's optimal][optimal-code] (OPT) for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
+The eviction policies are compared against [Bélády's optimal][optimal-code] for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
 
 ##### Wikipedia
 [WikiBench][wikibench] provides a trace of 10% of all user requests issued to Wikipedia.
