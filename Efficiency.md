@@ -15,7 +15,7 @@ The policy is complicated to implement and only achieves its maximum efficiency 
 #### Window TinyLfu
 [W-TinyLfu][wtlfu-code] uses a small admission `LRU` that evicts to a large `Segmented LRU` if accepted by the `TinyLfu` admission policy. `TinyLfu` relies on a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate when entries exhibit a high temporal / low frequency access pattern which would otherwise be rejected. The configuration enables the cache to estimate the frequency and recency of an entry with low overhead.
 
-This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate. Unlike `ARC` and `LIRS`, this policy does not retain non-resident keys.
+This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate. Unlike `ARC` and `LIRS`, this policy does not retain evicted keys.
 
 #### Simulations
 The eviction policies are compared against [Bélády's optimal][optimal-code] for the theoretical upper bound. A subset of the traces evaluated are described to provide a range of workloads.
