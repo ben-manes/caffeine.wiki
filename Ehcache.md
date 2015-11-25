@@ -27,10 +27,10 @@ As the cache size increases so does the time spent finding random entries to sam
 
 | maximum | 100 | 10,000 | 1,000,000 | 10,000,000
 |:--|--:|--:|--:|--:|
-| LinkedHashMap | 16,533,853 ops/s | 17,622,561 ops/s | 11,584,697 ops/s | 5,475,066 ops/s
-| Caffeine | 3,077,116 ops/s | 2,597,455 ops/s | 1,485,374 ops/s | 1,061,159 ops/s
-| Ehcache 2.10 | 462,582 ops/s | 614,581 ops/s | 257,784 ops/s | 1,566 ops/s
-| Ehcache 3.0m4 | 673,023 ops/s | 516,874 ops/s | 181,803 ops/s | 299 ops/s
+| LinkedHashMap | 16.5 M ops/s | 17.6 M ops/s | 11.6 M ops/s | 5.5 M ops/s
+| Caffeine | 3.1 M ops/s | 2.6 M ops/s | 1.5 M ops/s | 1.1 M ops/s
+| Ehcache 2.10 | 462 K ops/s | 615 K ops/s | 258 K ops/s | 1.6 K ops/s
+| Ehcache 3.0m4 | 673 K ops/s | 517 K ops/s | 182 K ops/s | 299 ops/s
 
 #### Concurrency
 In the [benchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java) below, Ehcache has improved write performance at a slight cost to read throughput. Unfortunately there isn't a significant difference between Ehcache and a synchronized `LinkedHashMap` used as an LRU cache. As the number of cores and threads grow the cache increasingly becomes a bottleneck, defeating its main purpose in an application.
