@@ -1,6 +1,6 @@
 [Ehcache](http://www.ehcache.org/) originated over 10 years ago when Java's concurrency features were immature. At that time coarse grained locking was an acceptable strategy and good performance came from not blocking the cache when a single entry was being loaded due to an in-flight database operation. In that era the product's features and integration into popular frameworks made it a good choice to adopt.
 
-Ehcache 3.0 claims to be a cache on "steroids" by touting the many free and commercial features. Unfortunately the actual performance of the cache has decreased despite the numerous advances that the industry has made since the first release. The latest version has reduced both the hit rate and runtime performance.
+Ehcache 3.0 claims to be a cache on "steroids" by touting its many free and commercial features. Unfortunately the actual performance of the cache has decreased despite the numerous advances that the industry has made since the first release. The latest version has reduced both the hit rate and runtime performance.
 
 #### Simulations
 When analyzing different eviction policies, Ehcache showed surprising behavior. Both versions use a sampled LRU to provide a hit rate near that of a true LRU policy. For a small cache of `512` entries, the `multi1` trace shows that the quality of the distribution sampled from was reduced.
