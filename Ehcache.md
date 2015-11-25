@@ -5,7 +5,7 @@ Ehcache 3.0 claims to be a cache on "steroids" by touting the many free and comm
 #### Simulations
 When analyzing different eviction policies, Ehcache showed surprising behavior. Both versions use a sampled LRU to provide a hit rate near that of a true LRU policy. For a small cache of `512` entries, the `multi1` trace shows that the quality of the distribution sampled from was reduced.
 
-| Policy | Hit rate | Hits | Misses | Requests | Time
+| | Hit rate | Hits | Misses | Requests | Time
 |:--|--:|--:|--:|--:|--:|
 | Lru | 46.66 % | 7,400 | 8,458 | 15,858 | 10.8 ms
 | Random | 42.09 % | 6,675 | 9,183 | 15,858 | 12.1 ms
@@ -15,7 +15,7 @@ When analyzing different eviction policies, Ehcache showed surprising behavior. 
 
 As the cache size increases the impact of the sample set decreases, raising the hit rate to that of a random policy. However the execution time explodes, taking over 4 minutes on the `P8` trace with a maximum size of `65,536` entries. In comparison, a `LinkedHashMap` LRU cache takes only 4.5 seconds and provides a higher hit rate.
 
-| Policy | Hit rate | Hits | Misses | Requests | Time
+| | Hit rate | Hits | Misses | Requests | Time
 |:--|--:|--:|--:|--:|--:|
 | Lru | 36.10 % | 15,249,933 | 26,993,852 | 42,243,785 | 4.5 s
 | Random | 33.36 % | 14,093,695 | 28,150,090 | 42,243,785 | 7.1 s
@@ -25,7 +25,7 @@ As the cache size increases the impact of the sample set decreases, raising the 
 
 As the cache size increases so does the time spent finding random entries to sample from. The iteration of the entries becomes a visible bottleneck, as indicated in the JMH [benchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/EvictionBenchmark.java) below. For all caches eviction is an expensive operation and a concurrent cache might favor increasing that penalty to favor reads. However, care is still required to avoid the cost of eviction from becoming prohibitively expensive.
 
-| maximum | 100 | 10,000 | 1,000,000 | 10,000,000
+| maximum size | 100 | 10,000 | 1,000,000 | 10,000,000
 |:--|--:|--:|--:|--:|
 | LinkedHashMap | 16.5 M ops/s | 17.6 M ops/s | 11.6 M ops/s | 5.5 M ops/s
 | Caffeine | 3.1 M ops/s | 2.6 M ops/s | 1.5 M ops/s | 1.1 M ops/s
