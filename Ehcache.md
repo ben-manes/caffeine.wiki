@@ -13,7 +13,7 @@ When analyzing different eviction policies, Ehcache showed surprising behavior. 
 | Ehcache 2.10 | 46.61 % | 7,391 | 8,467 | 15,858 | 68.6 ms
 | Ehcache 3.0m4 | 36.46 % | 5,782 | 10,076 | 15,858 | 111.7 ms
 
-As the cache size increases the impact of the sample set decreases, raising the hit rate to that of a random policy. However the execution time explodes, taking over 4 minutes on the `P8` trace with a maximum size of `65,536` entries. In comparison, a `LinkedHashMap` LRU cache takes only 4.5 seconds and provides a higher hit rate.
+As the cache size increases the impact of the sample set decreases, raising the hit rate to that of a random policy. However the execution time explodes, taking over 4 minutes on the `P8` trace with a maximum size of `65,536` entries. In comparison, an LRU cache takes only 4.5 seconds and provides a higher hit rate.
 
 | | Hit rate | Hits | Misses | Requests | Time
 |:--|--:|--:|--:|--:|--:|
