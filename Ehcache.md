@@ -37,7 +37,7 @@ In the [benchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/sr
 
 | | Read (16 threads) | Read-Write (12-4 threads) | Write (16 threads)
 |:--|--:|--:|--:|
-| LinkedHashMap | 13,598,576 ops/s | 12,779,625 ops/s | 10,859,549 ops/s
-| Caffeine | 382,355,194 ops/s | 279,440,749 ops/s | 48,295,360 ops/s
-| Ehcache 2.10 | 20,750,543 ops/s | 8,471,016 ops/s | 4,697,745 ops/s
-| Ehcache 3.0m4 | 17,611,169 ops/s | 17,302,523 ops/s | 13,939,317 ops/s
+| LinkedHashMap | 13.6 M ops/s | 12.8 M ops/s | 10.9 M ops/s
+| Caffeine | 382 M ops/s | 279 M ops/s | 48.3 M ops/s
+| Ehcache 2.10 | 20.7 M ops/s | 8.5 M ops/s | 4.7 M ops/s
+| Ehcache 3.0m4 | 17.6 M ops/s | 17 M ops/s | 13.9 M ops/s
