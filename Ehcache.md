@@ -1,9 +1,11 @@
+[Ehcache](http://www.ehcache.org/) originated over 10 years ago when Java's concurrency features were immature. At that time coarse grained locking was an acceptable strategy and good performance came from not blocking the cache when a single entry was being loaded due to an in-flight database operation. In this era the product's features and integration into popular frameworks made it a good choice to adopt.
 
+Ehcache 3.0 claims to be a cache on "steroids" and touts many free and commercial features. Unfortunately the actual performance of the cache has decreased despite the numerous advances made since the first release. The latest version has reduced the hit rate and runtime performance.
 
-#### Analyzing the hit rate
+#### Simulations
+When analyzing different eviction policies, Ehcache showed surprising behavior. Both versions use a sampled LRU to provide a hit rate near that of a true LRU policy. For a small cache of `512` entries, the `multi1` trace shows that the quality of the distribution sampled from was reduced.
 
 ```
-multi1 @ 512
 ╔══════════════════╤══════════╤═══════╤════════╤══════════╤══════════╗
 ║ Policy           │ Hit rate │ Hits  │ Misses │ Requests │ Time     ║
 ╠══════════════════╪══════════╪═══════╪════════╪══════════╪══════════╣
@@ -18,8 +20,9 @@ multi1 @ 512
 ║ product.Ehcache3 │ 36.46 %  │ 5,782 │ 10,076 │ 15,858   │ 111.7 ms ║
 ╚══════════════════╧══════════╧═══════╧════════╧══════════╧══════════╝
 ```
+
+As the cache size increases the impact of the sample set decreases, raising the hit rate to that of a random policy. However the execution time explodes, taking over 4 minutes on the `P8` trace with a maximum size of `65536` entries. In comparison, a `LinkedHashMap` LRU cache takes only 4.5 seconds and provides a higher hit rate.
 ```
-P8 @ 65536
 ╔══════════════════╤══════════╤════════════╤════════════╤════════════╤═════════╗
 ║ Policy           │ Hit rate │ Hits       │ Misses     │ Requests   │ Time    ║
 ╠══════════════════╪══════════╪════════════╪════════════╪════════════╪═════════╣
@@ -35,8 +38,7 @@ P8 @ 65536
 ╚══════════════════╧══════════╧════════════╧════════════╧════════════╧═════════╝
 ```
 
-#### Evictions
-A cache with a high hit rate is read heavy and writes are expensive due to mutating the data structures. As evictions will occur, a cache should try to minimize the penalty and keep it constant as the maximum size grows.  As the size of the cache grows the underlying the cost incurred by the hash table increases, as can be seen by `LinkedHashMap` and `Caffeine`. In `Ehcache`, though, the cost is prohibitively expensive by spending all of its time determining which victim to remove.
+As the cache size increases so does the time spent finding random entries to sample from. The iteration of the entries becomes a visible bottleneck, as indicated in the JMH [benchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/EvictionBenchmark.java) below. For all caches eviction is an expensive operation and a concurrent cache might favor increasing that penalty to favor reads. However, care is still required to avoid the cost of eviction from becoming prohibitively expensive.
 
 | _Maximum_ | LinkedHashMap | Caffeine | Ehcache v2 | Ehcache v3 | |
 |--:|--:|--:|--:|--:|--:|
@@ -44,3 +46,6 @@ A cache with a high hit rate is read heavy and writes are expensive due to mutat
 | 10,000 | 17,622,561 | 2,597,455 | 614,581 | 516,874 | ops/s
 | 1,000,000 | 11,584,697 | 1,485,374 | 257,784 | 1,566 | ops/s
 | 10,000,000 | 5,475,066 | 1,061,159 | 181,803 | 299 | ops/s
+
+#### Benchmarks
+... concurrency ...
