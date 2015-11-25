@@ -33,11 +33,13 @@ As the cache size increases so does the time spent finding random entries to sam
 | Ehcache 3.0m4 | 673 K ops/s | 517 K ops/s | 182 K ops/s | 299 ops/s
 
 #### Concurrency
-In the [benchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java) below, Ehcache has improved write performance at a slight cost to read throughput. Unfortunately there isn't a significant difference between Ehcache and a synchronized `LinkedHashMap` used as an LRU cache. As the number of cores and threads grow the cache increasingly becomes a bottleneck, defeating its main purpose in an application.
+The [benchmark][throughput] below shows the throughput of 16 threads on a 16-core machine in read and write workloads. Ehcache has improved write performance at a slight cost to read throughput. Unfortunately there isn't a significant difference between Ehcache and a synchronized `LinkedHashMap` used as an LRU cache. As the number of cores and threads grow the cache increasingly becomes a bottleneck, defeating its main purpose in an application.
 
-| | Read (16 threads) | Read-Write (12-4 threads) | Write (16 threads)
+| | Read | Read-Write (75-25%) | Write
 |:--|--:|--:|--:|
 | LinkedHashMap | 13.6 M ops/s | 12.8 M ops/s | 10.9 M ops/s
 | Caffeine | 382 M ops/s | 279 M ops/s | 48.3 M ops/s
 | Ehcache 2.10 | 20.7 M ops/s | 8.5 M ops/s | 4.7 M ops/s
 | Ehcache 3.0m4 | 17.6 M ops/s | 17 M ops/s | 13.9 M ops/s
+
+[throughput]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java
