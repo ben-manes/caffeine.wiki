@@ -23,5 +23,7 @@
      * [Efficiency](Efficiency)
      * [Benchmarks](Benchmarks)
      * [Memory Overhead](Memory-overhead)
+   * **Comparisons**
+     * [Ehcache](Ehcache)
 * [Roadmap](Roadmap)
 * [How to Contribute](Contribute)
