@@ -40,12 +40,19 @@ As the cache size increases the impact of the sample set decreases, raising the 
 
 As the cache size increases so does the time spent finding random entries to sample from. The iteration of the entries becomes a visible bottleneck, as indicated in the JMH [benchmark](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/EvictionBenchmark.java) below. For all caches eviction is an expensive operation and a concurrent cache might favor increasing that penalty to favor reads. However, care is still required to avoid the cost of eviction from becoming prohibitively expensive.
 
-| _Maximum_ | LinkedHashMap | Caffeine | Ehcache 2.10 | Ehcache 3.0 | |
-|--:|--:|--:|--:|--:|--:|
-| 100 | 16,533,853 | 3,077,116 | 462,582 | 673,023 | ops/s
-| 10,000 | 17,622,561 | 2,597,455 | 614,581 | 516,874 | ops/s
-| 1,000,000 | 11,584,697 | 1,485,374 | 257,784 | 1,566 | ops/s
-| 10,000,000 | 5,475,066 | 1,061,159 | 181,803 | 299 | ops/s
+```
+╔══════════════════╤════════════╤════════════╤════════════╤════════════╗
+║ cache-size-ops/s │     100    │   10,000   │ 1,000,000  │ 10,000,000 ║
+╠══════════════════╪════════════╪════════════╪════════════╪════════════╣
+║ LinkedHashMap    │ 16,533,853 │ 17,622,561 │ 11,584,697 │    673,023 ║
+╠══════════════════╪════════════╪════════════╪════════════╪════════════╣
+║ Caffeine         │  3,077,116 │  2,597,455 │  1,485,374 │    516,874 ║
+╠══════════════════╪════════════╪════════════╪════════════╪════════════╣
+║ Ehcache 2.10     │    462,582 │    614,581 │    257,784 │      1,566 ║
+╠══════════════════╪════════════╪════════════╪════════════╪════════════╣
+║ Ehcache 3.0m4    │    673,023 │    516,874 │    181,803 │        299 ║
+╚══════════════════╧════════════╧════════════╧════════════╧════════════╝
+````
 
 #### Benchmarks
 ... concurrency ...
