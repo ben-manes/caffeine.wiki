@@ -3,7 +3,7 @@
 Ehcache 3.0 claims to be a cache on "steroids" by touting its many free and commercial features. Unfortunately the actual performance of the cache has decreased despite the numerous advances that the industry has made since the first release. The latest version has reduced both the hit rate and runtime performance.
 
 #### Simulations
-When analyzing different eviction policies, Ehcache showed surprising behavior. Both versions use a sampled least-recently-used (LRU) policy to provide a hit rate near that of a true LRU. For a small cache of `512` entries, the `multi1` trace shows that the quality of the distribution sampled from was reduced.
+When analyzing different eviction policies, Ehcache showed surprising behavior. Both versions use a sampled least-recently-used (LRU) policy to provide a hit rate near to a true LRU. For a small cache of `512` entries, the `multi1` trace shows that the quality of the distribution sampled from was reduced.
 
 | | Hit rate | Hits | Misses | Requests | Time
 |:--|--:|--:|--:|--:|--:|
