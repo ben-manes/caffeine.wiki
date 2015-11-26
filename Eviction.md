@@ -14,7 +14,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .build(key -> createExpensiveGraph(key));
 ```
 
-If your cache should not grow beyond a certain size, use `Caffeine.maximumSize(long)`. The cache will try to evict entries that have not been used recently or very often.
+If your cache should not grow beyond a certain size, use `Caffeine.maximumSize(long)`. The cache will try to evict entries that have not been used [recently or very often](Efficiency).
 
 Alternately, if different cache entries have different "weights" -- for example, if your cache values have radically different memory footprints -- you may specify a weight function with `Caffeine.weigher(Weigher)` and a maximum cache weight with `Caffeine.maximumWeight(long)`. In addition to the same caveats as `maximumSize` requires, be aware that weights are computed at entry creation and update time, and are static thereafter.
 
