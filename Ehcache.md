@@ -54,4 +54,4 @@ Ehcache has not evolved with performance as a valued core competency. Sadly the 
 [ehcache-throughput]: https://github.com/ehcache/ehcache3/issues/309
 [zipf]: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.12.2253&rank=1
 [jira]: https://confluence.atlassian.com/display/JIRAKB/Java+8+improves+JIRA+application+performance+dramatically
-[design]: http://concurrency.markmail.org/thread/tcv5cm762ouc47qa
+[design]: http://markmail.org/message/kbqxdfapp5n6u7j3
