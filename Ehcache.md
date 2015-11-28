@@ -51,6 +51,6 @@ Ehcache has not evolved with performance as a valued core competency. Sadly the 
 
 [throughput]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java
 [ehcache-video]: https://www.youtube.com/watch?feature=player_embedded&v=W8hAcaypu9M#t=905
-[ehcache-throughput]: https://github.com/ehcache/ehcache3/issues/389
+[ehcache-throughput]: https://github.com/ehcache/ehcache3/issues/309
 [zipf]: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.12.2253&rank=1
 [jira]: https://confluence.atlassian.com/display/JIRAKB/Java+8+improves+JIRA+application+performance+dramatically
