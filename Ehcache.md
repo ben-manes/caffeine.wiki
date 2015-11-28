@@ -43,7 +43,7 @@ The [benchmark][throughput] below shows the throughput of 16 threads on a 16-cor
 | Ehcache 3.0m4 | 17.6 M ops/s | 17 M ops/s | 13.9 M ops/s
 
 #### Measuring the right stuff
-The above conclusions counter those made by Ehcache's [benchmarks][ehcache-throughput], which were written to support the desired outcome. Most cache usages follow [Zipf's law][zipf] and are heavily skewed towards reads. Ehcache instead tries to show improved performance between versions by using a large linear distributions. This allows benchmark threads to never contend as the probability of accessing the same entry is near zero. By modeling each cache read as a write, the performance appears to improve due to integrating a backport of an updated `ConcurrentHashMap` design where coarse-grained locks were replaced with fine-grained writes. Yet this benefit disappears in a realistic workload where most accesses are to the same hot entries. The follow-up question of why all cache reads must suffer the penalty of a hash table write (rather than a much faster read) is never asked. When the measurements are designed to match the desired conclusion the real performance problems are ignored.
+The above conclusions counter those made by Ehcache's [benchmarks][ehcache-throughput], which were written to support the desired outcome. Most cache usages follow [Zipf's law][zipf] and are heavily skewed towards reads. Ehcache instead tries to show improved performance between versions by using a large linear distributions. This allows benchmark threads to never contend as the probability of accessing the same entry is near zero. By modeling each cache read as a write, the performance appears to improve due to integrating a backport of an [updated ConcurrentHashMap design][design] where coarse-grained locks were replaced with fine-grained writes. Yet this benefit disappears in a realistic workload where most accesses are to the same hot entries. The follow-up question of why all cache reads must suffer the penalty of a hash table write (rather than a much faster read) is never asked. When the measurements are designed to match the desired conclusion the real performance problems are ignored.
 
 #### Summary
 Ehcache has not evolved with performance as a valued core competency. Sadly the development team is [dismissive] 
@@ -54,3 +54,4 @@ Ehcache has not evolved with performance as a valued core competency. Sadly the 
 [ehcache-throughput]: https://github.com/ehcache/ehcache3/issues/309
 [zipf]: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.12.2253&rank=1
 [jira]: https://confluence.atlassian.com/display/JIRAKB/Java+8+improves+JIRA+application+performance+dramatically
+[design]: http://concurrency.markmail.org/thread/tcv5cm762ouc47qa
