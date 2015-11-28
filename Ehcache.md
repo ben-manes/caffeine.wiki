@@ -42,4 +42,14 @@ The [benchmark][throughput] below shows the throughput of 16 threads on a 16-cor
 | Ehcache 2.10 | 20.7 M ops/s | 8.5 M ops/s | 4.7 M ops/s
 | Ehcache 3.0m4 | 17.6 M ops/s | 17 M ops/s | 13.9 M ops/s
 
+#### Summary
+Ehcache has not evolved with performance as a valued core competency. Sadly the development team is [dismissive] 
+[ehcache-video] by relying on predetermined conclusions instead of profiling, measuring, and understanding their code. This leads to writing [benchmarks][ehcache-throughput] that validate the desired hypothesis and ignore the interesting follow up questions. This myopic approach to development disregards concerns raised by users, even when the [performance issues][jira] are experienced in real world applications.
+
+To elaborate, a benchmark should not be written to support the desired outcome. Most cache usages follow [Zipf's law][zipf] and are heavily skewed towards reads. Ehcache instead tries to show improved performance between versions by using a large linear distributions. This allows benchmark threads to never contend as the probability of accessing the same entry is near zero. By modeling each cache read as a write, the performance appears to improve due to the integrating a backport of an updated `ConcurrentHashMap` design, where coarse-grained segments were removed to support fine-grained writes. Yet this benefit disappears in a realistic workload where most accesses are to the same hot entries. The follow-up question of why all cache reads must suffer the penalty of a hash table write (rather than a much faster read) is never asked. The measurements are designed to match the desired conclusion and the real performance is ignored.
+
 [throughput]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java
+[ehcache-video]: https://www.youtube.com/watch?feature=player_embedded&v=W8hAcaypu9M#t=905
+[ehcache-throughput]: https://github.com/ehcache/ehcache3/issues/389
+[zipf]: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.12.2253&rank=1
+[jira]: https://confluence.atlassian.com/display/JIRAKB/Java+8+improves+JIRA+application+performance+dramatically
