@@ -2,7 +2,7 @@ The policies that the cache supports are fixed at construction. At runtime this 
 
 ### Size-based
 ```java
-cache.policy().eviction().map(eviction -> {
+cache.policy().eviction().ifPresent(eviction -> {
   eviction.setMaximum(2 * eviction.getMaximum());
 });
 ```
@@ -15,9 +15,9 @@ If the subset of entries most likely to be kept or evicted is needed, the `colde
 
 ### Time-based
 ```java
-cache.policy().expireAfterAccess().map(expiration -> ...);
-cache.policy().expireAfterWrite().map(expiration -> ...);
-cache.policy().refreshAfterWrite().map(expiration -> ...);
+cache.policy().expireAfterAccess().ifPresent(expiration -> ...);
+cache.policy().expireAfterWrite().ifPresent(expiration -> ...);
+cache.policy().refreshAfterWrite().ifPresent(expiration -> ...);
 ```
 
 The `ageOf(key, TimeUnit)` provides how long an entry has been idle from the perspective of the `expireAfterAccess`, `expireAfterWrite`, or `refreshAfterWrite` policy. The maximum duration can be read from `getExpiresAfter(TimeUnit)` and adjusted using `setExpiresAfter(long, TimeUnit)`.
