@@ -1,5 +1,5 @@
 #### Update
-Ehcache is starting to tackle performance and has fixed the poor sampling problem. That is awesome and hopefully version 3.0 will mature to be a solid alternative.
+Ehcache is starting to tackle performance and in response [fixed](https://github.com/ehcache/ehcache3/issues/693) the poor sampling problem. That is awesome and hopefully version 3.0 will mature to be a solid alternative.
 
 ----
 
