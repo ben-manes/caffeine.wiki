@@ -1,3 +1,8 @@
+### Update
+Ehcache is starting to tackle performance and has fixed the poor sampling problem. That is awesome and hopefully version 3.0 will mature to be a solid alternative.
+
+----
+
 [Ehcache](http://www.ehcache.org/) originated over 10 years ago when Java's concurrency features were immature. At that time coarse grained locking was an acceptable strategy and good performance came from not blocking the cache when a single entry was being loaded due to an in-flight database operation. In that era the product's features and integration into popular frameworks made it a good choice to adopt.
 
 Ehcache 3.0 claims to be a cache on "steroids" by touting its many free and commercial features. Unfortunately the actual performance of the cache has decreased despite the numerous advances that the industry has made since the first release. The latest version has reduced both the hit rate and runtime performance.
@@ -48,9 +53,6 @@ The above conclusions counter those made by Ehcache's [benchmarks][ehcache-throu
 #### Summary
 Ehcache has not evolved with performance as a valued core competency. Sadly the development team is [dismissive] 
 [ehcache-video] by relying on predetermined conclusions instead of profiling, measuring, and understanding their code. This leads to benchmarks that validate the desired hypothesis and ignore the interesting follow up questions. This myopic approach to development disregards concerns raised by users, even when the [performance issues][jira] are experienced in real world applications.
-
-### Update
-Ehcache is starting to tackle performance and [fixed](https://github.com/ehcache/ehcache3/issues/693) the poor sampling problem. That is awesome and hopefully version 3.0 will mature to be a solid alternative.
 
 [throughput]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java
 [ehcache-video]: https://www.youtube.com/watch?feature=player_embedded&v=W8hAcaypu9M#t=905
