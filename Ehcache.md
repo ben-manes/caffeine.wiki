@@ -49,6 +49,9 @@ The above conclusions counter those made by Ehcache's [benchmarks][ehcache-throu
 Ehcache has not evolved with performance as a valued core competency. Sadly the development team is [dismissive] 
 [ehcache-video] by relying on predetermined conclusions instead of profiling, measuring, and understanding their code. This leads to benchmarks that validate the desired hypothesis and ignore the interesting follow up questions. This myopic approach to development disregards concerns raised by users, even when the [performance issues][jira] are experienced in real world applications.
 
+### Update
+Ehcache is starting to tackle performance and [fixed](https://github.com/ehcache/ehcache3/issues/693) the poor sampling problem. That is awesome and hopefully version 3.0 will mature to be a solid alternative.
+
 [throughput]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/GetPutBenchmark.java
 [ehcache-video]: https://www.youtube.com/watch?feature=player_embedded&v=W8hAcaypu9M#t=905
 [ehcache-throughput]: https://github.com/ehcache/ehcache3/issues/309
