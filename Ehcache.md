@@ -50,7 +50,7 @@ Ehcache has not evolved with performance as a valued core competency. Sadly the 
 [ehcache-video] by relying on predetermined conclusions instead of profiling, measuring, and understanding their code. This leads to benchmarks that validate the desired hypothesis and ignore the interesting follow up questions. This myopic approach to development disregards concerns raised by users, even when the [performance issues][jira] are experienced in real world applications.
 
 #### Update
-In response Ehcache is starting to tackle performance after confirming these results. Their first [fix](https://github.com/ehcache/ehcache3/issues/693) modestly reduced the execution time, but hurt the hit rate too. While there's a lot of work needed, hopefully version 3.0 will mature have a good profile.
+In response Ehcache is starting to tackle performance after confirming these results. Their first [fix](https://github.com/ehcache/ehcache3/issues/693) reduced the execution time, but hurt the hit rate too. While there's a lot of work needed, hopefully version 3.0 will mature to have a good profile.
 
 | P8 @ 60,000 | Hit rate | Time |
 |:--|---|---|
