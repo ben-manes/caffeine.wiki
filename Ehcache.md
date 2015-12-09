@@ -1,5 +1,5 @@
 #### Update
-In response Ehcache is starting to tackle performance, confirming these results, and has [fixed](https://github.com/ehcache/ehcache3/issues/693) one aspect of the poor sampling problem. That is awesome and hopefully version 3.0 will mature to be a solid alternative.
+In response Ehcache is starting to tackle performance, confirming these results. Their first [fix](https://github.com/ehcache/ehcache3/issues/693) reduced the execution time from 4.2 to 3.4 minutes. While there's a lot more work needed, that is an awesome first step and hopefully version 3.0 will mature to be a solid alternative.
 
 ----
 
