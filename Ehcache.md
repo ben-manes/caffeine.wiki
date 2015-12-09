@@ -54,7 +54,7 @@ In response Ehcache is starting to tackle performance after confirming these res
 
 | P8 @ 60,000 | Hit rate | Time |
 |:--|---|---|
-| Lru | 33.13 % | 4.550 s
+| Lru | 33.13 % | 4.5 s
 | Ehcache 3.0m4 | 30.60 % | 4.7 min
 | Ehcache 3 + fix | 23.86 % | 3.7 min
 
