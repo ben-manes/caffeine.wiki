@@ -2,7 +2,7 @@
 The focus is on helping users adopt the library or port its ideas into their custom solutions. In particular that means a keen interest in,
 * Fixing bugs and listening to user feedback
 * Integration into popular frameworks (e.g. Spring)
-* Adoption into database and search products (e.g. Cassandra, Solr)
+* Adoption by database and search products (e.g. Cassandra, Solr)
 * Advisory role for porting into other systems (Postgres, Cassandra's off-heap)
 
 ### Version 2.1
