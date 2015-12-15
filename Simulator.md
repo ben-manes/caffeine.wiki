@@ -1,6 +1,6 @@
 The simulator includes a family of eviction policies and distribution generators. This helps developers to investigate whether a policy may be a good fit for their usage scenario.
 
-#### Usage
+### Usage
 Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. The following trace formats are supported.
 
 | Repository | Size | Location
@@ -11,7 +11,7 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 | UMass | large | [UMass Storage][umass]
 | WikiBench | large | [WikiBench][wikibench]
 
-#### Sample Report
+### Sample Report
 ```
 ╔══════════════════════╤══════════╤════════╤════════╤══════════╤═══════════╤══════════════════╤══════════╗
 ║ Policy               │ Hit rate │ Hits   │ Misses │ Requests │ Evictions │ Steps            │ Time     ║
