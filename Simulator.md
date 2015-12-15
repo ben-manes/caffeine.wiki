@@ -1,18 +1,17 @@
-The simulator includes a family of eviction policies and distribution generators. This allows developers to investigate which policy is best for their usage scenario.
+The simulator includes a family of eviction policies and distribution generators. This helps developers to investigate whether a policy may be a good for their usage scenario.
 
-### Usage
-The simulator is implemented using [Akka][akka] where each policy is an actor. The default [configuration][config] can be overridden by system properties or an `application.conf` file. It can be run locally using,
+#### Usage
+Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. The following trace formats are supported.
 
-```gradle
-# Run a simulation against a local trace file
-gradlew simulator:run -Dcaffeine.simulator.source=file -Dcaffeine.simulator.file.path=trace.log
+| Repository | Size | Location
+|---|---|---|
+| LIRS | small | [git repository][lirs]
+| UCSD | small | [git repository][ucsd]
+| ARC | large | [author's homepage][arc]
+| UMass | large | [UMass Storage][umass]
+| WikiBench | large | [WikiBench][wikibench]
 
-# Run a simulation against a generated data set
-gradlew simulator:run -Dcaffeine.simulator.source=synthetic -Dcaffeine.simulator.synthetic.size=1000
-```
-
-A report can be printed to the console or a file. The output lists the hit rate of the eviction policies that were evaluated, e.g.
-
+#### Sample Report
 ```
 ╔══════════════════════╤══════════╤════════╤════════╤══════════╤═══════════╤══════════════════╤══════════╗
 ║ Policy               │ Hit rate │ Hits   │ Misses │ Requests │ Evictions │ Steps            │ Time     ║
@@ -33,3 +32,9 @@ A report can be printed to the console or a file. The output lists the hit rate 
 
 [akka]: http://akka.io
 [config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
+[simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
+[lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
+[arc]: http://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
+[ucsd]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
+[umass]: http://traces.cs.umass.edu/index.php/Storage/Storage
+[wikibench]: http://www.wikibench.eu
