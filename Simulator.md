@@ -4,7 +4,7 @@ The simulator includes a family of eviction policies and distribution generators
 Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. The following trace formats are supported.
 
 | Repository | Size | Location
-|---|---|---|
+|:--|:--|:--|
 | LIRS | small | [git repository][lirs]
 | UCSD | small | [git repository][ucsd]
 | ARC | large | [author's homepage][arc]
