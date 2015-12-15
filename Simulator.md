@@ -1,4 +1,4 @@
-The simulator includes a family of eviction policies and distribution generators. This helps when investigating whether a policy may be a good fit for a usage scenario.
+The simulator includes a family of eviction policies and distribution generators. This helps when investigating whether a policy is a good fit for a usage scenario.
 
 ### Usage
 Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. The following trace formats are supported.
