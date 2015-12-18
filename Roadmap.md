@@ -8,7 +8,6 @@ The focus is on helping users adopt the library or port its ideas into their cus
 ### Version 2.1
 * Maintain zero weight entries in a dedicated queue
 * Understand why fastpath (disabled) was slower when enabled
-* Profile JCache extension (has not been optimized)
 * Evaluate incremental (instead of periodic) W-TinyLFU reset
 
 ### Future
