@@ -1,7 +1,7 @@
 JSR-107 JCache is a standardized caching API that is Java 6 compatible and introduced in JEE 8. Caffeine provides a local in-memory implementation. The JCache provider is configured using [Typesafe's Config][config] library. See the [reference.conf][conf] for more details.
 
 ### Annotation support
-To take full advantage of the default template, the [DefaultCacheResolverFactory][resolver] binding should be replaced with a version uses [Caffeine's defaults][caffeine-config]. This ensures that your configuration defaults, rather than the specification's, are honored.
+To take full advantage of the default template, the [DefaultCacheResolverFactory][resolver] binding should be replaced with a version using [Caffeine's defaults][caffeine-config]. This ensures that your configuration defaults, rather than the specification's, are honored.
 
 #### Spring
 See the Spring [documentation][spring-jcache].
