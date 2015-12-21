@@ -9,6 +9,7 @@ The focus is on helping users adopt the library or port its ideas into their cus
 * Maintain zero weight entries in a dedicated queue
 * Evaluate incremental (instead of periodic) W-TinyLFU reset
 * Understand why fastpath (disabled) was slower when enabled
+* Explore a bounded write queue to throttle writes (for synthetic tests)
 
 ### Future
 
