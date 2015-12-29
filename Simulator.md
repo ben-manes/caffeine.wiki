@@ -12,6 +12,7 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 | WikiBench | large | [WikiBench][wikibench]
 
 ### Sample Report
+Due to batching and broadcasting, the timings are only comparable when running each policy independently.
 ```
 ╔══════════════════════╤══════════╤════════╤════════╤══════════╤═══════════╤══════════════════╤══════════╗
 ║ Policy               │ Hit rate │ Hits   │ Misses │ Requests │ Evictions │ Steps            │ Time     ║
