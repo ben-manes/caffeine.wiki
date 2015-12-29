@@ -1,7 +1,7 @@
 The simulator includes a family of eviction policies and distribution generators. This helps when investigating whether a policy is a good fit for a usage scenario.
 
 ### Usage
-Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config] (at command line, `gradlew simulator:run`). The following trace formats are supported.
+Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. Alternatively, run at the command line using `gradlew simulator:run`. The following trace formats are supported.
 
 | Repository | Size | Location
 |:--|:--|:--|
