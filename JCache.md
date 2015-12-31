@@ -28,7 +28,7 @@ compile 'org.jsr107.ri:cache-annotations-ri-cdi:1.0.0'
 
 [config]: https://github.com/typesafehub/config
 [conf]: https://github.com/ben-manes/caffeine/blob/master/jcache/src/main/resources/reference.conf
-[resolver]: https://github.com/jsr107/RI/blob/master/cache-annotations-ri/cache-annotations-ri-common/src/main/java/org/jsr107/ri/annotations/DefaultCacheResolverFactory.java#L67
+[resolver]: https://github.com/jsr107/RI/blob/master/cache-annotations-ri/cache-annotations-ri-common/src/main/java/org/jsr107/ri/annotations/DefaultCacheResolverFactory.java#L72
 [caffeine-config]: https://github.com/ben-manes/caffeine/blob/master/jcache/src/main/java/com/github/benmanes/caffeine/jcache/configuration/TypesafeConfigurator.java#L59
 [spring-jcache]: https://spring.io/blog/2014/04/14/cache-abstraction-jcache-jsr-107-annotations-support
 [spring-cache]: http://docs.spring.io/spring/docs/current/spring-framework-reference/html/cache.html
