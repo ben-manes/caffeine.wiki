@@ -9,7 +9,7 @@ Write order is defined as the creation or update of an entry. Similar to the acc
 ### Read buffer
 Typical caches lock on each operation to safely reorder the entry in the access queue. An alternative is to store each reorder operation in a buffer and apply the changes in batches. This could be viewed as a write-ahead log for the page replacement policy. When the buffer is full an attempt is made to acquire the lock and perform the pending operations, but if it is already held then the thread can return immediately.
 
-The read buffer is implemented as a segmented ring buffer. The segmentation is used to reduce contention and a segment is selected by a thread specific hash. The ring buffer is a fixed size array, making it efficient and minimizes garbage collection overhead. The number of segments can grow dynamically based on a contention detecting algorithm.
+The read buffer is implemented as a striped ring buffer. The stripes are used to reduce contention and a stripe is selected by a thread specific hash. The ring buffer is a fixed size array, making it efficient and minimizes garbage collection overhead. The number of stripes can grow dynamically based on a contention detecting algorithm.
 
 ### Write Buffer
 Similar to the read buffer, this buffer is used to replay write events. The read buffer is allowed to be lossy, as those events are used for optimizing the hit rate of the eviction policy. Writes cannot be lost, so it must be implemented as an efficient unbounded queue. Due to the priority of draining the write buffer whenever populated, it typically stays empty or very small.
@@ -37,10 +37,7 @@ Caffeine uses relaxed writes in a similar manner to reads. If the entry is exclu
 Caffeine uses the [Window TinyLfu][w-tinylfu] policy to provide a near optimal hit rate. The access queue is split into two spaces: an eden spaces that evicts to the main spaces if accepted by the TinyLfu admission policy. TinyLfu estimates the frequency of the eden's victim and the main's victim, choosing to retain the entry with the highest historic usage. The frequency counts are stored in a 4-bit CountMinSketch, which requires 8 bytes per cache entry to be accurate. This configuration enables the cache to evict based on frequency and recency in O(1) time and with a small footprint.
 
 ##### Fast Path
-
-By accurately knowing which entries are the hottest, a fast path allows reads to skip recording the access with the eviction policy. When a hot entry's status degrades beyond a recency threshold it is no longer eligible for a fast-path read and will quickly regain its hot status on a subsequent access. This should significantly improve performance due to reducing contention on the read buffers.
-
-This optimization is presently disabled. Benchmarks show that throughput varies wildly and overall performance is worse. This may be enabled in a future release when these issues have been resolved.
+When the cache is below 50% of its maximum capacity the eviction policy is not yet fully enabled. The frequency sketch is not initialized to reduce the memory footprint, as the cache might be given an artificially high threshold. An access is not recorded, unless required by another feature, to avoid contention on the read buffer and replaying the accesses when draining.
 
 ### Code generation
 There are many different configuration options resulting in most fields being required only if a certain subset of features are enabled. If all fields are present by default, this can be wasteful by increasing the cache and per entry overhead. By code generating the optimal implementation, the runtime memory overhead is reduced at the cost of a larger binary on disk. 
