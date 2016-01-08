@@ -1,7 +1,4 @@
 * [Home](Home)
-* **Collections**
-   * [ConcurrentLinkedStack](ConcurrentLinkedStack)
-   * [SingleConsumerQueue](SingleConsumerQueue)
 * **Caches**
    * [Population](Population)
    * [Eviction](Eviction)
@@ -11,17 +8,17 @@
    * [Statistics](Statistics)
    * [Cleanup](Cleanup)
    * [Policy](Policy)
-   * **Extensions**
-     * [Simulator](Simulator)
-     * [JCache](JCache)
-     * [Guava](Guava)
-   * **Migrating**
-     * [Guava](Guava)
-     * [CLHM](ConcurrentLinkedHashMap)
-   * **Performance**
-     * [Design](Design)
-     * [Efficiency](Efficiency)
-     * [Benchmarks](Benchmarks)
-     * [Memory Overhead](Memory-overhead)
+* **Extensions**
+   * [Simulator](Simulator)
+   * [JCache](JCache)
+   * [Guava](Guava)
+* **Migrating**
+   * [Guava](Guava)
+   * [CLHM](ConcurrentLinkedHashMap)
+* **Performance**
+   * [Design](Design)
+   * [Efficiency](Efficiency)
+   * [Benchmarks](Benchmarks)
+   * [Memory Overhead](Memory-overhead)
 * [Roadmap](Roadmap)
 * [How to Contribute](Contribute)
