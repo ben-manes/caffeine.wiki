@@ -8,8 +8,9 @@ The focus is on helping users adopt the library or port its ideas into their cus
 ### Version 2.1
 * Maintain zero weight entries in a dedicated queue
 * Evaluate incremental (instead of periodic) W-TinyLFU reset
-* Remove ConcurrentLinkedStack (`@Beta` opts out of semvar)
 * Explore a bounded write queue to throttle writes (for synthetic tests)
+* __Done:__ Remove ConcurrentLinkedStack (`@Beta` opts out of semvar)
+* __Done:__ Fast path when the cache is under 50% capacity
 
 ### Future
 
