@@ -5,12 +5,10 @@ The focus is on helping users adopt the library or port its ideas into their cus
 * Adoption by database and search products (e.g. Cassandra, Solr)
 * Advisory role for porting into other systems (e.g. Postgres, Cassandra's off-heap)
 
-### Version 2.1
+### Version 2.2
 * Maintain zero weight entries in a dedicated queue
 * Evaluate incremental (instead of periodic) W-TinyLFU reset
 * Explore a bounded write queue to throttle writes (for synthetic tests)
-* __Done:__ Remove ConcurrentLinkedStack (`@Beta` opts out of semvar)
-* __Done:__ Fast path when the cache is under 50% capacity
 
 ### Future
 
