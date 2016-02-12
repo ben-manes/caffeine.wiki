@@ -12,7 +12,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 
 `CacheWriter` allows the cache to act as a facade to the underlying resource and, when combined with a `CacheLoader`, all reads and writes can propagate through the cache. Writers expand the atomic operation on the cache to include synchronizing with an external resource. This means that the cache will block subsequent mutative operations for the entry and reads will return the previous value until the write completes. If the writer fails then the mapping is left unchanged and the exception propagates to the caller.
 
-The `CacheWriter` is notified when an entry is created, mutated, or removed. A mapping that is loaded (e.g. `LoadingCache.get`) or changed using a computation (e.g. `Map.computeIfPresent`) is not communicated.
+The `CacheWriter` is notified when an entry is created, mutated, or removed. A mapping that is loaded (e.g. `LoadingCache.get`) or computed (e.g. `Map.computeIfPresent`) is not communicated.
 
 Note that the `CacheWriter` may not be used in conjunction with `weak keys` or `AsyncLoadingCache`.
 
