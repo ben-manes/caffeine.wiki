@@ -48,7 +48,11 @@ Note that you can write a `CacheLoader.loadAll` implementation that loads values
 AsyncLoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .expireAfterWrite(10, TimeUnit.MINUTES)
+    // Either: Build with a synchronous computation that is wrapped as asynchronous 
     .buildAsync(key -> createExpensiveGraph(key));
+    // Or: Build with a asynchronous computation that returns the future value
+    .buildAsync((key, executor) -> createExpensiveGraphAsync(key, executor));
+
 // Lookup and asynchronously compute an entry if absent
 CompletableFuture<Graph> graph = cache.get(key);
 // Lookup and asynchronously compute entries that are absent
@@ -56,6 +60,8 @@ CompletableFuture<Map<Key, Graph>> graphs = cache.getAll(keys);
 ```
 
 A `AsyncLoadingCache` is a `LoadingCache` variant that computes entries on an [Executor][executor] and returns a [CompletableFuture][future]. This allows utilizing caches with the popular reactive programming model.
+
+A `CacheLoader` should be supplied when the computation is best expressed in a synchronous fashion. Alternatively, a `AsyncCacheLoader` should be supplied when the computation is expressed asynchronously and returns a [CompletableFuture][future].
 
 The `synchronous()` view provides a `LoadingCache` that blocks until the asynchronous computation completes.
 
