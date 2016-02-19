@@ -50,7 +50,7 @@ AsyncLoadingCache<Key, Graph> cache = Caffeine.newBuilder()
     .expireAfterWrite(10, TimeUnit.MINUTES)
     // Either: Build with a synchronous computation that is wrapped as asynchronous 
     .buildAsync(key -> createExpensiveGraph(key));
-    // Or: Build with a asynchronous computation that returns the future value
+    // Or: Build with a asynchronous computation that returns a future
     .buildAsync((key, executor) -> createExpensiveGraphAsync(key, executor));
 
 // Lookup and asynchronously compute an entry if absent
