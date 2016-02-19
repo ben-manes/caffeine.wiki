@@ -6,7 +6,6 @@ The focus is on helping users adopt the library or port its ideas into their cus
 * Advisory role for porting into other systems (e.g. Postgres, Cassandra's off-heap)
 
 ### Version 2.x
-* Remove codegen special case for `CacheLoader`
 * Maintain zero weight entries in a dedicated queue
 * Add CacheLoder `reloadAll` for batch refresh ([#7](https://github.com/ben-manes/caffeine/issues/7))
 * Explore a bounded write queue to throttle writes (for synthetic tests) and be GC-friendlier
