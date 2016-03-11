@@ -32,7 +32,7 @@ Caffeine provides two approaches to timed eviction:
 
 Expiration is performed with periodic maintenance during writes and occasionally during reads.
 
-Testing timed eviction does not require that tests wait the until the wall clock time has elapsed. Use the `Ticker` interface and the `Caffeine.ticker(Ticker)` method to specify a time source in your cache builder, rather than having to wait for the system clock.
+Testing timed eviction does not require that tests wait until the wall clock time has elapsed. Use the `Ticker` interface and the `Caffeine.ticker(Ticker)` method to specify a time source in your cache builder, rather than having to wait for the system clock.
 
 ### Reference-based
 ```java
