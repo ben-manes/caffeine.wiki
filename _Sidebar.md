@@ -8,6 +8,7 @@
    * [Statistics](Statistics)
    * [Cleanup](Cleanup)
    * [Policy](Policy)
+   * [Testing](Testing)
 * **Extensions**
    * [Simulator](Simulator)
    * [JCache](JCache)
