@@ -1,6 +1,6 @@
-Estimates were performed using [Java Agent for Memory Measurements][1] to calculate the runtime size. The size may be affected by compressed references, object padding, etc. applied by the JVM. This benchmark may be run using `gradle memoryOverhead` which executes [MemoryBenchmark][2].
+Estimates were performed using [Java Agent for Memory Measurements][1] to calculate the runtime size. The size may be affected by compressed references, object padding, etc. applied by the JVM. This benchmark may be run using `gradle memoryOverhead` which executes the [MemoryBenchmark][2].
 
-By forking Java 5's [ConcurrentHashMap][3], Guava has a slight advantage with per-entry optimizations. This is evident when weak and soft reference caching is used. Caffeine must retain additional fields to remove a collected entry due to decorating a Java 8 [ConcurrentHashMap][3].
+By forking Java 5's [ConcurrentHashMap][3], Guava has a slight advantage with per-entry optimizations. This is especially evident when weak and soft reference caching is used. Caffeine must retain additional fields to remove a collected entry due to decorating a Java 8 [ConcurrentHashMap][3]. Similarly for maximum size, Caffeine retains a frequency sketch to improve the hit rate.
 
 Caffeine may lazily initialize or dynamically resizes its internal data structures based on usage. This reduces the footprint in favor of using additional memory only as required to meet usage demands (e.g. throughput).
 
