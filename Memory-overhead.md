@@ -2,7 +2,7 @@ Estimates were performed using [Java Agent for Memory Measurements][1] to calcul
 
 By forking Java 5's [ConcurrentHashMap][3], Guava has a slight advantage with per-entry optimizations. This is especially evident when weak and soft reference caching is used. Caffeine must retain additional fields to remove a collected entry due to decorating a Java 8 [ConcurrentHashMap][3].
 
-Caffeine may lazily initialize or dynamically resizes its internal data structures based on usage. This reduces the footprint in favor of using additional memory only as required to meet usage demands (e.g. throughput).
+Caffeine may lazily initialize or dynamically resize its internal data structures based on usage. This reduces the footprint in favor of using additional memory only as required to meet usage demands (e.g. throughput).
 
 ### Unbounded
 
