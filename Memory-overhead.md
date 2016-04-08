@@ -58,49 +58,49 @@ Guava | 1,384 bytes | 74 bytes (80 aligned) |
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
 Caffeine | 1,008 bytes | 82 bytes (88 aligned) |
-Guava | 1,192 bytes │ 74 bytes (80 aligned) |
+Guava | 1,192 bytes | 74 bytes (80 aligned) |
 
 ### Expire after Access & after Write
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 1,048 bytes │ 98 bytes (104 aligned) |
-Guava | 1,544 bytes │ 90 bytes (96 aligned) |
+Caffeine | 1,048 bytes | 98 bytes (104 aligned) |
+Guava | 1,544 bytes | 90 bytes (96 aligned) |
 
 ### Weak Keys
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 560 bytes │ 98 bytes (104 aligned) |
-Guava | 1,240 bytes │ 66 bytes (72 aligned) |
+Caffeine | 560 bytes | 98 bytes (104 aligned) |
+Guava | 1,240 bytes | 66 bytes (72 aligned) |
 
 ### Weak Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 560 bytes │ 98 bytes (104 aligned) |
-Guava | 1,240 bytes │ 74 bytes (80 aligned) |
+Caffeine | 560 bytes | 98 bytes (104 aligned) |
+Guava | 1,240 bytes | 74 bytes (80 aligned) |
 
 ### Weak Keys & Weak Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 616 bytes │ 130 bytes (136 aligned) |
-Guava | 1,416 bytes │ 82 bytes (88 aligned) |
+Caffeine | 616 bytes | 130 bytes (136 aligned) |
+Guava | 1,416 bytes | 82 bytes (88 aligned) |
 
 ### Weak Keys & Soft Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 616 bytes │ 146 bytes (152 aligned) |
-Guava | 1,416 bytes │ 98 bytes (104 aligned) |
+Caffeine | 616 bytes | 146 bytes (152 aligned) |
+Guava | 1,416 bytes | 98 bytes (104 aligned) |
 
 ### Soft Values
 
 | Cache | Baseline | Entry |
 :--: | :--: | :--:
-Caffeine | 560 bytes │ 114 bytes (120 aligned) |
-Guava | 1,240 bytes │ 90 bytes (96 aligned)|
+Caffeine | 560 bytes | 114 bytes (120 aligned) |
+Guava | 1,240 bytes | 90 bytes (96 aligned)|
 
 [1]: https://github.com/jbellis/jamm
 [2]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/MemoryBenchmark.java
