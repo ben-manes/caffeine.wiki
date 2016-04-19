@@ -8,7 +8,6 @@ The focus is on helping users adopt the library or port its ideas into their cus
 ### Version 2.x
 * Maintain zero weight entries in a dedicated queue
 * Add CacheLoder `reloadAll` for batch refresh ([#7](https://github.com/ben-manes/caffeine/issues/7))
-* Explore a bounded write queue to throttle writes (for synthetic tests) and be GC-friendlier
 * JCache Expiry rewrite: a hashed / hierarchical wheel timer, a 1 second threshold, and async processing
 
 ### Future
