@@ -12,7 +12,7 @@ The focus is on helping users adopt the library or port its ideas into their cus
 
 ### Future
 
-* Internalize `SingleConsumerQueue` (no longer a public api)
+* Remove deprecated classes and methods
 * Future JDKs
   * JDK 9: Migrate usages of `sun.misc.Unsafe` to [VarHandles](http://openjdk.java.net/jeps/193)
   * JDK 10: Determine how to best leverage [Value Types](http://openjdk.java.net/jeps/169)
