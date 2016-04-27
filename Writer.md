@@ -17,7 +17,7 @@ The `CacheWriter` is notified when an entry is created, mutated, or removed. A m
 Note that the `CacheWriter` may not be used in conjunction with `weak keys` or `AsyncLoadingCache`.
 
 ### Possible Use-Cases
-`CacheWriter` is an extension point that for complex workflows that require the observing the sequential order of changes for a given key. These usages are supported by Caffeine, but not natively built-in.
+`CacheWriter` is an extension point for complex workflows that require observing the sequential order of changes for a given key. These usages are supported by Caffeine, but not natively built-in.
 
 #### Write Modes
 
