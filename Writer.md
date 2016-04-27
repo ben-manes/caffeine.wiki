@@ -27,7 +27,7 @@ In a *write-through cache* the operations are performed synchronously and the ca
 
 In a *write-back cache* the operation to the external resource is performed asynchronously after the cache has been updated. This improves write throughput at the risk of data inconsistency, such as leaving invalid state in the cache if the write fails. This approach may be useful to delay writes until a specific time, limit the write rate, or batch write operations.
 
-A write-back extension might implement some or all of the following features. 
+A write-back extension might implement some or all of the following features:
 - Batching and coalescing the operations
 - Delaying the operations until a time window
 - Perform a batch prior to a periodic flush if it exceeds a threshold size
