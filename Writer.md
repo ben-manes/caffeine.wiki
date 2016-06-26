@@ -34,6 +34,8 @@ A write-back extension might implement some or all of the following features:
 - Loading from the write-behind buffer if the operations have not yet been flushed
 - Handle retrials, rate limiting, and concurrency depending on the the characteristics of the external resource
 
+See [write-behind-rxjava][write-behind-rxjava] for a simple example using [RxJava][rxjava].
+
 #### Layering
 
 A `CacheWriter` may be used to integrate multiple caching layers.
@@ -47,3 +49,6 @@ A *victim cache* is a layering variant where the evicted entries are written to 
 A `CacheWriter` may be used to publish to synchronous listeners.
 
 A *synchronous listener* receives event notifications in the order that the operations occur on the cache for a given key. The listener may either block the cache operation or queue the event to be performed asynchronously. This type of listener is most often used for replication or constructing a distributed cache.
+
+[rxjava]: https://github.com/ReactiveX/RxJava
+[write-behind-rxjava]: https://github.com/ben-manes/caffeine/tree/master/examples/write-behind-rxjava
