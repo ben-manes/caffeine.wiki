@@ -30,9 +30,9 @@ In a *write-back cache* the operation to the external resource is performed asyn
 A write-back extension might implement some or all of the following features:
 - Batching and coalescing the operations
 - Delaying the operations until a time window
-- Perform a batch prior to a periodic flush if it exceeds a threshold size
+- Performing a batch prior to a periodic flush if it exceeds a threshold size
 - Loading from the write-behind buffer if the operations have not yet been flushed
-- Handle retrials, rate limiting, and concurrency depending on the the characteristics of the external resource
+- Handling retrials, rate limiting, and concurrency depending on the the characteristics of the external resource
 
 See [write-behind-rxjava][write-behind-rxjava] for a simple example using [RxJava][rxjava].
 
