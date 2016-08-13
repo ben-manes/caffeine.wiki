@@ -30,6 +30,10 @@ Guava converts immediate expiration (`expireAfterAccess(0, timeUnit)` and
 removal notification supplying the size as the cause for removal instead of expiration. Caffeine
 correctly identifies expiration as the removal cause.
 
+#### Replacement notification
+
+Guava notifies the removal listener when the entry's value is replaced for any reason. Caffeine does not notify on reference equality of the previous and replacement value.
+
 #### Invalidation with concurrent computations
 
 Guava will ignore entries during invalidation while they are still being computed. In Caffeine each entry being invalidated will block the caller until it has finished computing and will then be removed. However, computing entries may be skipped by an `invalidateAll()` due to those keys being suppressed by the underlying hash table. If an asynchronous cache is used instead then invalidation is non-blocking as the incomplete future will be removed and the removal notification delegated to the computing thread.
