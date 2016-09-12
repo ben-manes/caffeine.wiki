@@ -13,3 +13,8 @@ By using `Caffeine.recordStats()`, you can turn on statistics collection. The `C
 These statistics are critical in cache tuning and we advise keeping an eye on these statistics in performance-critical applications.
 
 The cache statistics can be integrated with a reporting system using either a pull or push based approach. A pull-based approach periodically calls `Cache.stats()` and records the difference since the last snapshot. A push-based approach supplies a custom `StatsCounter` so that the metrics are updated directly during the cache operations.
+
+See [stats-metrics][stats-metrics] for a simple example using [Dropwizard Metrics][metrics].
+
+[metrics]: http://metrics.dropwizard.io/
+[stats-metrics]: https://github.com/ben-manes/caffeine/tree/master/examples/stats-metrics
