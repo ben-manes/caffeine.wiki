@@ -2,7 +2,7 @@
 // Guava's LoadingCache interface
 LoadingCache<Key, Graph> graphs = CaffeinatedGuava.build(
     Caffeine.newBuilder().maximumSize(10_000),
-    new CacheLoader<Key, Graph>() {
+    new CacheLoader<Key, Graph>() { // Guava's CacheLoader
         @Override public Graph load(Key key) throws Exception {
           return createExpensiveGraph(key);
         }
@@ -61,7 +61,7 @@ entry. If the Guava adapters are used, Caffeine will behave as Guava does if bui
 
 #### Computing as a Map
 
-Guava inherits the non-atomic `ConcurrentMap` default methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
+Guava versions prior to 21.0 inherit the non-atomic `ConcurrentMap` default methods (`compute`, `computeIfAbsent`, `computeIfPresent`, and `merge`). Caffeine implements atomic versions of these Java 8 additions.
 
 #### CacheStats
 
