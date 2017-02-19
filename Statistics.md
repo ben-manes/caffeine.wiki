@@ -16,5 +16,9 @@ The cache statistics can be integrated with a reporting system using either a pu
 
 See [stats-metrics][stats-metrics] for a simple example using [Dropwizard Metrics][metrics].
 
+Try [simpleclient-caffeine][simpleclient-caffeine] if using [Prometheus][prometheus].
+
 [metrics]: http://metrics.dropwizard.io/
 [stats-metrics]: https://github.com/ben-manes/caffeine/tree/master/examples/stats-metrics
+[simpleclient-caffeine]: https://github.com/prometheus/client_java#caches
+[prometheus]: https://prometheus.io
