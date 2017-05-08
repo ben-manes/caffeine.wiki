@@ -29,10 +29,12 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
       public long expireAfterCreate(K key, V value, long currentTime) {
         return TimeUnit.MINUTES.toNanos(1);
       }
-      public long expireAfterUpdate(K key, V value, long currentTime, long currentDuration) {
+      public long expireAfterUpdate(K key, V value, 
+          long currentTime, long currentDuration) {
         return currentDuration;
       }
-      public long expireAfterRead(K key, V value, long currentTime, long currentDuration) {
+      public long expireAfterRead(K key, V value,
+          long currentTime, long currentDuration) {
         return currentDuration;
       }
     })
