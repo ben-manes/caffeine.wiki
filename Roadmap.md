@@ -14,6 +14,7 @@ The focus is on helping users adopt the library or port its ideas into their cus
 * JDK 9: Migrate usages of `sun.misc.Unsafe` to [VarHandles](http://openjdk.java.net/jeps/193)
 * Return the `refresh` future to allow the caller to block on the reload ([143](https://github.com/ben-manes/caffeine/issues/143))
 * Propagate invalidations to CacheWriter `delete` when the entry is not present in the cache
+* Rewrite JCache expiration to merge `eager` and `lazy` configurations into a single setting
 
 ### Future
 
