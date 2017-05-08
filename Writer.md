@@ -6,7 +6,8 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     }
     @Override public void delete(Key key, Graph graph, RemovalCause cause) {
       // delete from storage or secondary cache
-    })
+    }
+  })
   .build(key -> createExpensiveGraph(key));
 ```
 
