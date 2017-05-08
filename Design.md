@@ -6,6 +6,9 @@ Access order is defined as the creation, update, or read of an entry. The least 
 ### Write order queue
 Write order is defined as the creation or update of an entry. Similar to the access ordered queue, the write order queue is operated on in O(1) time. This queue is used for time-to-live expiration (`expireAfterWrite`).
 
+### Hierarchical TimerWheel
+A time-aware priority queue that uses hashing and doubly linked lists to perform operations in O(1) time. This queue is used for variable expiration (`expireAfter(Expiry)`).
+
 ### Read buffer
 Typical caches lock on each operation to safely reorder the entry in the access queue. An alternative is to store each reorder operation in a buffer and apply the changes in batches. This could be viewed as a write-ahead log for the page replacement policy. When the buffer is full an attempt is made to acquire the lock and perform the pending operations, but if it is already held then the thread can return immediately.
 
