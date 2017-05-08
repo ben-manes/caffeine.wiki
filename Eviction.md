@@ -26,14 +26,14 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .expireAfterWrite(10, TimeUnit.MINUTES)
     // Or: Build with a variable expiration setting
     .expireAfter(new Expiry<Key, Graph>() {
-      public long expireAfterCreate(K key, V value, long currentTime) {
+      public long expireAfterCreate(Key key, Graph value, long currentTime) {
         return TimeUnit.MINUTES.toNanos(1);
       }
-      public long expireAfterUpdate(K key, V value, 
+      public long expireAfterUpdate(Key key, Graph value, 
           long currentTime, long currentDuration) {
         return currentDuration;
       }
-      public long expireAfterRead(K key, V value,
+      public long expireAfterRead(Key key, Graph value,
           long currentTime, long currentDuration) {
         return currentDuration;
       }
