@@ -17,6 +17,7 @@ If the subset of entries most likely to be kept or evicted is needed, the `hotte
 ```java
 cache.policy().expireAfterAccess().ifPresent(expiration -> ...);
 cache.policy().expireAfterWrite().ifPresent(expiration -> ...);
+cache.policy().expireVariably().ifPresent(expiration -> ...);
 cache.policy().refreshAfterWrite().ifPresent(expiration -> ...);
 ```
 
