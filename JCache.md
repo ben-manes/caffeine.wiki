@@ -3,7 +3,7 @@ JSR-107 JCache is a standardized caching API that is Java 6 compatible and intro
 __WARNING:__ JCache designed [ExpiryPolicy][expiry] to lazily expire entries and rely on a maximum size constraint for eviction. The specification's approach is incompatible with Caffeine's native support, which will eagerly expires entries in O(1) time during periodic maintenance. It is expected by the specification that all uses have an additional size constraint, even though the specification does not support that capability. When using JCache's expiration version, rather than Caffeine's flavor, a size bounding should be used to avoid memory leaks and promptly notify listeners.
 
 ### Annotation support
-Be weary of anonymous caches, which are created using the specification's defaults settings. This means a cache that never expires and stores by value (serialization). Prefer instead replacing the [DefaultCacheResolverFactory][resolver] binding to create an anonymous cache using [Caffeine's defaults][caffeine-config] or disallows creating them. This ensures that your desired default behavior, rather than the specification's, are honored.
+Be weary of anonymous caches, which are created using the specification's defaults settings. This means a cache that never expires and stores by value (serialization).
 
 #### Spring
 See the Spring [documentation][spring-jcache].
