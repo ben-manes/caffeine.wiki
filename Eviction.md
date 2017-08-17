@@ -20,11 +20,16 @@ Alternately, if different cache entries have different "weights" -- for example,
 
 ### Time-based
 ```java
+// Evict based on a fixed expiration policy
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
-    // Either: Build with a fixed expiration setting
     .expireAfterAccess(5, TimeUnit.MINUTES)
+    .build(key -> createExpensiveGraph(key));
+LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .expireAfterWrite(10, TimeUnit.MINUTES)
-    // Or: Build with a variable expiration setting
+    .build(key -> createExpensiveGraph(key));
+
+// Evict based on a varying expiration policy
+LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .expireAfter(new Expiry<Key, Graph>() {
       public long expireAfterCreate(Key key, Graph graph, long currentTime) {
         // Use wall clock time, rather than nanotime, if from an external resource
@@ -46,7 +51,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 ```
 
 Caffeine provides three approaches to timed eviction:
- * `expireAfterAccess(long, TimeUnit):` Expire entries after the specified duration has passed since the entry was last accessed by a read or a write.
+ * `expireAfterAccess(long, TimeUnit):` Expire entries after the specified duration has passed since the entry was last accessed by a read or a write. This could be desirable if the cached data is bound to a session and expires due to inactivity.
  * `expireAfterWrite(long, TimeUnit):` Expire entries after the specified duration has passed since the entry was created, or the most recent replacement of the value. This could be desirable if cached data grows stale after a certain amount of time.
  * `expireAfter(Expiry):` Expires entries after the variable duration has passed. This could be desirable when the expiration time of an entry is determined by an external resource.
 
