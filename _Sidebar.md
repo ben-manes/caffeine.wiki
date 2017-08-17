@@ -9,6 +9,7 @@
    * [Cleanup](Cleanup)
    * [Policy](Policy)
    * [Testing](Testing)
+   * [Faq](Faq)
 * **Extensions**
    * [Simulator](Simulator)
    * [JCache](JCache)
