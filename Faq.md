@@ -7,3 +7,11 @@ An entry can be excluded from maximum size eviction by using weights and evaluat
 An entry can be excluded from expiration by using a duration of `Long.MAX_VALUE`, or roughly 300 years. A custom `Expiry` must be defined that can evaluate if the entry as pinned.
 
 The weight and expiration are evaluated when the entry is written into the cache. This can be accomplished using `cache.asMap().compute` to pin and unpin the entry.
+
+### Recursive Computations
+
+A load, computation, or callbacks performed inside of an atomic operation may not write into the cache. These recursive writes are [not allowed][recursive-update] by `ConcurrentHashMap` and may result in a livelock (Java 8) or an `IllegalStateException` (Java 9).
+
+A workaround is to perform the computation asynchronously, such as by using `AsyncLoadingCache`. In this scenario the mapping has been established, the value is a `CompletableFuture`, and the computation is performed outside of the cache's atomic scope. This may still deadlock if an unordered dependency chain occurs.
+
+[recursive-update]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html#compute-K-java.util.function.BiFunction-
