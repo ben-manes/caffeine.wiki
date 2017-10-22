@@ -10,7 +10,7 @@ Cache<Key, Graph> cache = Caffeine.newBuilder()
 // Lookup an entry, or null if not found
 Graph graph = cache.getIfPresent(key);
 // Lookup and compute an entry if absent, or null if not computable
-graph = cache.get(key, key -> createExpensiveGraph(key));
+graph = cache.get(key, k -> createExpensiveGraph(key));
 // Insert or update an entry
 cache.put(key, graph);
 // Remove an entry
