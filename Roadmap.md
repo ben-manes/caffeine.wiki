@@ -8,6 +8,7 @@ The focus is on helping users adopt the library or port its ideas into their cus
 ### Version 2.x
 * Maintain zero weight entries in a dedicated queue
 * Add CacheLoder `reloadAll` for batch refresh ([#7](https://github.com/ben-manes/caffeine/issues/7))
+* Add `Map<K, CompletableFuture<V>>` view to `AsyncLoadingCache` ([#156](https://github.com/ben-manes/caffeine/issues/156))
 
 ### Version 3.0
 * Remove deprecated classes and methods
@@ -16,10 +17,10 @@ The focus is on helping users adopt the library or port its ideas into their cus
 * Propagate invalidations to CacheWriter `delete` when the entry is not present in the cache
 * Rewrite JCache expiration to merge `eager` and `lazy` configurations into a single setting
 * Make `CacheStats` value-type ready by removing constructor (a la `Optional`)
+* Proactive expiration using JDK9's shared scheduler ([#195](https://github.com/ben-manes/caffeine/issues/195))
+* Adaptive TinyLFU policy ([106](https://github.com/ben-manes/caffeine/issues/106))
 
 ### Future
 
 * Future JDKs
-  * JDK 10: Determine how to best leverage [Value Types](http://openjdk.java.net/jeps/169)
-* Google Guava
-  * Work with the Google team as they embrace JDK 8 and determine the future of Guava's Cache (deprecated?)
+  * JDK 11: Determine how to best leverage [Value Types](http://openjdk.java.net/jeps/169)
