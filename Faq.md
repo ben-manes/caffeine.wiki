@@ -24,4 +24,5 @@ A case where Caffeine may suffer from contention is when the number of entries c
 This is expected to happen while the cache is warming up (although likely not at all). It may be more prevalent in small caches, where the number of ongoing computations is similar to the cache's capacity. If you are observing contention due to an issue like this (manifesting as threads making different requests blocking on the same lock in `ConcurrentHashMap`), consider increasing the initial capacity to your expected maximum concurrency to compensate, or use an async cache.
 
 A good rule of thumb is described in `ConcurrentHashMap's` internal documentation,
-> Lock contention probability for two threads accessing distinct elements is roughly 1 / (8 * # of elements) under random hashes.
+> Lock contention probability for two threads accessing distinct elements is roughly
+> 1 / (8 * # of elements) under random hashes.
