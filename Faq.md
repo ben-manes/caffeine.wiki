@@ -25,4 +25,4 @@ This is expected to happen while the cache is warming up (although likely not at
 
 A good rule of thumb is described in `ConcurrentHashMap's` internal documentation,
 > Lock contention probability for two threads accessing distinct elements is roughly
-> 1 / (8 * # of elements) under random hashes.
+1 / (8 * # of elements) under random hashes.
