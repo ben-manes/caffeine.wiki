@@ -12,10 +12,10 @@ The weight and expiration are evaluated when the entry is written into the cache
 
 A load, computation, or callbacks performed inside of an atomic operation may not write into the cache. These recursive writes are [not allowed][recursive-update] by `ConcurrentHashMap` and may result in a livelock (Java 8) or an `IllegalStateException` (Java 9).
 
-A workaround is to perform the computation asynchronously, such as by using `AsyncLoadingCache`. In this scenario the mapping has been established, the value is a `CompletableFuture`, and the computation is performed outside of the cache's atomic scope. This may still deadlock if an unordered dependency chain occurs.
+A workaround is to perform the computation asynchronously, such as by using `AsyncLoadingCache`. In this scenario the mapping has been established, the value is a `CompletableFuture`, and the computation is performed outside of the cache's atomic scope. This may still deadlock if an unordered dependency chain occurs or if the executor exhausts its thread pool. To minimize this scenario, a [Executors.newCachedThreadPool()][cached-executor] should be set on `Caffeine.executor`.
 
 [recursive-update]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html#compute-K-java.util.function.BiFunction-
-
+[cached-executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executors.html#newCachedThreadPool--
 
 ### Write Contention
 
