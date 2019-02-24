@@ -56,6 +56,7 @@ This workload shifts between a recency-skewed trace (Corda) and a frequency-skew
 * [ARC: A Self-Tuning, Low Overhead Replacement Cache][arc-paper]
 * [LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy to Improve Buffer Cache Performance][lirs-paper]
 * [TinyLFU: A Highly Efficient Cache Admission Policy][tinylfu-paper]
+* [Adaptive Software Cache Management][adaptive-paper]
 
 [arc-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/adaptive/ArcPolicy.java
 [arc-paper]: https://www.usenix.org/event/fast03/tech/full_papers/megiddo/megiddo.pdf
@@ -63,6 +64,7 @@ This workload shifts between a recency-skewed trace (Corda) and a frequency-skew
 [lirs-paper]: http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf
 [wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/climbing/HillClimberWindowTinyLfuPolicy.java
 [tinylfu-paper]: http://arxiv.org/pdf/1512.00727.pdf
+[adaptive-paper]: https://dl.acm.org/citation.cfm?id=3274816
 [optimal-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/opt/ClairvoyantPolicy.java
 [freq-sketch]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/FrequencySketch.java
 [wikibench]: http://www.wikibench.eu
