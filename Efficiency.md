@@ -13,7 +13,7 @@ The policy is simple to implement, but requires that the cache size is doubled i
 The policy is complicated to implement and only achieves its maximum efficiency when the cache size is tripled in order to retain evicted keys.
 
 #### Window TinyLfu
-[W-TinyLfu][wtlfu-code] uses a small admission `LRU` that evicts to a large `Segmented LRU` if accepted by the `TinyLfu` admission policy. `TinyLfu` relies on a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate when entries exhibit sparse bursts (a high temporal / low frequency access pattern) which would otherwise be rejected. The configuration enables the cache to estimate the frequency and recency of an entry with low overhead.
+[W-TinyLfu][wtlfu-code] uses a small admission `LRU` that evicts to a large `Segmented LRU` if accepted by the `TinyLfu` admission policy. `TinyLfu` relies on a frequency sketch to probabilistically estimate the historic usage of an entry. The window allows the policy to have a high hit rate when entries exhibit recency bursts which would otherwise be rejected. The size of the window vs main space is adaptively determined using hill climbing optimization. This configuration enables the cache to estimate the frequency and recency of an entry with low overhead.
 
 This implementation uses a [4-bit CountMinSketch][freq-sketch], growing at 8 bytes per cache entry to be accurate. Unlike `ARC` and `LIRS`, this policy does not retain evicted keys.
 
@@ -45,6 +45,11 @@ This trace is provided by the authors of the ARC algorithm and _"contains refere
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/oltp.png | height = 400px ]]
 
+##### Adaptivity
+This workload shifts between a recency-skewed trace (Corda) and a frequency-skewed trace (5x Lirs' loop). This demonstrates W-TinyLfu's ability to reconfigure itself.
+
+[[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/efficiency/adaptive.png | height = 400px ]]
+
 #### Conclusions
 `Window TinyLfu` provides a near optimal hit rate and is competitive with `ARC` and `LIRS`. It does so while remaining simple, does not require non-resident entries, and has a low memory footprint. The policy provides a substantial improvement to `LRU` across a variety of workloads, making it a good choice for a general purpose cache.
 
@@ -56,7 +61,7 @@ This trace is provided by the authors of the ARC algorithm and _"contains refere
 [arc-paper]: https://www.usenix.org/event/fast03/tech/full_papers/megiddo/megiddo.pdf
 [lirs-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/irr/LirsPolicy.java
 [lirs-paper]: http://web.cse.ohio-state.edu/hpcs/WWW/HTML/publications/papers/TR-02-6.pdf
-[wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/WindowTinyLfuPolicy.java
+[wtlfu-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/sketch/climbing/HillClimberWindowTinyLfuPolicy.java
 [tinylfu-paper]: http://arxiv.org/pdf/1512.00727.pdf
 [optimal-code]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/policy/opt/ClairvoyantPolicy.java
 [freq-sketch]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/FrequencySketch.java
