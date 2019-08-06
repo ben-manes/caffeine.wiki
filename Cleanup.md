@@ -2,6 +2,6 @@ By default, Caffeine does not perform cleanup and evict values "automatically" o
 
 A `Scheduler` may be provided to enable prompt removal of expired entries. The scheduling between expiration events is paced to exploit batching and to minimize executions in short succession. The scheduling is best-effort and does not make any hard guarantees of when an expired entry will be removed. Java 9+ users may prefer using `Scheduler.systemScheduler()` to leverage the dedicated, system-wide scheduling thread.
 
-A `Cleaner` may be used in Java 9+ to enable prompt removal of reference-based entries (if using `weakKeys`, `weakValues`, or `softValues`). Simply register the key or value with the `Cleaner`, where the runnable action invokes `Cache.cleanUp` to trigger the maintenance routine.
+A [Cleaner][cleaner] may be used in Java 9+ to enable prompt removal of reference-based entries (if using `weakKeys`, `weakValues`, or `softValues`). Simply register the key or value with the `Cleaner`, where the runnable action invokes `Cache.cleanUp` to trigger the maintenance routine.
 
 [cleaner]: https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.html
