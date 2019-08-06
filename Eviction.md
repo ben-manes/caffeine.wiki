@@ -53,9 +53,9 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 Caffeine provides three approaches to timed eviction:
  * `expireAfterAccess(long, TimeUnit):` Expire entries after the specified duration has passed since the entry was last accessed by a read or a write. This could be desirable if the cached data is bound to a session and expires due to inactivity.
  * `expireAfterWrite(long, TimeUnit):` Expire entries after the specified duration has passed since the entry was created, or the most recent replacement of the value. This could be desirable if cached data grows stale after a certain amount of time.
- * `expireAfter(Expiry):` Expires entries after the variable duration has passed. This could be desirable when the expiration time of an entry is determined by an external resource.
+ * `expireAfter(Expiry):` Expires entries after the variable duration has passed. This could be desirable if the expiration time of an entry is determined by an external resource.
 
-Expiration is performed with periodic maintenance during writes and occasionally during reads. Scheduling and firing of an expiration event is executed in amortized O(1) time.
+Expiration is performed with periodic maintenance during writes and occasionally during reads. For prompt expiration, rather than relying on other cache activity to trigger routine maintenance, use the `Scheduler` interface and the `Caffeine.scheduler(Scheduler)` method to specify a scheduling thread in your cache builder. Scheduling and firing of an expiration event is executed in amortized O(1) time.
 
 Testing timed eviction does not require that tests wait until the wall clock time has elapsed. Use the `Ticker` interface and the `Caffeine.ticker(Ticker)` method to specify a time source in your cache builder, rather than having to wait for the system clock.
 
