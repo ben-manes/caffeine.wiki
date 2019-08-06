@@ -1,11 +1,7 @@
-Caffeine caches do not perform cleanup and evict values "automatically" or instantly after a value expires. Instead, it performs small amounts of maintenance after write operations or occasionally after read operations if writes are rare. This maintenance is delegated to the background [Executor][executor], by default [ForkJoinPool.commonPool()][fork-join], and can be overridden via `Caffeine.executor(Executor)`.
+By default, Caffeine does not perform cleanup and evict values "automatically" or instantly after a value expires. Instead, it performs small amounts of maintenance work after write operations or occasionally after read operations if writes are rare. If your cache is high-throughput then you don't have to worry about performing cache maintenance to clean up expired entries and the like. If your cache is read and written to rarely, you may wish to leverage an external thread, as described below, to that calls `Cache.cleanUp()` when appropriate.
 
-The reason for this is as follows: if we wanted to perform cache maintenance continuously we would need to lock the data structure on every operation or create a thread. Some environments restrict the creation of threads, which would make Caffeine unusable there.
+A `Scheduler` may be provided to enable prompt removal of expired entries. The scheduling between expiration events is paced to exploit batching and to minimize executions in short succession. The scheduling is best-effort and does not make any hard guarantees of when an expired entry will be removed. Java 9+ users may prefer using `Scheduler.systemScheduler()` to leverage the dedicated, system-wide scheduling thread.
 
-Instead, we put the choice in your hands. If your cache is high-throughput then you don't have to worry about performing cache maintenance to clean up expired entries and the like. If your cache is read and written to rarely, you may wish to create your own maintenance thread that calls `cache.cleanUp()` at regular intervals.
+A `Cleaner` may be used in Java 9+ to enable prompt removal of reference-based entries (if using `weakKeys`, `weakValues`, or `softValues`). Simply register the key or value with the `Cleaner`, where the runnable action invokes `Cache.cleanUp` to trigger the maintenance routine.
 
-If you want to schedule regular cache maintenance for a cache which is only rarely operated on, just schedule the maintenance using [ScheduledExecutorService][scheduled].
-
-[executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
-[fork-join]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html
-[scheduled]: http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ScheduledExecutorService.html
+[cleaner]: https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.html
