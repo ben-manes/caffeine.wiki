@@ -55,9 +55,11 @@ Caffeine provides three approaches to timed eviction:
  * `expireAfterWrite(long, TimeUnit):` Expire entries after the specified duration has passed since the entry was created, or the most recent replacement of the value. This could be desirable if cached data grows stale after a certain amount of time.
  * `expireAfter(Expiry):` Expires entries after the variable duration has passed. This could be desirable if the expiration time of an entry is determined by an external resource.
 
-Expiration is performed with periodic maintenance during writes and occasionally during reads. For prompt expiration, rather than relying on other cache activity to trigger routine maintenance, use the `Scheduler` interface and the `Caffeine.scheduler(Scheduler)` method to specify a scheduling thread in your cache builder. Scheduling and firing of an expiration event is executed in amortized O(1) time.
+Expiration is performed with periodic maintenance during writes and occasionally during reads. Scheduling and firing of an expiration event is executed in amortized O(1) time.
 
-Testing timed eviction does not require that tests wait until the wall clock time has elapsed. Use the `Ticker` interface and the `Caffeine.ticker(Ticker)` method to specify a time source in your cache builder, rather than having to wait for the system clock.
+For prompt expiration, rather than relying on other cache activity to trigger routine maintenance, use the `Scheduler` interface and the `Caffeine.scheduler(Scheduler)` method to specify a scheduling thread in your cache builder. Java 9+ users may prefer using `Scheduler.systemScheduler()` to leverage the dedicated, system-wide scheduling thread.
+
+Testing timed eviction does not require that tests wait until the wall clock time has elapsed. Use the `Ticker` interface and the `Caffeine.ticker(Ticker)` method to specify a time source in your cache builder, rather than having to wait for the system clock. Guava's testlib provides a convenient `FakeTicker` for this purpose.
 
 ### Reference-based
 ```java
@@ -73,7 +75,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .build(key -> createExpensiveGraph(key));
 ```
 
-Caffeine allows you to set up your cache to allow the garbage collection of entries, by using weak references for keys or values, and by using soft references for values. Note that weak and soft value references are not supported by `AsyncLoadingCache`.
+Caffeine allows you to set up your cache to allow the garbage collection of entries, by using weak references for keys or values, and by using soft references for values. Note that weak and soft value references are not supported by `AsyncCache`.
 
 `Caffeine.weakKeys()` stores keys using weak references. This allows entries to be garbage-collected if there are no other strong references to the keys. Since garbage collection depends only on identity equality, this causes the whole cache to use identity (==) equality to compare keys, instead of `equals()`.
 
