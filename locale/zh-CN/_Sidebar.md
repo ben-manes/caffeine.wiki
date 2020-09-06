@@ -28,4 +28,4 @@
    * [基准测试](https://github.com/ben-manes/caffeine/wiki/Benchmarks-zh-CN)
    * [内存开销](https://github.com/ben-manes/caffeine/wiki/Memory-overhead-zh-CN)
 * [开发路线图](https://github.com/ben-manes/caffeine/wiki/Roadmap-zh-CN)
-* [贡献代码](https://github.com/ben-manes/caffeine/wiki/Contribute-zh-CN)
+* [贡献指南](https://github.com/ben-manes/caffeine/wiki/Contribute-zh-CN)
