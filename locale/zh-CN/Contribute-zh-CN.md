@@ -61,7 +61,7 @@ public final class CacheTest {
 }
 ```
 
-### 剖析
+### 性能分析工具
 ![YourKit](http://www.yourkit.com/images/yklogo.png)
 
 [YourKit](http://www.yourkit.com) 为开源项目提供了所有特性的Java剖析工具。

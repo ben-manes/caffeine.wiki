@@ -9,7 +9,7 @@ ConcurrentLinkedHashMap要求权重的最小值为1。与Guava类似，Caffeine 
 
 #### 异步通知
 
-ConcurrentLinkedHashMap从队列中处理驱逐通知，任何一个调用线程都可以从这个队列中获取驱逐通知。Caffeine则交给配置的executor 去执行(默认: [ForkJoinPool.commonPool()][2])。    
+ConcurrentLinkedHashMap从队列中处理驱逐通知，任何一个调用线程都可以从这个队列中获取驱逐通知。Caffeine则交给配置的executor去执行(默认: [ForkJoinPool.commonPool()][2])。    
 
 #### 快照视图
 
@@ -17,7 +17,7 @@ ConcurrentLinkedHashMap支持查看保留顺序的快照视图。Caffeine 则提
 
 #### 序列化
 
-ConcurrentLinkedHashMap序列化会保留元素并在序列化中放弃元素的驱逐。Caffeine和Guava一样，序列化后只保留配置并不会保留数据。     
+ConcurrentLinkedHashMap序列化会保留元素并在序列化中拒绝对元素的驱逐。Caffeine和Guava一样，序列化后只保留配置并不会保留数据。     
 
 [1]: https://code.google.com/p/concurrentlinkedhashmap
 [2]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html

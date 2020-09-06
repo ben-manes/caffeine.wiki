@@ -12,7 +12,7 @@
 
 在缓存中一次原子操作中发生的加载，生成或者回调可能不会写入到缓存中。在`ConcurrentHashMap` 中，类似的递归写入是[不被允许的][recursive-update]，在Java 8情况下这可能会导致活锁的产生，而在Java 9中可能会出现`IllegalStateException`异常。    
 
-其中一个结局方案是通过异步生成的方式，比如使用`AsyncLoadingCache`。在这个场景下，映射已经生成，而映射的对象则是一个`CompletableFuture`，生成的过程将会在缓存的原子作用域之外进行。但是在无序的调用链中或者线程池耗尽了线程仍有死锁的风险。为了减少这样的场景，需要通过`Caffeine.executor`指定线程池实现为[Executors.newCachedThreadPool()][cached-executor]。  
+其中一个解决方案是通过异步生成的方式，比如使用`AsyncLoadingCache`。在这个场景下，映射已经生成，而映射的对象则是一个`CompletableFuture`，生成的过程将会在缓存的原子作用域之外进行。但是在无序的调用链中或者线程池耗尽了线程仍有死锁的风险。为了减少这样的场景，需要通过`Caffeine.executor`指定线程池实现为[Executors.newCachedThreadPool()][cached-executor]。  
 
 [recursive-update]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html#compute-K-java.util.function.BiFunction-
 [cached-executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executors.html#newCachedThreadPool--
@@ -21,7 +21,7 @@
 
 可能会存在Caffeine当前正在生成的元素个数接近或者大于当前缓存持有过的最大元素个数。这代表将要生成的元素个数可能已经接近当前缓存底层的 `ConcurrentHashMap`总量，在直到所有元素被生成计算完毕之前，map的扩容操作将会被一直阻塞。    
 
-这种情况在缓存预热（接近但不是全部）的情况下很有可能发生。正在生成计算的数量与缓存的总大小接近的情况在小型缓存中会非常普遍。如果你正遇到这样的问题而在观察竞争（现象是不同线程的不同请求在`ConcurrentHashMap`中竞争同一个锁），也许你需要考虑去增加你的缓存的初始大小或者 使用异步缓存。    
+这种情况在缓存预热（接近但不是全部）的情况下很有可能发生。正在生成计算的数量与缓存的总大小接近的情况在小型缓存中会非常普遍。如果你正遇到这样的问题而在观察竞争（现象是不同线程的不同请求在`ConcurrentHashMap`中竞争同一个锁），也许你需要考虑去增加你的缓存的初始大小或者使用异步缓存。    
 
 在`ConcurrentHashMap's`的文档中描述了一个很好的经验规则，
 > 两个不同线程访问不同元素的锁竞争概率的大概为1  / (8 * 元素个数)    
