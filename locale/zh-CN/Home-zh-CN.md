@@ -7,13 +7,13 @@ Caffeine提供了灵活的构造器去创建一个拥有下列特性的缓存：
  * 当达到最大容量的时候可以使用基于[就近度和频率][efficiency]的算法进行[基于容量的驱逐][size]
  * 将根据缓存中的元素上一次访问或者被修改的时间进行[基于过期时间的驱逐][time]
  * 当向缓存中一个已经过时的元素进行访问的时候将会进行[异步刷新][refresh]
- * key将自动被 [弱引用][reference]所封装
+ * key将自动被[弱引用][reference]所封装
  * value将自动被[弱引用或者软引用][reference]所封装
  * 驱逐(或移除)缓存中的元素时将会进行[通知][listener]
  * [写入传播][writer]到一个外部数据源当中
  * 持续计算缓存的访问[统计指标][statistics]
 
-为了提高集成度，扩展模块提供了[JSR-107 JCache](JCache)和[Guava](Guava)适配器。JSR-107规范了基于Java 6的API，在牺牲了功能和性能的代价下使代码更加规范。Guava的Cache是Caffeine的原型库并且Caffeine提供了适配器以供简单的迁移策略。
+为了提高集成度，扩展模块提供了[JSR-107 JCache](JCache-zh-CN)和[Guava](Guava-zh-CN)适配器。JSR-107规范了基于Java 6的API，在牺牲了功能和性能的代价下使代码更加规范。Guava的Cache是Caffeine的原型库并且Caffeine提供了适配器以供简单的迁移策略。
 
 我们很欢迎你的贡献。请阅读[设计部分][design-doc],[开发者指引文档][contribute]和[开发路线图](https://github.com/ben-manes/caffeine/wiki/Roadmap)。
 
