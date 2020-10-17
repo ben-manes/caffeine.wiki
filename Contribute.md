@@ -1,4 +1,4 @@
-To get started, [sign the Contributor License Agreement](https://www.clahub.com/agreements/ben-manes/caffeine).
+To get started, [sign the Contributor License Agreement](https://cla-assistant.io/ben-manes/caffeine).
 
 #### IDE
 
