@@ -22,4 +22,4 @@ The format supports the following builder methods. It is illegal to combine `max
  - softValues: sets `Caffeine.softValues`
  - recordStats: sets `Caffeine.recordStats`
 
-Durations are represented as either ISO-8601 seconds using [Duration](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html) or by an integer followed by one of "d", "h", "m", or "s", representing days, hours, minutes, or seconds respectively.
+Durations are represented as either ISO-8601 seconds using [Duration](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html) (as of v2.8.7) or by an integer followed by one of "d", "h", "m", or "s", representing days, hours, minutes, or seconds respectively.
