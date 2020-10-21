@@ -6,7 +6,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.from(spec)
     .build(key -> createExpensiveGraph(key));
 ```
 
-`CaffeineSpec` supports parsing a simple configuration format into a `Caffeine` builder. The string syntax is a series of comma-separated keys or key-value pairs, each corresponding to a builder method. This format does not support configuring builder methods with non-value parameters, such as `removalListener`, which must be configured in code.
+`CaffeineSpec` supports parsing a simple configuration format into a `Caffeine` builder. The string syntax is a series of comma-separated keys or key-value pairs, each corresponding to a builder method. This format does not support configuring builder methods with object parameters, such as `removalListener`, which must be configured in code.
 
 The format supports the following builder methods. It is illegal to combine `maximumSize` with `maximumWeight` or `weakValues` with `softValues`.
 
