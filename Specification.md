@@ -2,7 +2,6 @@
 CaffeineSpec spec = CaffeineSpec.parse(
     "maximumWeight=1000, expireAfterWrite=10m, recordStats");
 LoadingCache<Key, Graph> graphs = Caffeine.from(spec)
-    .maximumWeight(10_000)
     .weigher((Key key, Graph graph) -> graph.vertices().size())
     .build(key -> createExpensiveGraph(key));
 ```
