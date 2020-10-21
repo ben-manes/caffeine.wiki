@@ -30,3 +30,4 @@ A duration can be represented by an integer followed by one of "d", "h", "m", or
 |  6h   |  PT6H    |  6 hours   |
 |  3d   |  P3D     |  3 days    |
 |       |  P3DT3H4M| 3 days, 3 hours and 4 minutes |
+|       | -PT7H3M | -7 hours, -3 minutes (Unsupported) |
