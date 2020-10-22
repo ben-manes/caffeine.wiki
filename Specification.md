@@ -21,7 +21,7 @@ The format supports the following builder methods. It is illegal to combine `max
  - softValues: sets `Caffeine.softValues`
  - recordStats: sets `Caffeine.recordStats`
 
-A duration can be represented by an integer followed by one of "d", "h", "m", or "s", representing days, hours, minutes, or seconds respectively. Alternatively, as of v2.8.7, an ISO-8601 format string may be provided and is parsed by [Duration.parse](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html#parse-java.lang.CharSequence-). For the purposes of a cache, all fractional values are rounded and negative durations throw an exception. Some examples of the two formats are below.
+A duration can be represented by an integer followed by one of "d", "h", "m", or "s", representing days, hours, minutes, or seconds respectively. Alternatively, as of v2.8.7, an ISO-8601 format string may be provided and is parsed by [Duration.parse](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html#parse-java.lang.CharSequence-). For the purposes of a cache, negative durations are not supported and throws an exception. Some examples of the two formats are below.
 
 | Simple | ISO-8601 | Description
 |--------|:--------|:------------|
