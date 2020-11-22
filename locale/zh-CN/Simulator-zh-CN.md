@@ -3,13 +3,16 @@
 ### 使用方法
 在配置完所需要的 [配置][config]之后，在IDE中运行[模拟器][simulator]。或者也可以选择在命令行中使用 `gradlew simulator:run`命令。支持以下几种追踪格式：   
 
-| 仓库| 体积| 位置
-|:--|:--|:--|
-| LIRS | 小| [git 仓库][lirs]
-| UCSD | 小| [git 仓库][ucsd]
-| ARC | 大| [作者主页][arc]
-| UMass | 大| [UMass 仓库][umass]
-| WikiBench | 大| [WikiBench][wikibench]
+| 仓库 | 位置 | 仓库 | 位置
+|:--|:--|:--|:--|
+| AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
+| ARC | [author's homepage][arc] | Cache2k | [git repository][cache2k]
+| CameLab | [project's homepage][camelab] | Corda | [git repository][corda]
+| Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
+| LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
+| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
+| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
+| WikiBench | [WikiBench][wikibench]
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
@@ -31,11 +34,21 @@
 ╚══════════════════════╧══════════╧════════╧════════╧══════════╧═══════════╧══════════════════╧══════════╝
 ```
 
-[akka]: http://akka.io
-[config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
-[simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
-[lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
+[adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
+[address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
 [arc]: http://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
-[ucsd]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
+[cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
+[akka]: http://akka.io
+[camelab]: https://trace.camelab.org/2016/03/01/flash.html
+[config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
+[corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
+[gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
+[kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
+[lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
+[lrb]: https://github.com/sunnyszy/lrb#trace
+[scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
+[simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
+[snia]: http://iotta.snia.org
+[twitter]: https://github.com/twitter/cache-trace#trace-download
 [umass]: http://traces.cs.umass.edu/index.php/Storage/Storage
 [wikibench]: http://www.wikibench.eu
