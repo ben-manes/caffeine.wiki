@@ -3,13 +3,16 @@ The simulator includes a family of eviction policies and distribution generators
 ### Usage
 Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. Alternatively, run at the command line using `gradlew simulator:run`. The following trace formats are supported.
 
-| Repository | Size | Location
-|:--|:--|:--|
-| LIRS | small | [git repository][lirs]
-| UCSD | small | [git repository][ucsd]
-| ARC | large | [author's homepage][arc]
-| UMass | large | [UMass Storage][umass]
-| WikiBench | large | [WikiBench][wikibench]
+| Traces | Location | Traces | Location
+|:--|:--|:--|:--|
+| AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
+| ARC | [author's homepage][arc] | Cache2k | [git repository][cache2k]
+| CameLab | [project's homepage][camelab] | Corda | [git repository][corda]
+| Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
+| LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
+| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
+| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
+| WikiBench | [WikiBench][wikibench]
 
 ### Sample Report
 Due to batching and broadcasting, the timings are only comparable when running each policy independently.
@@ -31,11 +34,21 @@ Due to batching and broadcasting, the timings are only comparable when running e
 ╚══════════════════════╧══════════╧════════╧════════╧══════════╧═══════════╧══════════════════╧══════════╝
 ```
 
-[akka]: http://akka.io
-[config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
-[simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
-[lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
+[adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
+[address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
 [arc]: http://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
-[ucsd]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
+[cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
+[akka]: http://akka.io
+[camelab]: https://trace.camelab.org/2016/03/01/flash.html
+[config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
+[corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
+[gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
+[kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
+[lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
+[lrb]: https://github.com/sunnyszy/lrb#trace
+[scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
+[simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
+[snia]: http://iotta.snia.org
+[twitter]: https://github.com/twitter/cache-trace#trace-download
 [umass]: http://traces.cs.umass.edu/index.php/Storage/Storage
 [wikibench]: http://www.wikibench.eu
