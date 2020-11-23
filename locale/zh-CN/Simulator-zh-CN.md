@@ -12,7 +12,7 @@
 | LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
 | Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
 | Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
-| WikiBench | [WikiBench][wikibench]
+| WikiBench | [project's homepage][wikibench]
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
