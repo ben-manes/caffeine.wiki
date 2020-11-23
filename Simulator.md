@@ -12,7 +12,7 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 | LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
 | Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
 | Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
-| WikiBench | [WikiBench][wikibench]
+| WikiBench | [project's homepage][wikibench]
 
 ### Sample Report
 Due to batching and broadcasting, the timings are only comparable when running each policy independently.
