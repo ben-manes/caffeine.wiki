@@ -12,7 +12,7 @@ JSR-107 JCache是一个在JEE8中引入的与Java6兼容的标准化缓存API。
 通过JCache provider为JSR提供了集成模块。
 
 ```gradle
-compile 'org.jsr107.ri:cache-annotations-ri-guice:1.1.0'
+implementation 'org.jsr107.ri:cache-annotations-ri-guice:1.1.0'
 ```
 
 ```java
@@ -23,7 +23,7 @@ Injector injector = Guice.createInjector(new CacheAnnotationsModule());
 通过JCache provider为JSR提供了扩展。
 
 ```gradle
-compile 'org.jsr107.ri:cache-annotations-ri-cdi:1.1.0'
+implementation 'org.jsr107.ri:cache-annotations-ri-cdi:1.1.0'
 ```
 
 [config]: https://github.com/typesafehub/config
