@@ -12,7 +12,7 @@ Prefer using [Spring Cache][spring-cache], which includes support for Caffeine a
 The JSR provides an integration module that delegates to the JCache provider.
 
 ```gradle
-compile 'org.jsr107.ri:cache-annotations-ri-guice:1.1.0'
+implementation 'org.jsr107.ri:cache-annotations-ri-guice:1.1.0'
 ```
 
 ```java
@@ -23,7 +23,7 @@ Injector injector = Guice.createInjector(new CacheAnnotationsModule());
 The JSR provides an extension that delegates to the JCache provider.
 
 ```gradle
-compile 'org.jsr107.ri:cache-annotations-ri-cdi:1.1.0'
+implementation 'org.jsr107.ri:cache-annotations-ri-cdi:1.1.0'
 ```
 
 [config]: https://github.com/typesafehub/config
