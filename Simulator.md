@@ -18,7 +18,7 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 The [rewriter][rewriter] utility converts traces from one format to another. This can be helpful when comparing a policy written in an alternative simulator that lacks support for a trace format.
 
 ```
-gradlew :simulator:rewrite -PinputFormat=? -PinputFiles=? -PoutputFile=? -PoutputFormat=?
+gradlew :simulator:rewrite -PinputFormat=? -PinputFiles=? -PoutputFormat=? -PoutputFile=?
 ```
 
 ### Sample Report
