@@ -14,6 +14,13 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 | Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
 | WikiBench | [project's homepage][wikibench]
 
+### Rewriter
+The [rewriter][rewriter] utility converts traces from one format to another. This can be helpful when comparing a policy written in an alternative simulator that lacks support for a trace format.
+
+```
+gradlew :simulator:rewrite -PinputFormat=? -PinputFiles=? -PoutputFile=? -PoutputFormat=?
+```
+
 ### Sample Report
 Due to batching and broadcasting, the timings are only comparable when running each policy independently.
 ```
@@ -46,6 +53,7 @@ Due to batching and broadcasting, the timings are only comparable when running e
 [kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
 [lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
 [lrb]: https://github.com/sunnyszy/lrb#trace
+[rewriter]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/parser/Rewriter.java
 [scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
 [simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
 [snia]: http://iotta.snia.org
