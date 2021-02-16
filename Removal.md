@@ -18,14 +18,16 @@ cache.invalidateAll()
 ### Removal Listeners
 ```java
 Cache<Key, Graph> graphs = Caffeine.newBuilder()
+    .evictionListener((Key key, Graph graph, RemovalCause cause) ->
+        System.out.printf("Key %s was evicted (%s)%n", key, cause))
     .removalListener((Key key, Graph graph, RemovalCause cause) ->
         System.out.printf("Key %s was removed (%s)%n", key, cause))
     .build();
 ```
 
-You may specify a removal listener for your cache to perform some operation when an entry is removed, via `Caffeine.removalListener(RemovalListener)`. The `RemovalListener` gets passed the key, value, and `RemovalCause`. 
+You may specify a removal listener for your cache to perform some operation when an entry is removed, via `Caffeine.removalListener(RemovalListener)`. These operations are executed asynchronously using an [Executor][2], where the default executor is [ForkJoinPool.commonPool()][3] and can be overridden via `Caffeine.executor(Executor)`.
 
-Removal listener operations are executed asynchronously using an [Executor][2]. The default executor is [ForkJoinPool.commonPool()][3] and can be overridden via `Caffeine.executor(Executor)`. When the operation must be performed synchronously with the removal, use [CacheWriter](Writer) instead.
+When the operation must be performed synchronously with eviction, use `Caffeine.evictionListener(RemovalListener)` instead. This listener will only be notified when `RemovalCause.wasEvicted()` is true. For an explicit removal, `Cache.asMap()` offers compute methods that are performed atomically.   
 
 Note that any exceptions thrown by the `RemovalListener` are logged (using [Logger][1]) and swallowed.
 
