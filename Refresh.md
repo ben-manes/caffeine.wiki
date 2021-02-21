@@ -13,8 +13,8 @@ A `CacheLoader` may specify smart behavior to use on a refresh by overriding `Ca
 
 Refresh operations are executed asynchronously using an [Executor][2]. The default executor is [ForkJoinPool.commonPool()][3] and can be overridden via `Caffeine.executor(Executor)`.
 
-If an exception is thrown while refreshing then the old value is kept and the exception is logged (using [Logger][1]) and swallowed.
+If an exception is thrown while refreshing then the old value is kept and the exception is logged (using [System.Logger][1]) and swallowed.
 
-[1]: http://docs.oracle.com/javase/8/docs/api/java/util/logging/package-summary.html
+[1]: https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/System.Logger.html
 [2]: http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
 [3]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html
