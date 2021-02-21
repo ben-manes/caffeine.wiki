@@ -9,7 +9,7 @@
    * [Eviction](Eviction)
    * [Removal](Removal)
    * [Refresh](Refresh)
-   * [Writer](Writer)
+   * [Compute](Compute)
    * [Statistics](Statistics)
    * [Specification](Specification)
    * [Cleanup](Cleanup)
