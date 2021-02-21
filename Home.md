@@ -10,7 +10,7 @@ Caffeine provide flexible construction to create a cache with a combination of t
  * keys automatically wrapped in [weak references][reference]
  * values automatically wrapped in [weak or soft references][reference]
  * [notification][listener] of evicted (or otherwise removed) entries
- * [writes propagated][writer] to an external resource
+ * [writes propagated][compute] to an external resource
  * accumulation of cache access [statistics][statistics]
 
 To improve integration, [JSR-107 JCache](JCache) and [Guava](Guava) adapters are provided in extension modules. JSR-107 standardizes a Java 6 based API to minimize vendor specific code at the cost of features and performance. Guava's Cache is the predecessor library and the adapters provide a simple migration strategy.
@@ -28,7 +28,7 @@ Contributions are welcome. Please read the [design document][design-doc], [devel
 [refresh]: https://github.com/ben-manes/caffeine/wiki/Refresh
 [reference]: https://github.com/ben-manes/caffeine/wiki/Eviction#reference-based
 [listener]: https://github.com/ben-manes/caffeine/wiki/Removal
-[writer]: https://github.com/ben-manes/caffeine/wiki/Writer
+[compute]: https://github.com/ben-manes/caffeine/wiki/Compute
 [statistics]: https://github.com/ben-manes/caffeine/wiki/Statistics
 [design-doc]: https://github.com/ben-manes/caffeine/wiki/Design
 [contribute]: https://github.com/ben-manes/caffeine/wiki/Contribute
