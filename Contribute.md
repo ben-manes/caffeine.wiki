@@ -1,10 +1,7 @@
 To get started, [sign the Contributor License Agreement](https://cla-assistant.io/ben-manes/caffeine).
 
 #### IDE
-
-Eclipse users will need to install either the [Gradle STS plugin](http://marketplace.eclipse.org/content/gradle-ide-pack) or official [Buildship plugin](http://marketplace.eclipse.org/content/buildship-gradle-integration) (under development). These plugins support importing Gradle projects. When using the STS plugin, select `Use hierarchical project names`.
-
-The project uses code generation to optimize the memory overhead for a particular cache configuration. Unfortunately the IDEs may not know, yet, to perform this task when compiling. You may need to build from the command line and reimport in order to have the generated source folders appear in the project.
+This project uses code generation to optimize the memory overhead for a particular cache configuration. Unfortunately the IDEs may not know, yet, to perform this task when compiling. You may need to build from the command line and reimport in order to have the generated source folders appear in the project.
 
 ```gradle
 gradlew build -x test
