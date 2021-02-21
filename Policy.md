@@ -18,7 +18,7 @@ If the subset of entries most likely to be kept or evicted is needed, the `hotte
 cache.policy().expireAfterAccess().ifPresent(expiration -> ...);
 cache.policy().expireAfterWrite().ifPresent(expiration -> ...);
 cache.policy().expireVariably().ifPresent(expiration -> ...);
-cache.policy().refreshAfterWrite().ifPresent(expiration -> ...);
+cache.policy().refreshAfterWrite().ifPresent(refresh -> ...);
 ```
 
 The `ageOf(key, TimeUnit)` provides how long an entry has been idle from the perspective of the `expireAfterAccess`, `expireAfterWrite`, or `refreshAfterWrite` policy. The maximum duration can be read from `getExpiresAfter(TimeUnit)` and adjusted using `setExpiresAfter(long, TimeUnit)`.
