@@ -29,8 +29,8 @@ You may specify a removal listener for your cache to perform some operation when
 
 When the operation must be performed synchronously with eviction, use `Caffeine.evictionListener(RemovalListener)` instead. This listener will only be notified when `RemovalCause.wasEvicted()` is true. For an explicit removal, `Cache.asMap()` offers compute methods that are performed atomically.   
 
-Note that any exceptions thrown by the `RemovalListener` are logged (using [Logger][1]) and swallowed.
+Note that any exceptions thrown by the `RemovalListener` are logged (using [System.Logger][1]) and swallowed.
 
-[1]: http://docs.oracle.com/javase/8/docs/api/java/util/logging/package-summary.html
+[1]: https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/System.Logger.html
 [2]: http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
 [3]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html
