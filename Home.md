@@ -1,4 +1,4 @@
-Caffeine is a [high performance](Benchmarks) Java 8 based caching library providing a [near optimal][efficiency] hit rate.
+Caffeine is a [high performance](Benchmarks) Java caching library providing a [near optimal][efficiency] hit rate.
 
 A Cache is similar to [ConcurrentMap][concurrent-map], but not quite the same. The most fundamental difference is that a [ConcurrentMap][concurrent-map] persists all elements that are added to it until they are explicitly removed. A `Cache` on the other hand is generally configured to evict entries automatically, in order to constrain its memory footprint. In some cases a `LoadingCache` or `AsyncLoadingCache` can be useful even if it doesn't evict entries, due to its automatic cache loading.
 
