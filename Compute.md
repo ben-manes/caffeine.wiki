@@ -11,7 +11,7 @@ graphs.asMap().compute(key, (k, v) -> {
 });
 ```
 
-Caffeine offers extension points for complex workflows that require an external resource to observe the sequential order of changes for a given key. For manual operations, [Map][concurrent-map] compute methods allows provides the ability to perform logic within an atomic operation that may create, update, or remove an entry. When an entry is automatically removed, an eviction listener expands the map computation to execute custom logic. These types of entry operations will mean that the cache will block subsequent mutative operations for the entry and reads will return the previous value until the write completes.
+Caffeine offers extension points for complex workflows that require an external resource to observe the sequential order of changes for a given key. For manual operations, [Map][concurrent-map] compute methods provides the ability to perform logic within an atomic operation that may create, update, or remove an entry. When an entry is automatically removed, an eviction listener expands the map computation to execute custom logic. These types of entry operations will mean that the cache will block subsequent mutative operations for the entry and reads will return the previous value until the write completes.
 
 ### Possible Use-Cases
 
