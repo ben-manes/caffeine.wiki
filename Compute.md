@@ -1,5 +1,5 @@
 ```java
-LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
+Cache<Key, Graph> graphs = Caffeine.newBuilder()
     .evictionListener((Key key, Graph graph, RemovalCause cause) -> {
       // atomically intercept the entry's eviction
     }).build();
