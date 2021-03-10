@@ -90,6 +90,10 @@ A `AsyncLoadingCache` is a `AsyncCache` built with an attached `AsyncCacheLoader
 
 A `CacheLoader` should be supplied when the computation is best expressed in a synchronous fashion. Alternatively, a `AsyncCacheLoader` should be supplied when the computation is expressed asynchronously and returns a [CompletableFuture][future].
 
+Bulk lookups can be performed with the method `getAll`. By default, `getAll` will issue a separate call to `AsyncCacheLoader.asyncLoad` for each key which is absent from the cache. When bulk retrieval is more efficient than many individual lookups, you can override `AsyncCacheLoader.asyncLoadAll` to exploit this.
+
+Note that you can write a `AsyncCacheLoader.asyncLoadAll` implementation that loads values for keys that were not specifically requested. For example, if computing the value of any key from some group gives you the value for all keys in the group, `asyncLoadAll` might load the rest of the group at the same time.
+
 [concurrent-map]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
 [executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
 [fork-join]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html
