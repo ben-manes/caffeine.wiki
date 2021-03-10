@@ -53,6 +53,8 @@ AsyncCache<Key, Graph> cache = Caffeine.newBuilder()
 
 // Lookup and asynchronously compute an entry if absent
 CompletableFuture<Graph> graph = cache.get(key, k -> createExpensiveGraph(key));
+// Remove an entry
+cache.synchronous().invalidate(key);
 ```
 
 A `AsyncCache` is a `Cache` variant that computes entries on an [Executor][executor] and returns a [CompletableFuture][future]. This allows utilizing caches with the popular reactive programming model.
