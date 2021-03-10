@@ -50,8 +50,12 @@ AsyncCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .buildAsync();
 
+// 查找一个缓存元素， 没有查找到的时候返回null
+CompletableFuture<Graph> graph = cache.getIfPresent(key);
 // 查找缓存元素，如果不存在，则异步生成
-CompletableFuture<Graph> graph = cache.get(key, k -> createExpensiveGraph(key));
+graph = cache.get(key, k -> createExpensiveGraph(key));
+// 添加或者更新一个缓存元素
+cache.put(key, graph);
 // 移除一个缓存元素
 cache.synchronous().invalidate(key);
 ```
