@@ -52,6 +52,8 @@ AsyncCache<Key, Graph> cache = Caffeine.newBuilder()
 
 // 查找缓存元素，如果不存在，则异步生成
 CompletableFuture<Graph> graph = cache.get(key, k -> createExpensiveGraph(key));
+// 移除一个缓存元素
+cache.synchronous().invalidate(key);
 ```
 
 一个`AsyncCache` 是 `Cache` 的一个变体，`AsyncCache`提供了在 [Executor][executor]上生成缓存元素并返回 [CompletableFuture][future]的能力。这给出了在当前流行的响应式编程模型中利用缓存的能力。
