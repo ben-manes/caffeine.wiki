@@ -89,6 +89,10 @@ CompletableFuture<Map<Key, Graph>> graphs = cache.getAll(keys);
 
 在需要同步的方式去生成缓存元素的时候，`CacheLoader`是合适的选择。而在异步生成缓存的场景下， `AsyncCacheLoader`则是更合适的选择并且它会返回一个 [CompletableFuture][future]。
 
+通过 `getAll`可以达到批量查找缓存的目的。 默认情况下，在`getAll` 方法中，将会对每个不存在对应缓存的key调用一次 `AsyncCacheLoader.asyncLoad` 来生成缓存元素。 在批量检索比单个查找更有效率的场景下，你可以覆盖并开发`AsyncCacheLoader.asyncLoadAll` 方法来使你的缓存更有效率。
+
+值得注意的是，你可以通过实现一个 `AsyncCacheLoader.asyncLoadAll`并在其中为没有在参数中请求的key也生成对应的缓存元素。打个比方，如果对应某个key生成的缓存元素与包含这个key的一组集合剩余的key所对应的元素一致，那么在`asyncLoadAll`中也可以同时加载剩下的key对应的元素到缓存当中。
+
 [concurrent-map]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentMap.html
 [executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executor.html
 [fork-join]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html
