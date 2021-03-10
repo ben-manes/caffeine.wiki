@@ -51,8 +51,12 @@ AsyncCache<Key, Graph> cache = Caffeine.newBuilder()
     .maximumSize(10_000)
     .buildAsync();
 
+// Lookup an entry, or null if not found
+CompletableFuture<Graph>  graph = cache.getIfPresent(key);
 // Lookup and asynchronously compute an entry if absent
-CompletableFuture<Graph> graph = cache.get(key, k -> createExpensiveGraph(key));
+graph = cache.get(key, k -> createExpensiveGraph(key));
+// Insert or update an entry
+cache.put(key, graph);
 // Remove an entry
 cache.synchronous().invalidate(key);
 ```
