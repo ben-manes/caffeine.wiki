@@ -12,7 +12,19 @@ The weight and expiration are evaluated when the entry is written into the cache
 
 A load, computation, or callbacks performed inside of an atomic operation may not write into the cache. These recursive writes are [not allowed][recursive-update] by `ConcurrentHashMap` and may result in a livelock (Java 8) or an `IllegalStateException` (Java 9).
 
-A workaround is to perform the computation asynchronously, such as by using `AsyncLoadingCache`. In this scenario the mapping has been established, the value is a `CompletableFuture`, and the computation is performed outside of the cache's atomic scope. This may still deadlock if an unordered dependency chain occurs or if the executor exhausts its thread pool. To minimize this scenario, a [Executors.newCachedThreadPool()][cached-executor] should be set on `Caffeine.executor`.
+A workaround is to instead store a lookup that will lazily perform the computation outside of the cache's atomic scope. In the example below, Guava's `memoize` decorator will execute the lambda function, store the results, and return it on subsequent calls. As the supplier is evaluated outside of the cache's atomic scope it does not recursively write into the underlying hash table. Thanks to Guava's use of double-checked locking, the value is computed once and subsequent reads are lock-free.
+
+```java
+LoadingCache<Integer, Supplier<Integer>> cache = Caffeine.newBuilder()
+    .build(x -> Suppliers.memoize(() -> (x == 1) ? 1 : x * factorial(x - 1)));
+
+int factorial(int x) {
+  var memoizer = cache.get(x);
+  return memoizer.get();
+}
+```
+
+A similar approach may be implemented using `AsyncCache` where the entry maps to a `CompletableFuture`. This may still deadlock if an unordered dependency chain occurs or if the executor exhausts its thread pool. To minimize this scenario, a [Executors.newCachedThreadPool()][cached-executor] should be set on `Caffeine.executor`. The penalty is that each step in the dependency chain requires an additional thread.
 
 [recursive-update]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html#compute-K-java.util.function.BiFunction-
 [cached-executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executors.html#newCachedThreadPool--
