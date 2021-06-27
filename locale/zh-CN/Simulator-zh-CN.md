@@ -7,12 +7,12 @@
 |:--|:--|:--|:--|
 | AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
 | ARC | [author's homepage][arc] | Cache2k | [git repository][cache2k]
-| CameLab | [project's homepage][camelab] | Corda | [git repository][corda]
-| Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
-| LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
-| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
-| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
-| WikiBench | [project's homepage][wikibench]
+| CameLab | [project's homepage][camelab] | Cloud Physics | [git repository][cloud-physics]
+| Corda | [git repository][corda] | Gradle | [git repository][gradle]
+| Kaggle | [project's homepage][kaggle] | LIRS | [git repository][lirs] 
+| LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
+| SNIA | [project's homepage][snia] | Twitter | [project's homepage][twitter]
+| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
@@ -40,6 +40,7 @@
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
 [akka]: http://akka.io
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
+[cloud-physics]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cloud_physics
 [config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
 [corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
