@@ -12,28 +12,41 @@ The weight and expiration are evaluated when the entry is written into the cache
 
 A load, computation, or callbacks performed inside of an atomic operation may not write into the cache. These recursive writes are [not allowed][recursive-update] by `ConcurrentHashMap` and may result in a livelock (Java 8) or an `IllegalStateException` (Java 9).
 
-A workaround is to instead store a lookup that will lazily perform the computation outside of the cache's atomic scope. In the example below, Guava's `memoize` decorator will execute the lambda function, store the results, and return it on subsequent calls. As the supplier is evaluated outside of the cache's atomic scope it does not recursively write into the underlying hash table. Thanks to Guava's use of double-checked locking, the value is computed once and subsequent reads are lock-free.
+A workaround is to instead store a lookup that will lazily perform the computation outside of the cache's atomic scope. In the example below,
+an `AsyncCache` is used for convenience to store a `CompletableFuture` which is completed by the calling thread.
 
 ```java
-LoadingCache<Integer, Supplier<Integer>> cache = Caffeine.newBuilder()
-    .build(x -> Suppliers.memoize(() -> (x == 1) ? 1 : x * factorial(x - 1)));
+AsyncCache<Integer, Integer> cache = Caffeine.newBuilder().buildAsync();
 
 int factorial(int x) {
-  var memoizer = cache.get(x);
-  return memoizer.get();
+  var future = new CompletableFuture<Integer>();
+  var prior = cache.asMap().putIfAbsent(x, future);
+  if (prior != null) {
+    return prior.join();
+  }
+  int result = (x == 1) ? 1 : (x * factorial(x - 1));
+  future.complete(result);
+  return result;
 }
 ```
 
-A similar approach may be implemented using `AsyncCache` where the entry maps to a `CompletableFuture`. This may still deadlock if an unordered dependency chain occurs or if the executor exhausts its thread pool. To minimize this scenario, a [Executors.newCachedThreadPool()][cached-executor] should be set on `Caffeine.executor`. The penalty is that each step in the dependency chain requires an additional thread.
+[recursive-update]: https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html#computeIfAbsent(K,java.util.function.Function)
 
-[recursive-update]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html#compute-K-java.util.function.BiFunction-
-[cached-executor]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/Executors.html#newCachedThreadPool--
+### Bulk Loads
+
+Caffeine offers two implementation strategies for loading multiple entries in a single call using `Cache#getAll`.
+
+A synchronous cache, `Caffeine#build()`, piggybacks on `ConcurrentHashMap` computations so that a single load behaves identically to using `computeIfAbsent`. This locks through the hash table which supports only one computation per caller. Therefore a bulk load cannot block concurrent loads for the same entries and must replace existing mappings when it completes.
+
+An asynchronous cache, `Caffeine#buildAsync()`, establishes the hash table mappings immediately where an entry holds a `CompletableFuture`. This ensures that subsequent calls for an entry obtains an existing future, which may be in-flight, and the bulk operation completes the futures with its result. The `AsyncCache` interface allows for obtaining the in-flight future and provides a `synchronous()` view that will block until the future completes. This approach is preferable due to protecting against a [cache stampede][].
+
+[cache stampede]: https://en.wikipedia.org/wiki/Cache_stampede
 
 ### Write Contention
 
 A case where Caffeine may suffer from contention is when the number of entries currently being computed is similar to or greater than the maximum number of entries that the cache has ever contained. This corresponds to the currently computing entries being close to the total capacity of the underlying `ConcurrentHashMap`, which blocks resizing the map until the loading functions complete.
 
-This is expected to happen while the cache is warming up (although likely not at all). It may be more prevalent in small caches, where the number of ongoing computations is similar to the cache's capacity. If you are observing contention due to an issue like this (manifesting as threads making different requests blocking on the same lock in `ConcurrentHashMap`), consider increasing the initial capacity to your expected maximum concurrency to compensate, or use an async cache.
+This is expected to happen while the cache is warming up (although likely not at all). It may be more prevalent in small caches, where the number of ongoing computations is similar to the cache's capacity. If you are observing contention due to an issue like this (manifesting as threads making different requests blocking on the same lock in `ConcurrentHashMap`), consider increasing the initial capacity to your expected maximum concurrency to compensate, using an async cache, or following the approach described for [recursive computations](#recursive-computations).
 
 A good rule of thumb is described in `ConcurrentHashMap's` internal documentation,
 > Lock contention probability for two threads accessing distinct elements is roughly
