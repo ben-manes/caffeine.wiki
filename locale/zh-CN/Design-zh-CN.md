@@ -1,3 +1,9 @@
+<p align="center">
+  <img height="400px" src="https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/design/design.png">
+</p>
+
+***
+
 ### 顺序访问队列
 这里的队列一个双向链表，其将所有HashTable中的元素有序排列在其中。一个元素可以在O(1)的时间复杂度内从HashMap中找到并操作在队列上与其相邻的元素。    
 
