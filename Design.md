@@ -1,3 +1,9 @@
+<p align="center">
+  <img height="400px" src="https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/design/design.png">
+</p>
+
+***
+
 ### Access order queue
 A doubly linked list orders all of the entries residing in the hash table. An entry can be manipulated in O(1) time by finding it in the hash map and then manipulating its neighboring elements.
 
