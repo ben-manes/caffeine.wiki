@@ -11,8 +11,9 @@
 | Corda | [git repository][corda] | Gradle | [git repository][gradle]
 | Kaggle | [project's homepage][kaggle] | LIRS | [git repository][lirs] 
 | LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
-| SNIA | [project's homepage][snia] | Twitter | [project's homepage][twitter]
-| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
+| SNIA | [project's homepage][snia] | Tragen | [project's homepage][tragen]
+| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
+| WikiBench | [project's homepage][wikibench]
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
@@ -50,6 +51,7 @@
 [scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
 [simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
 [snia]: http://iotta.snia.org
+[tragen]: https://github.com/UMass-LIDS/Tragen
 [twitter]: https://github.com/twitter/cache-trace#trace-download
 [umass]: http://traces.cs.umass.edu/index.php/Storage/Storage
 [wikibench]: http://www.wikibench.eu
