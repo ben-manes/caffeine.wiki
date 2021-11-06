@@ -11,8 +11,9 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 | Corda | [git repository][corda] | Gradle | [git repository][gradle]
 | Kaggle | [project's homepage][kaggle] | LIRS | [git repository][lirs] 
 | LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
-| SNIA | [project's homepage][snia] | Twitter | [project's homepage][twitter]
-| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
+| SNIA | [project's homepage][snia] | Tragen | [project's homepage][tragen]
+| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
+| WikiBench | [project's homepage][wikibench]
 
 ### Rewriter
 The [rewriter][rewriter] utility converts traces from one format to another. This can be helpful when comparing a policy written in an alternative simulator that lacks support for a trace format.
@@ -58,6 +59,7 @@ Due to batching and broadcasting, the timings are only comparable when running e
 [scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
 [simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
 [snia]: http://iotta.snia.org
+[tragen]: https://github.com/UMass-LIDS/Tragen
 [twitter]: https://github.com/twitter/cache-trace#trace-download
 [umass]: http://traces.cs.umass.edu/index.php/Storage/Storage
 [wikibench]: http://www.wikibench.eu
