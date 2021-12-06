@@ -1,7 +1,19 @@
 The simulator includes a family of eviction policies and distribution generators. This helps when investigating whether a policy is a good fit for a usage scenario.
 
 ### Usage
-Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. Alternatively, run at the command line using `gradlew simulator:run`. The following trace formats are supported.
+Run the [Simulator][simulator] in an IDE after specifying the desired [configuration][config]. Alternatively, run at the command line using:
+
+```
+# Single run, displays ascii table by default
+gradlew simulator:run -q
+
+# Multiple runs, writes to a combined file
+gradlew simulator:simulate -q \
+  --maximumSize=<comma separated list; supports _ numeric literal> \
+  --format=<csv, tsv>
+```
+
+The following trace formats are supported.
 
 | Traces | Location | Traces | Location
 |:--|:--|:--|:--|
@@ -19,7 +31,11 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 The [rewriter][rewriter] utility converts traces from one format to another. This can be helpful when comparing a policy written in an alternative simulator that lacks support for a trace format.
 
 ```
-gradlew :simulator:rewrite -PinputFormat=? -PinputFiles=? -PoutputFormat=? -PoutputFile=?
+gradlew :simulator:rewrite -q \
+  --inputFormat=<trace format> \
+  --inputFiles=<comma separated paths> \
+  --outputFormat=<trace format> \
+  --outputFile=<path>
 ```
 
 ### Sample Report
@@ -44,11 +60,11 @@ Due to batching and broadcasting, the timings are only comparable when running e
 
 [adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
 [address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
-[arc]: http://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
+[arc]: http://researcher.watson.ibm.com/researcher/viewpersonsubpage.php?id=4700
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
 [akka]: http://akka.io
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
-[cloud-physics]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cloud_physics
+[cloud-physics]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cloudphysics
 [config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
 [corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
