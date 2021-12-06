@@ -1,7 +1,19 @@
 模拟器中包含一系列的驱逐策略和数据分发生成器。这将帮助我们了解各个驱逐策略是否适合使用场景。   
 
 ### 使用方法
-在配置完所需要的 [配置][config]之后，在IDE中运行[模拟器][simulator]。或者也可以选择在命令行中使用 `gradlew simulator:run`命令。支持以下几种追踪格式：   
+在配置完所需要的 [配置][config]之后，在IDE中运行[模拟器][simulator]。或者也可以选择在命令行中使用:
+
+```
+# Single run, displays ascii table by default
+gradlew simulator:run -q
+
+# Multiple runs, writes to a combined file
+gradlew simulator:simulate -q \
+  --maximumSize=<comma separated list; supports _ numeric literal> \
+  --format=<csv, tsv>
+```
+
+命令。支持以下几种追踪格式：   
 
 | 仓库 | 位置 | 仓库 | 位置
 |:--|:--|:--|:--|
