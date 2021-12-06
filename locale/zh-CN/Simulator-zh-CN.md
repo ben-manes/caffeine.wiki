@@ -11,6 +11,9 @@ gradlew simulator:run -q
 gradlew simulator:simulate -q \
   --maximumSize=<comma separated list; supports _ numeric literal> \
   --format=<csv, tsv>
+
+# In both, additional configuration may be supplied as system properties
+  -Dcaffeine.simulator.files.paths.0=multi3.trace.gz
 ```
 
 命令。支持以下几种追踪格式：   
