@@ -67,7 +67,7 @@ Due to batching and broadcasting, the timings are only comparable when running e
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
 [akka]: http://akka.io
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
-[cloud-physics]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cloudphysics
+[cloud-physics]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cloud_physics
 [config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
 [corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
