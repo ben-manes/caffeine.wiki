@@ -9,7 +9,8 @@ gradlew simulator:run -q
 
 # Multiple runs, writes a combined report, and renders a chart
 gradlew simulator:simulate -q \
-  --maximumSize=<comma separated list; supports _ numeric literal> \
+  --maximumSize=<comma separated list; supports _ numeric literal>
+  --theme=<light, dark>
 
 # In both, additional configuration may be supplied as system properties
   -Dcaffeine.simulator.files.paths.0=multi3.trace.gz
