@@ -7,10 +7,9 @@
 # Single run, displays ascii table by default
 gradlew simulator:run -q
 
-# Multiple runs, writes to a combined file
+# Multiple runs, writes a combined report, and renders a chart
 gradlew simulator:simulate -q \
-  --maximumSize=<comma separated list; supports _ numeric literal> \
-  --format=<csv, tsv>
+  --maximumSize=<comma separated list; supports _ numeric literal>
 
 # In both, additional configuration may be supplied as system properties
   -Dcaffeine.simulator.files.paths.0=multi3.trace.gz
@@ -49,6 +48,7 @@ gradlew simulator:simulate -q \
 ║ linked.Fifo          │ 40.72 %  │ 6,457  │ 9,401  │ 15,858   │ 8,901     │ 15,858 (100 %)   │ 163.6 ms ║
 ╚══════════════════════╧══════════╧════════╧════════╧══════════╧═══════════╧══════════════════╧══════════╝
 ```
+[[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/simulator/hit_rate.png | height = 500px ]]
 
 [adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
 [address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
