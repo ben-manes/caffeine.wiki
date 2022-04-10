@@ -1,7 +1,7 @@
 _Introduced in 3.1.0_
 
 ```java
-Interner<String> interner = Interner.newWeakInterner();
+Interner<String> interner = Interner.newStrongInterner();
 String s1 = interner.intern(new String("value"));
 String s2 = interner.intern(new String("value"));
 assert s1 == s2
