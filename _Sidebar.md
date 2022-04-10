@@ -10,6 +10,7 @@
    * [Removal](Removal)
    * [Refresh](Refresh)
    * [Compute](Compute)
+   * [Interner](Interner)
    * [Statistics](Statistics)
    * [Specification](Specification)
    * [Cleanup](Cleanup)
