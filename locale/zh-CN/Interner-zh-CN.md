@@ -22,6 +22,6 @@ Graph graph = cache.get(canonical);
 
 一个弱引用的 interner 允许其中的内部对象在没有别的强引用的前提下在被 gc 回收。与 caffeine 的 `Caffeine.weakKeys()` 不同的是，
 这里通过 (==) 来进行比较而不是 `equals()`。这样可以确保应用程序所引用的 interner 中的值正是缓存中的实际实例。否则在缓存当中的所
-持有的弱引用 key 很有可能是与应用程序所持有的实例不同的实例，这会导致这个这个 key 会在 gc 的时候被提早从缓存当中被淘汰。
+持有的弱引用 key 很有可能是与应用程序所持有的实例不同的实例，这会导致这个 key 会在 gc 的时候被提早从缓存当中被淘汰。
 
 [equals]: https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)
