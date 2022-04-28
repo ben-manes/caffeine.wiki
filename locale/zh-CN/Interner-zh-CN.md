@@ -15,7 +15,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 Interner<Key> interner = Interner.newWeakInterner();
 
 Key canonical = interner.intern(key);
-Graph graph = cache.get(canonical);
+Graph graph = graphs.get(canonical);
 ```
 
 一个弱引用的 interner 允许其中的内部对象在没有别的强引用的前提下在被 gc 回收。与 caffeine 的 `Caffeine.weakKeys()` 不同的是，
