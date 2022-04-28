@@ -1,5 +1,3 @@
-_在3.1.0版本中引入_
-
 ```java
 Interner<String> interner = Interner.newStrongInterner();
 String s1 = interner.intern(new String("value"));
