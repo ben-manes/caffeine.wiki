@@ -53,7 +53,7 @@ gradlew simulator:simulate -q \
 
 [adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
 [address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
-[arc]: http://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
+[arc]: https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
 [akka]: http://akka.io
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
