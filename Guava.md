@@ -72,3 +72,7 @@ change is due to null computed values being treated as load failures and not as 
 #### Android & GWT compatibility
 
 Caffeine does not provide compatibility due to those platforms not supporting Java 8.
+
+#### Concurrency level
+
+Caffeine's data structures [adapt automatically to different levels of concurrency](https://github.com/ben-manes/caffeine/discussions/852#discussioncomment-4596368). In case of unusual scenarios that see significant write contention, consider [the mitigations documented in the FAQ](https://github.com/ben-manes/caffeine/wiki/Faq#write-contention).
