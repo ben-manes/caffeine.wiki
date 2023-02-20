@@ -25,12 +25,12 @@ gradlew simulator:simulate -q \
 | AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
 | ARC | [author's homepage][arc] | Cache2k | [git repository][cache2k]
 | CameLab | [project's homepage][camelab] | Cloud Physics | [git repository][cloud-physics], [lirs2 drive][cloud-physics-drive]
-| Corda | [git repository][corda] | Gradle | [git repository][gradle]
-| Kaggle | [project's homepage][kaggle] | LIRS | [git repository][lirs] 
-| LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
-| SNIA | [project's homepage][snia] | Tragen | [project's homepage][tragen]
-| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
-| WikiBench | [project's homepage][wikibench]
+| Corda | [git repository][corda] | GL-Cache | [project's homepage][gl-cache]
+| Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
+| LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
+| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
+| Tragen | [project's homepage][tragen] | Twitter | [project's homepage][twitter]
+| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
@@ -61,6 +61,7 @@ gradlew simulator:simulate -q \
 [cloud-physics-drive]: https://drive.google.com/drive/folders/1vvnhze4UqCDk4ZnwHTPL6zarA2d9YHaR
 [config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
 [corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
+[gl-cache]: https://github.com/Thesys-lab/fast23-GLCache
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
 [kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
 [lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
