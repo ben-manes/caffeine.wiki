@@ -38,7 +38,7 @@ Caffeine offers two implementation strategies for loading multiple entries in a 
 
 A synchronous cache, `Caffeine#build()`, piggybacks on `ConcurrentHashMap` computations so that a single load behaves identically to using `computeIfAbsent`. This locks through the hash table which supports only one computation per caller. Therefore a bulk load cannot block concurrent loads for the same entries and must replace existing mappings when it completes.
 
-An asynchronous cache, `Caffeine#buildAsync()`, establishes the hash table mappings immediately where an entry holds a `CompletableFuture`. This ensures that subsequent calls for an entry obtains an existing future, which may be in-flight, and the bulk operation completes the futures with its result. The `AsyncCache` interface allows for obtaining the in-flight future and provides a `synchronous()` view that will block until the future completes. This approach is preferable due to protecting against a [cache stampede][].
+An asynchronous cache, `Caffeine#buildAsync()`, establishes the hash table mappings immediately where an entry holds a `CompletableFuture`. This ensures that subsequent calls for an entry obtains an existing future, which may be in-flight, and the bulk operation completes the futures with its result. A synchronous cache with this feature can be emulated by having the `AsyncCacheLoader` return a completed future and using the synchronous view, but comes at the cost of some minor linearizability characteristics. These approach are preferable for bulk loading due to protecting against a [cache stampede][].
 
 [cache stampede]: https://en.wikipedia.org/wiki/Cache_stampede
 
