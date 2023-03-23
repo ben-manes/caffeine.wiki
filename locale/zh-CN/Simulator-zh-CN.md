@@ -24,10 +24,10 @@ gradlew simulator:simulate -q \
 |:--|:--|:--|:--|
 | AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
 | ARC | [author's homepage][arc] | Cache2k | [git repository][cache2k]
-| CameLab | [project's homepage][camelab] | Cloud Physics | [git repository][cloud-physics], [lirs2 drive][cloud-physics-drive]
+| Cachelib | [project's homepage][cachelib] | CameLab | [project's homepage][camelab]
 | Corda | [git repository][corda] | GL-Cache | [project's homepage][gl-cache]
 | Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
-| LIRS | [git repository][lirs] | LRB | [author's simulator][lrb]
+| LIRS | [git repository][lirs]  | LRB | [author's simulator][lrb]
 | Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
 | Tragen | [project's homepage][tragen] | Twitter | [project's homepage][twitter]
 | UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
@@ -55,10 +55,8 @@ gradlew simulator:simulate -q \
 [address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
 [arc]: https://researcher.watson.ibm.com/researcher/view_person_subpage.php?id=4700
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
-[akka]: http://akka.io
+[cachelib]: https://cachelib.org/docs/Cache_Library_User_Guides/Cachebench_FB_HW_eval/#running-cachebench-with-the-trace-workload
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
-[cloud-physics]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cloud_physics
-[cloud-physics-drive]: https://drive.google.com/drive/folders/1vvnhze4UqCDk4ZnwHTPL6zarA2d9YHaR
 [config]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/resources/reference.conf
 [corda]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/corda
 [gl-cache]: https://github.com/Thesys-lab/fast23-GLCache
