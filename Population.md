@@ -20,7 +20,7 @@ cache.invalidate(key);
 
 The `Cache` interface allows for explicit control of retrieving, updating, and invalidating entries.
 
-Prefer using `cache.get(key, k -> value)` to atomically compute and insert the value if absent into the cache, or else return the existing value. A `cache.put(key, value)` may be used to directly insert or update an entry, overwriting any previous value in the cache for the specified key. Note that a `cache.get` may return `null` if the entry was not computable or throw an exception if the computation failed.
+Prefer using `cache.get(key, k -> value)` to atomically compute and insert the value into the cache if absent, or else return the existing value. A `cache.put(key, value)` may be used to directly insert or update an entry, overwriting any previous value in the cache for the specified key. Note that a `cache.get` may return `null` if the entry was not computable or throw an exception if the computation failed.
 
 Changes can also be made to the cache using any of the [ConcurrentMap][concurrent-map] methods exposed by the `Cache.asMap()` view.
 
