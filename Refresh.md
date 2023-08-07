@@ -9,7 +9,7 @@ Refreshing is not quite the same as eviction. As specified in `LoadingCache.refr
 
 In contrast to `expireAfterWrite`, `refreshAfterWrite` will make a key eligible for refresh after the specified duration, but a refresh will only be actually initiated when the entry is queried. So, for example, you can specify both `refreshAfterWrite` and `expireAfterWrite` on the same cache so that the expiration timer on an entry isn't blindly reset whenever an entry becomes eligible for a refresh. If an entry isn't queried after it comes eligible for refreshing, it is allowed to expire.
 
-A `CacheLoader` may specify smart behavior to use on a refresh by overriding `CacheLoader.reload(K, V)` which allows you to use the old value in computing the new value.
+A `CacheLoader` may specify smart behavior to use on a refresh by overriding `CacheLoader.reload(K, V)` which allows you to use the old value in computing the new value. The [coalescing-bulkloader-reactor](https://github.com/ben-manes/caffeine/tree/master/examples/coalescing-bulkloader-reactor) example demonstrates how to accumulated multiple reloads into a batch request by using [Reactor](https://projectreactor.io).
 
 Refresh operations are executed asynchronously using an [Executor][2]. The default executor is [ForkJoinPool.commonPool()][3] and can be overridden via `Caffeine.executor(Executor)`.
 
