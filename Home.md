@@ -13,7 +13,7 @@ Caffeine provide flexible construction to create a cache with a combination of t
  * [writes propagated][compute] to an external resource
  * accumulation of cache access [statistics][statistics]
 
-To improve integration, [JSR-107 JCache](JCache) and [Guava](Guava) adapters are provided in extension modules. JSR-107 standardizes a Java 6 based API to minimize vendor specific code at the cost of features and performance. Guava's Cache is the predecessor library and the adapters provide a simple migration strategy.
+To improve integration, [JSR-107 JCache](JCache) and [Guava](Guava) adapters are provided in extension modules. JSR-107 standardizes a Java 6 based API to minimize vendor specific code at the cost of features and performance. Guava's Cache is the predecessor library and the adapters provide a simple migration strategy. Additional integrations with other libraries is provided in the [examples](https://github.com/ben-manes/caffeine/tree/master/examples) section. 
 
 Contributions are welcome. Please read the [design document][design-doc], [developer setup guide][contribute], and [roadmap](https://github.com/ben-manes/caffeine/wiki/Roadmap).
 
