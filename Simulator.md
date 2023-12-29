@@ -5,17 +5,18 @@ Run the [Simulator][simulator] in an IDE after specifying the desired [configura
 
 ```
 # Single run, displays ascii table by default
-gradlew simulator:run -q -PjvmArgs=<optional>
+gradlew simulator:run -q
 
 # Multiple runs, writes a combined report, and renders a chart
 gradlew simulator:simulate -q \
   --maximumSize=<comma separated list; supports _ numeric literal> \
   --theme=<light, dark> \
-  --jvmArgs=<optional> \
   --title=<optional>
 
 # In both, additional configuration may be supplied as system properties
   -Dcaffeine.simulator.files.paths.0=multi3.trace.gz
+# and custom jvm arguments can be provided
+  -PjvmArgs=-Xmx6g
 ```
 
 The following trace formats are supported.
@@ -27,10 +28,11 @@ The following trace formats are supported.
 | Cachelib | [project's homepage][cachelib] | CameLab | [project's homepage][camelab]
 | Corda | [git repository][corda] | GL-Cache | [project's homepage][gl-cache]
 | Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
-| LIRS | [git repository][lirs]  | LRB | [author's simulator][lrb]
-| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
-| Tragen | [project's homepage][tragen] | Twitter | [project's homepage][twitter]
-| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
+| libCacheSim | [author's simulator][libCacheSim] | LIRS | [git repository][lirs] 
+| LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
+| SNIA | [project's homepage][snia] | Tragen | [project's homepage][tragen]
+| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
+| WikiBench | [project's homepage][wikibench]
 
 ### Rewriter
 The [rewriter][rewriter] utility converts traces from one format to another. This can be helpful when comparing a policy written in an alternative simulator that lacks support for a trace format.
@@ -74,6 +76,7 @@ Due to batching and broadcasting, the timings are only comparable when running e
 [gl-cache]: https://github.com/Thesys-lab/fast23-GLCache
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
 [kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
+[libCacheSim]: https://github.com/cacheMon/libCacheSim
 [lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
 [lrb]: https://github.com/sunnyszy/lrb#trace
 [rewriter]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/parser/Rewriter.java
