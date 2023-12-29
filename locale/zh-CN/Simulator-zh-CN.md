@@ -5,17 +5,18 @@
 
 ```
 # Single run, displays ascii table by default
-gradlew simulator:run -q -PjvmArgs=<optional>
+gradlew simulator:run -q
 
 # Multiple runs, writes a combined report, and renders a chart
 gradlew simulator:simulate -q \
   --maximumSize=<comma separated list; supports _ numeric literal> \
   --theme=<light, dark> \
-  --jvmArgs=<optional> \
   --title=<optional>
 
 # In both, additional configuration may be supplied as system properties
   -Dcaffeine.simulator.files.paths.0=multi3.trace.gz
+# and custom jvm arguments can be provided
+  -PjvmArgs=-Xmx6g
 ```
 
 命令。支持以下几种追踪格式：   
@@ -27,10 +28,11 @@ gradlew simulator:simulate -q \
 | Cachelib | [project's homepage][cachelib] | CameLab | [project's homepage][camelab]
 | Corda | [git repository][corda] | GL-Cache | [project's homepage][gl-cache]
 | Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
-| LIRS | [git repository][lirs]  | LRB | [author's simulator][lrb]
-| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
-| Tragen | [project's homepage][tragen] | Twitter | [project's homepage][twitter]
-| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
+| libCacheSim | [author's simulator][libCacheSim] | LIRS | [git repository][lirs] 
+| LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
+| SNIA | [project's homepage][snia] | Tragen | [project's homepage][tragen]
+| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
+| WikiBench | [project's homepage][wikibench]
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
@@ -62,6 +64,7 @@ gradlew simulator:simulate -q \
 [gl-cache]: https://github.com/Thesys-lab/fast23-GLCache
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
 [kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
+[libCacheSim]: https://github.com/cacheMon/libCacheSim
 [lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
 [lrb]: https://github.com/sunnyszy/lrb#trace
 [scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
