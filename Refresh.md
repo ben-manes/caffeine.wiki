@@ -11,6 +11,8 @@ In contrast to `expireAfterWrite`, `refreshAfterWrite` will make a key eligible 
 
 A `CacheLoader` may specify smart behavior to use on a refresh by overriding `CacheLoader.reload(K, V)` which allows you to use the old value in computing the new value. The [coalescing-bulkloader-reactor](https://github.com/ben-manes/caffeine/tree/master/examples/coalescing-bulkloader-reactor) example demonstrates how to accumulated multiple reloads into a batch request by using [Reactor](https://projectreactor.io).
 
+`LoadingCache.refresh(K)` can be used to explicitly refresh an entry and will deduplicate requests while they are in-flight. The returned future can be used to implement a fallback cache where the entry is reloaded to obtain the latest value from the source, but if that fails then the cached value is looked up and returned instead.
+
 Refresh operations are executed asynchronously using an [Executor][2]. The default executor is [ForkJoinPool.commonPool()][3] and can be overridden via `Caffeine.executor(Executor)`.
 
 If an exception is thrown while refreshing then the old value is kept and the exception is logged (using [System.Logger][1]) and swallowed.
