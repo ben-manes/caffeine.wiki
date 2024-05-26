@@ -11,6 +11,8 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 
 一个`CacheLoader`可以通过覆盖重写 `CacheLoader.reload(K, V)` 方法使得在刷新中可以将旧值也参与到更新的过程中去，这也使得刷新操作显得更加智能。 
 
+`LoadingCache.refresh(K)`可用于显式刷新条目，并在请求飞行时重复请求。返回的未来值可用于实现后备缓存，在后备缓存中，条目会被重新加载以从源获取最新值，但如果失败，则会查找并返回缓存值。
+
 更新操作将会异步执行在一个[Executor][2]上。默认的线程池实现是[ForkJoinPool.commonPool()][3]当然也可以通过覆盖`Caffeine.executor(Executor)`方法自定义线程池的实现。
 
 在刷新的过程中，如果抛出任何异常，都会使旧值被保留，并且异常将会被打印日志 (通过 [System.Logger][1] )并被吞食。
