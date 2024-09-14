@@ -24,15 +24,26 @@ gradlew simulator:simulate -q \
 | 仓库 | 位置 | 仓库 | 位置
 |:--|:--|:--|:--|
 | AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
-| ARC | [git repository][arc] | Cache2k | [git repository][cache2k]
-| Cachelib | [project's homepage][cachelib] | CameLab | [project's homepage][camelab]
-| Corda | [git repository][corda] | GL-Cache | [project's homepage][gl-cache]
-| Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
-| libCacheSim | [author's simulator][libCacheSim] | LIRS | [git repository][lirs] 
-| LRB | [author's simulator][lrb] | Scarab | [git repository][scarab]
-| SNIA | [project's homepage][snia] | Tragen | [project's homepage][tragen]
-| Twitter | [project's homepage][twitter] | UMass | [project's homepage][umass]
-| WikiBench | [project's homepage][wikibench]
+| ARC | [git repository][arc] | Baleen | [project's homepage][baleen]
+| Cache2k | [git repository][cache2k] | Cachelib | [project's homepage][cachelib]
+| CameLab | [project's homepage][camelab] | Corda | [git repository][corda]
+| GL-Cache | [project's homepage][gl-cache] | Gradle | [git repository][gradle]
+| Kaggle | [project's homepage][kaggle] | libCacheSim | [author's simulator][libCacheSim]
+| LIRS | [git repository][lirs]  | LRB | [author's simulator][lrb]
+| Scarab | [git repository][scarab] | SNIA | [project's homepage][snia]
+| Tragen | [project's homepage][tragen] | Twitter | [project's homepage][twitter]
+| UMass | [project's homepage][umass] | WikiBench | [project's homepage][wikibench]
+
+### Rewriter
+[重写器][rewriter]实用程序将跟踪从一种格式转换为另一种格式。这对于比较用不支持跟踪格式的替代模拟器编写的策略很有帮助。
+
+```
+gradlew :simulator:rewrite -q \
+  --inputFormat=<trace format> \
+  --inputFiles=<comma separated paths> \
+  --outputFormat=<trace format> \
+  --outputFile=<path>
+```
 
 ### 采样报告
 由于批处理和数据广播的原因，时间指标只有在独立运行各个策略的时候才有比较的价值。   
@@ -56,6 +67,7 @@ gradlew simulator:simulate -q \
 [adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
 [address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
 [arc]: https://github.com/moka-rs/cache-trace/tree/main/arc
+[baleen]: https://ftp.pdl.cmu.edu/pub/datasets/Baleen24
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
 [cachelib]: https://cachelib.org/docs/Cache_Library_User_Guides/Cachebench_FB_HW_eval/#running-cachebench-with-the-trace-workload
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
@@ -67,6 +79,7 @@ gradlew simulator:simulate -q \
 [libCacheSim]: https://github.com/cacheMon/libCacheSim
 [lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
 [lrb]: https://github.com/sunnyszy/lrb#trace
+[rewriter]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/parser/Rewriter.java
 [scarab]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/scarab
 [simulator]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/Simulator.java
 [snia]: http://iotta.snia.org
