@@ -24,7 +24,7 @@ gradlew simulator:simulate -q \
 | 仓库 | 位置 | 仓库 | 位置
 |:--|:--|:--|:--|
 | AdaptSize | [author's simulator][adapt-size] | Address (UCSD) | [git repository][address]
-| ARC | [author's drive][arc] | Cache2k | [git repository][cache2k]
+| ARC | [git repository][arc] | Cache2k | [git repository][cache2k]
 | Cachelib | [project's homepage][cachelib] | CameLab | [project's homepage][camelab]
 | Corda | [git repository][corda] | GL-Cache | [project's homepage][gl-cache]
 | Gradle | [git repository][gradle] | Kaggle | [project's homepage][kaggle]
@@ -55,7 +55,7 @@ gradlew simulator:simulate -q \
 
 [adapt-size]: https://github.com/dasebe/webcachesim#how-to-get-traces
 [address]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/address
-[arc]: https://drive.google.com/drive/folders/1QmZthTUFZU3md6m6griwhjR2x8lAC-29?usp=sharing
+[arc]: https://github.com/moka-rs/cache-trace/tree/main/arc
 [cache2k]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/cache2k
 [cachelib]: https://cachelib.org/docs/Cache_Library_User_Guides/Cachebench_FB_HW_eval/#running-cachebench-with-the-trace-workload
 [camelab]: https://trace.camelab.org/2016/03/01/flash.html
