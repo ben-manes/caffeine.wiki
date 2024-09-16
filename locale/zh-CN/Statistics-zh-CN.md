@@ -16,12 +16,12 @@ Cache<Key, Graph> graphs = Caffeine.newBuilder()
 
 如果使用 [Dropwizard Metrics][metrics] 的话建议查看 [metrics-caffeine][metrics-caffeine] 。
 
-如果使用[Prometheus][prometheus]的话可以尝试 [simpleclient-caffeine][simpleclient-caffeine]。    
+如果使用[Prometheus][prometheus]的话可以尝试 [prometheus-java][prometheus-java]。    
 
 如果实在难以选择的话可以尝试通过[Micrometer][micrometer]来进行整合。   
 
 [metrics]: http://metrics.dropwizard.io
-[metrics-caffeine]: https://github.com/dropwizard/metrics/tree/release/4.1.x/metrics-caffeine
-[simpleclient-caffeine]: https://github.com/prometheus/client_java#caches
-[prometheus]: https://prometheus.io
-[micrometer]: http://micrometer.io
+[metrics-caffeine]: https://metrics.dropwizard.io/4.2.0/manual/caffeine.html
+[prometheus-java]: https://prometheus.github.io/client_java/api/io/prometheus/metrics/instrumentation/caffeine/CacheMetricsCollector.html
+[prometheus]: https://prometheus.github.io/client_java
+[micrometer]: https://docs.micrometer.io/micrometer/reference/reference/cache.html#cache-caffeine
