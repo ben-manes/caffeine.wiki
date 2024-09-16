@@ -16,12 +16,12 @@ The cache statistics can be integrated with a reporting system using either a pu
 
 See [metrics-caffeine][metrics-caffeine] if using [Dropwizard Metrics][metrics].
 
-Try [simpleclient-caffeine][simpleclient-caffeine] if using [Prometheus][prometheus].
+Try [prometheus-java][prometheus-java] if using [Prometheus][prometheus].
 
 Can't choose? Try the [Micrometer][micrometer] integration.
 
 [metrics]: http://metrics.dropwizard.io
-[metrics-caffeine]: https://github.com/dropwizard/metrics/tree/release/4.1.x/metrics-caffeine
-[simpleclient-caffeine]: https://github.com/prometheus/client_java#caches
-[prometheus]: https://prometheus.io
-[micrometer]: http://micrometer.io
+[metrics-caffeine]: https://metrics.dropwizard.io/4.2.0/manual/caffeine.html
+[prometheus-java]: https://prometheus.github.io/client_java/api/io/prometheus/metrics/instrumentation/caffeine/CacheMetricsCollector.html
+[prometheus]: https://prometheus.github.io/client_java
+[micrometer]: https://docs.micrometer.io/micrometer/reference/reference/cache.html#cache-caffeine
