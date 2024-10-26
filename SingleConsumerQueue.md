@@ -1,3 +1,5 @@
+_Deprecated in 2.8.6, removed in 3.0, in favor of [JCTools](https://github.com/JCTools/JCTools)._
+
 A lock-free queue that supports concurrent producers and is restricted to a single consumer. This implementation employs a combining backoff arena to reduce contention caused by multiple producers. The benefit of using an arena is demonstrated by adapting this [benchmark][1] where the backoff strategy was manually disabled.
 
 [[ https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/throughput/single_consumer_queue.png | height = 400px ]]
