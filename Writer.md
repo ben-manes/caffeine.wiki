@@ -1,4 +1,4 @@
-_Deprecated in 2.x, removed in 3.x, in favor of [Compute](https://github.com/ben-manes/caffeine/wiki/Compute)._
+_Deprecated in 2.9, removed in 3.0, in favor of [Compute](https://github.com/ben-manes/caffeine/wiki/Compute)._
 
 ```java
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
