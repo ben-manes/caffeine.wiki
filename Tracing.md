@@ -1,3 +1,5 @@
+_Removed in 2.0 in favor of using a logger that appends to a trace file._
+
 Cache tracing can be enabled to capture information on how well an application
 utilizes its caches. Typically caches are either too small due to statistics not being monitored, or too large due to over sizing to increase the hit rate. Running the [simulator][1] on traced data enables adjusting the cache size based on both the hit rate and active content ratio.
 
