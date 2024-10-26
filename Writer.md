@@ -1,3 +1,5 @@
+_Deprecated in 2.x, removed in 3.x, in favor of [Compute](https://github.com/ben-manes/caffeine/wiki/Compute)._
+
 ```java
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
   .writer(new CacheWriter<Key, Graph>() {
