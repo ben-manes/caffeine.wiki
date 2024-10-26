@@ -1,4 +1,6 @@
-A lock-free stack that employs an elimination and combining backoff arena to reduce contention. Elimination cancels opposite operations (pushes and pops) while combinining batches similar operations (pushes). Both techniques reduce the contention on the top of the stack and together offer high performance in symmetric and asymmetric workloads. The benefit of using an arena is demonstrated by adapting this [benchmark][1] where the backoff strategy was manually disabled.
+_Removed in 2.1 (was documented as `@Beta`) in favor of [JCTools](https://github.com/JCTools/JCTools)._
+
+A lock-free stack that employs an elimination and combining backoff arena to reduce contention. Elimination cancels opposite operations (pushes and pops) while combining batches similar operations (pushes). Both techniques reduce the contention on the top of the stack and together offer high performance in symmetric and asymmetric workloads. The benefit of using an arena is demonstrated by adapting this [benchmark][1] where the backoff strategy was manually disabled.
 
 This class is marked as [@Beta](https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/Beta.java).
 
