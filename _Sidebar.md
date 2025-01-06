@@ -1,4 +1,4 @@
-| [![en-US](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/us.png)](https://github.com/ben-manes/caffeine/wiki/Home) |  [![zh-CN](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/cn.png)](https://github.com/ben-manes/caffeine/wiki/Home-zh-CN) |
+| [![en-US](https://raw.githubusercontent.com/hampusborgos/country-flags/ba2cf4101bf029d2ada26da2f95121de74581a4d/png100px/us.png)](https://github.com/ben-manes/caffeine/wiki/Home) |  [![zh-CN](https://raw.githubusercontent.com/hampusborgos/country-flags/ba2cf4101bf029d2ada26da2f95121de74581a4d/png100px/cn.png)](https://github.com/ben-manes/caffeine/wiki/Home-zh-CN) |
 | --- | --- |
 
 ***
