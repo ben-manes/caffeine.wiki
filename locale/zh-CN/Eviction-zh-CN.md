@@ -30,23 +30,8 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 
 // 基于不同的过期驱逐策略
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
-    .expireAfter(new Expiry<Key, Graph>() {
-      public long expireAfterCreate(Key key, Graph graph, long currentTime) {
-        // Use wall clock time, rather than nanotime, if from an external resource
-        long seconds = graph.creationDate().plusHours(5)
-            .minus(System.currentTimeMillis(), MILLIS)
-            .toEpochSecond();
-        return TimeUnit.SECONDS.toNanos(seconds);
-      }
-      public long expireAfterUpdate(Key key, Graph graph, 
-          long currentTime, long currentDuration) {
-        return currentDuration;
-      }
-      public long expireAfterRead(Key key, Graph graph,
-          long currentTime, long currentDuration) {
-        return currentDuration;
-      }
-    })
+    .expireAfter(Expiry.creating((Key key, Graph graph) -> 
+      Duration.between(OffsetDateTime.now(), graph.creationDate().plusHours(5))))
     .build(key -> createExpensiveGraph(key));
 ```
 
