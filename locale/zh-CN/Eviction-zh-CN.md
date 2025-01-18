@@ -31,7 +31,7 @@ LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
 // 基于不同的过期驱逐策略
 LoadingCache<Key, Graph> graphs = Caffeine.newBuilder()
     .expireAfter(Expiry.creating((Key key, Graph graph) -> 
-      Duration.between(OffsetDateTime.now(), graph.creationDate().plusHours(5))))
+        Duration.between(Instant.now(), graph.creationDate().plusHours(5))))
     .build(key -> createExpensiveGraph(key));
 ```
 
