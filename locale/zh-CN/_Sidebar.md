@@ -1,4 +1,4 @@
-| [![en-US](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/us.png)](https://github.com/ben-manes/caffeine/wiki/Home) |  [![zh-CN](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/cn.png)](https://github.com/ben-manes/caffeine/wiki/Home-zh-CN) |
+| [![en-US](https://raw.githubusercontent.com/hampusborgos/country-flags/ba2cf4101bf029d2ada26da2f95121de74581a4d/png100px/us.png)](https://github.com/ben-manes/caffeine/wiki/Home) |  [![zh-CN](https://raw.githubusercontent.com/hampusborgos/country-flags/ba2cf4101bf029d2ada26da2f95121de74581a4d/png100px/cn.png)](https://github.com/ben-manes/caffeine/wiki/Home-zh-CN) |
 | --- | --- |
 
 ***
@@ -9,7 +9,7 @@
    * [驱逐](https://github.com/ben-manes/caffeine/wiki/Eviction-zh-CN)
    * [移除](https://github.com/ben-manes/caffeine/wiki/Removal-zh-CN)
    * [刷新](https://github.com/ben-manes/caffeine/wiki/Refresh-zh-CN)
-   * [计算](https://github.com/ben-manes/caffeine/wiki/Compute-zh-CN)   
+   * [计算](https://github.com/ben-manes/caffeine/wiki/Compute-zh-CN)
    * [Interner](https://github.com/ben-manes/caffeine/wiki/Interner-zh-CN)
    * [统计](https://github.com/ben-manes/caffeine/wiki/Statistics-zh-CN)
    * [规范](https://github.com/ben-manes/caffeine/wiki/Specification-zh-CN)
