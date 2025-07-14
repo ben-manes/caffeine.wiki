@@ -1,7 +1,7 @@
 To get started, [sign the Contributor License Agreement](https://cla-assistant.io/ben-manes/caffeine).
 
 #### IDE
-This project uses code generation to optimize the memory overhead for a particular cache configuration. Unfortunately the IDEs may not know, yet, to perform this task when compiling. You may need to build from the command line and reimport in order to have the generated source folders appear in the project.
+This project uses code generation to optimize the memory overhead for a particular cache configuration. Eclipse and IntelliJ should perform this task when synchronizing. For other editors you may need to build from the command line and reimport in order to have the generated source folders appear in the project.
 
 ```gradle
 gradlew build -x test
@@ -30,7 +30,7 @@ For convenience, the project's package is prepended to the supplied class name.
 Static code analysis tasks are not enabled by default and can be run using
 
 ```gradle
-gradlew clean build -x test -Dcheckstyle -Dfindbugs -Dpmd
+.github/scripts/analyze.sh --console plain
 ```
 
 #### Parameterized testing
@@ -66,5 +66,5 @@ public final class CacheTest {
 ### Profiling
 [![YourKit](https://github.com/ben-manes/caffeine/assets/378614/48909449-0e78-49ce-a3bb-62d38424e7b0)](http://www.yourkit.com) [![JProfiler](https://www.ej-technologies.com/images/product_banners/jprofiler_large.png)](https://www.ej-technologies.com/products/jprofiler/overview.html)
 
-[YourKit](http://www.yourkit.com) and [JProfiler](https://www.ej-technologies.com) supports open source projects with their full-featured Java 
+[YourKit](http://www.yourkit.com) and [JProfiler](https://www.ej-technologies.com) support open source projects with their full-featured Java 
 profilers.
