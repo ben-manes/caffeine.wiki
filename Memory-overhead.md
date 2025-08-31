@@ -71,36 +71,36 @@ Caffeine may lazily initialize or dynamically resize its internal data structure
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,096 bytes       |   72 bytes (72 aligned)  |      1,216 bytes        |   88 bytes (88 aligned)  |
-|   Guava   |      1,136 bytes       |   40 bytes (40 aligned)  |      1,400 bytes        |   56 bytes (56 aligned)  |
+| Caffeine  |      1,144 bytes       |   88 bytes (88 aligned)  |      1,216 bytes        |   88 bytes (88 aligned)  |
+|   Guava   |      1,136 bytes       |   56 bytes (56 aligned)  |      1,400 bytes        |   56 bytes (56 aligned)  |
 
 ### Weak Values
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,088 bytes       |   64 bytes (64 aligned)  |      1,208 bytes        |   80 bytes (80 aligned)  |
-|   Guava   |      1,136 bytes       |   48 bytes (48 aligned)  |      1,400 bytes        |   64 bytes (64 aligned)  |
+| Caffeine  |      1,136 bytes       |   80 bytes (80 aligned)  |      1,208 bytes        |   80 bytes (80 aligned)  |
+|   Guava   |      1,136 bytes       |   64 bytes (64 aligned)  |      1,400 bytes        |   64 bytes (64 aligned)  |
 
 ### Weak Keys & Weak Values
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,136 bytes       |   80 bytes (80 aligned)  |      1,256 bytes        |  112 bytes (112 aligned) |
-|   Guava   |      1,312 bytes       |   40 bytes (40 aligned)  |      1,504 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,184 bytes       |  112 bytes (112 aligned) |      1,256 bytes        |  112 bytes (112 aligned) |
+|   Guava   |      1,312 bytes       |   72 bytes (72 aligned)  |      1,504 bytes        |   72 bytes (72 aligned)  |
 
 ### Weak Keys & Soft Values
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,136 bytes       |   88 bytes (88 aligned)  |      1,256 bytes        |  120 bytes (120 aligned) |
-|   Guava   |      1,312 bytes       |   48 bytes (48 aligned)  |      1,576 bytes        |   80 bytes (80 aligned)  |
+| Caffeine  |      1,184 bytes       |  120 bytes (120 aligned) |      1,256 bytes        |  120 bytes (120 aligned) |
+|   Guava   |      1,312 bytes       |   80 bytes (80 aligned)  |      1,576 bytes        |   80 bytes (80 aligned)  |
 
 ### Soft Values
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,088 bytes       |   72 bytes (72 aligned)  |      1,208 bytes        |   88 bytes (88 aligned)  |
-|   Guava   |      1,136 bytes       |   56 bytes (56 aligned)  |      1,400 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,136 bytes       |   88 bytes (88 aligned)  |      1,208 bytes        |   88 bytes (88 aligned)  |
+|   Guava   |      1,136 bytes       |   72 bytes (72 aligned)  |      1,400 bytes        |   72 bytes (72 aligned)  |
 
 [benchmark]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/MemoryBenchmark.java
 [concurrenthashmap]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html
