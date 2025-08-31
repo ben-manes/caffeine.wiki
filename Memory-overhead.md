@@ -15,56 +15,56 @@ Caffeine may lazily initialize or dynamically resize its internal data structure
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,248 bytes       |   64 bytes (64 aligned)  |      1,368 bytes        |   64 bytes (64 aligned)  |
+| Caffeine  |      1,296 bytes       |   64 bytes (64 aligned)  |      1,368 bytes        |   64 bytes (64 aligned)  |
 |   Guava   |      1,280 bytes       |   64 bytes (64 aligned)  |      1,528 bytes        |   64 bytes (64 aligned)  |
 
 ### Maximum Size & Expire after Access
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,280 bytes       |   72 bytes (72 aligned)  |      1,424 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,328 bytes       |   72 bytes (72 aligned)  |      1,424 bytes        |   72 bytes (72 aligned)  |
 |   Guava   |      1,280 bytes       |   64 bytes (64 aligned)  |      1,528 bytes        |   64 bytes (64 aligned)  |
 
 ### Maximum Size & Expire after Write
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,312 bytes       |   80 bytes (80 aligned)  |      1,456 bytes        |   80 bytes (80 aligned)  |
+| Caffeine  |      1,360 bytes       |   80 bytes (80 aligned)  |      1,456 bytes        |   80 bytes (80 aligned)  |
 |   Guava   |      1,440 bytes       |   80 bytes (80 aligned)  |      1,696 bytes        |   80 bytes (80 aligned)  |
 
 ### Maximum Size & Refresh after Write
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,288 bytes       |   72 bytes (72 aligned)  |      1,432 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,336 bytes       |   72 bytes (72 aligned)  |      1,432 bytes        |   72 bytes (72 aligned)  |
 |   Guava   |      1,296 bytes       |   80 bytes (80 aligned)  |      1,576 bytes        |   80 bytes (80 aligned)  |
 
 ### Maximum Weight
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,288 bytes       |   72 bytes (72 aligned)  |      1,336 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,336 bytes       |   72 bytes (72 aligned)  |      1,336 bytes        |   72 bytes (72 aligned)  |
 |   Guava   |      1,296 bytes       |   64 bytes (64 aligned)  |      1,520 bytes        |   64 bytes (64 aligned)  |
 
 ### Expire after Access
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,112 bytes       |   72 bytes (72 aligned)  |      1,256 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,160 bytes       |   72 bytes (72 aligned)  |      1,256 bytes        |   72 bytes (72 aligned)  |
 |   Guava   |      1,280 bytes       |   64 bytes (64 aligned)  |      1,528 bytes        |   64 bytes (64 aligned)  |
 
 ### Expire after Write
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,080 bytes       |   72 bytes (72 aligned)  |      1,248 bytes        |   72 bytes (72 aligned)  |
+| Caffeine  |      1,128 bytes       |   72 bytes (72 aligned)  |      1,248 bytes        |   72 bytes (72 aligned)  |
 |   Guava   |      1,088 bytes       |   64 bytes (64 aligned)  |      1,336 bytes        |   64 bytes (64 aligned)  |
 
 ### Expire after Access & after Write
 
 |   Cache   | Baseline (MemoryMeter) | Per Entry (MemoryMeter) | Baseline (ObjectLayout) | Per Entry (ObjectLayout) |
 |:---------:|:----------------------:|:-----------------------:|:-----------------------:|:-------------------------:|
-| Caffeine  |      1,160 bytes       |   88 bytes (88 aligned)  |      1,304 bytes        |   88 bytes (88 aligned)  |
+| Caffeine  |      1,208 bytes       |   88 bytes (88 aligned)  |      1,304 bytes        |   88 bytes (88 aligned)  |
 |   Guava   |      1,440 bytes       |   80 bytes (80 aligned)  |      1,696 bytes        |   80 bytes (80 aligned)  |
 
 ### Weak Keys
