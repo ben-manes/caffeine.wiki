@@ -102,7 +102,6 @@ Caffeine may lazily initialize or dynamically resize its internal data structure
 | Caffeine  |     263,264 bytes      |   72 bytes (72 aligned)  |     263,384 bytes       |   88 bytes (88 aligned)  |
 |   Guava   |     263,216 bytes      |   56 bytes (56 aligned)  |     263,480 bytes       |   72 bytes (72 aligned)  |
 
-
 [benchmark]: https://github.com/ben-manes/caffeine/blob/master/caffeine/src/jmh/java/com/github/benmanes/caffeine/cache/MemoryBenchmark.java
 [concurrenthashmap]: https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ConcurrentHashMap.html
 [jamm]: https://github.com/jbellis/jamm
