@@ -4,7 +4,7 @@ To get started, [sign the Contributor License Agreement](https://cla-assistant.i
 This project uses code generation to optimize the memory overhead for a particular cache configuration. Eclipse and IntelliJ should perform this task when synchronizing. For other editors you may need to build from the command line and reimport in order to have the generated source folders appear in the project.
 
 ```gradle
-gradlew build -x test
+gradlew assemble
 ```
 
 ##### Code Format
