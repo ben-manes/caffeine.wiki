@@ -30,7 +30,7 @@ For convenience, the project's package is prepended to the supplied class name.
 Static code analysis tasks are not enabled by default and can be run using
 
 ```gradle
-.github/scripts/analyze.sh --console plain
+.github/scripts/analyze.sh
 ```
 
 #### Parameterized testing
