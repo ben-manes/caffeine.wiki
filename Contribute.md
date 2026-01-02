@@ -21,7 +21,7 @@ gradlew jmh -PincludePattern=[class-name pattern]
 [JOL](http://openjdk.java.net/projects/code-tools/jol) inspectors can be run using
 
 ```gradle
-gradlew [object-layout task] -PclassName=[class-name]
+gradlew [object-layout task] --class=[class-name]
 ```
 
 For convenience, the project's package is prepended to the supplied class name.
