@@ -51,3 +51,5 @@ This is expected to happen while the cache is warming up (although likely not at
 A good rule of thumb is described in `ConcurrentHashMap's` internal documentation. It may help to use a strong hash function like Murmur3 in the key’s `hashCode` to improve the spread of entries.
 > Lock contention probability for two threads accessing distinct elements is roughly
 1 / (8 * # of elements) under random hashes.
+
+Another scenario is when cache loading is allowed to return null to indicate an absent value in the system of record or can fail exceptionally. In these cases, the subsequent requests for the same key will be performed sequentially as each attempt is a distinct load failure. This can be mitigated by using _negative caching_ to store information about the failed load for reuse by subsequent requests.
