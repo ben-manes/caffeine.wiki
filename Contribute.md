@@ -44,15 +44,12 @@ structures to detect corruption. The `CacheValidationListener` is run after a su
 and if an error is detected then the test is set with the failure information.
 
 ```java
-@Listeners(CacheValidationListener.class)
-@Test(dataProviderClass = CacheProvider.class)
 public final class CacheTest {
 
-  @CacheSpec(
-    keys = { ReferenceType.STRONG, ReferenceType.WEAK },
-    values = { ReferenceType.STRONG, ReferenceType.WEAK, ReferenceType.SOFT },
-    maximumSize = { MaximumSize.DISABLED, MaximumSize.FULL, MaximumSize.UNREACHABLE })
-  @Test(dataProvider = "caches")
+  @ParameterizedTest
+  @CacheSpec(keys = { ReferenceType.STRONG, ReferenceType.WEAK },
+      values = { ReferenceType.STRONG, ReferenceType.WEAK, ReferenceType.SOFT },
+      maximumSize = { MaximumSize.DISABLED, MaximumSize.FULL, MaximumSize.UNREACHABLE })
   public void getIfPresent_notFound(
       Cache<Integer, Integer> cache, CacheContext context) {
     // This test is run against at least 72 different cache configurations
