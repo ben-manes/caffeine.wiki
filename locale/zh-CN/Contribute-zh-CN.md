@@ -58,4 +58,4 @@ public final class CacheTest {
 ### 性能分析工具
 [![YourKit](https://github.com/ben-manes/caffeine/assets/378614/48909449-0e78-49ce-a3bb-62d38424e7b0)](http://www.yourkit.com) [![JProfiler](https://www.ej-technologies.com/images/product_banners/jprofiler_large.png)](https://www.ej-technologies.com/products/jprofiler/overview.html)
 
-[YourKit](http://www.yourkit.com) and [JProfiler](https://www.ej-technologies.com) 为开源项目提供了所有特性的Java剖析工具。
+[YourKit](http://www.yourkit.com) & [JProfiler](https://www.ej-technologies.com) 为开源项目提供了所有特性的Java剖析工具。
