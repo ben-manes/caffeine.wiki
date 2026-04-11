@@ -39,15 +39,12 @@ gradlew clean build -x test -Dcheckstyle -Dfindbugs -Dpmd
 参数化测试可以利用自动验证缓存内部数据结构的优势来检测缺陷。当一个成功的用例执行完毕后将会运行`CacheValidationListener`，而如果在这过程中检测到了错误将会结束测试并携带失败信息。     
 
 ```java
-@Listeners(CacheValidationListener.class)
-@Test(dataProviderClass = CacheProvider.class)
 public final class CacheTest {
 
-  @CacheSpec(
-    keys = { ReferenceType.STRONG, ReferenceType.WEAK },
-    values = { ReferenceType.STRONG, ReferenceType.WEAK, ReferenceType.SOFT },
-    maximumSize = { MaximumSize.DISABLED, MaximumSize.FULL, MaximumSize.UNREACHABLE })
-  @Test(dataProvider = "caches")
+  @ParameterizedTest
+  @CacheSpec(keys = { ReferenceType.STRONG, ReferenceType.WEAK },
+      values = { ReferenceType.STRONG, ReferenceType.WEAK, ReferenceType.SOFT },
+      maximumSize = { MaximumSize.DISABLED, MaximumSize.FULL, MaximumSize.UNREACHABLE })
   public void getIfPresent_notFound(
       Cache<Integer, Integer> cache, CacheContext context) {
     // 这个测试将会至少通过72种不同的配置运行
