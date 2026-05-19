@@ -85,5 +85,5 @@ gradlew :simulator:rewrite -q \
 [snia]: http://iotta.snia.org
 [tragen]: https://github.com/UMass-LIDS/Tragen
 [twitter]: https://github.com/twitter/cache-trace#trace-download
-[umass]: http://traces.cs.umass.edu/index.php/Storage/Storage
+[umass]: https://traces.cs.umass.edu/docs/traces/storage
 [wikibench]: http://www.wikibench.eu
