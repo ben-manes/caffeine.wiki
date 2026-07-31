@@ -76,7 +76,7 @@ gradlew :simulator:rewrite -q \
 [gl-cache]: https://github.com/Thesys-lab/fast23-GLCache
 [gradle]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/gradle
 [kaggle]: https://www.kaggle.com/c/outbrain-click-prediction/data
-[libCacheSim]: https://github.com/cacheMon/libCacheSim
+[libCacheSim]: https://github.com/cacheMon/cache_dataset
 [lirs]: https://github.com/ben-manes/caffeine/tree/master/simulator/src/main/resources/com/github/benmanes/caffeine/cache/simulator/parser/lirs
 [lrb]: https://github.com/sunnyszy/lrb#trace
 [rewriter]: https://github.com/ben-manes/caffeine/blob/master/simulator/src/main/java/com/github/benmanes/caffeine/cache/simulator/parser/Rewriter.java
